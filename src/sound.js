@@ -34,3 +34,9 @@ export function playSound({ audio, text }) {
     speak(text);
   }
 }
+
+export function audioAvailable(url) {
+  return fetch(url, { method: "HEAD" })
+    .then((r) => r.ok && /audio|ogg|mpeg|octet-stream/.test(r.headers.get("content-type") || ""))
+    .catch(() => false);
+}

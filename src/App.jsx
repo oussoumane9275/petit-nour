@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { LETTERS, INVOCATIONS, PALETTE } from "./data.js";
 import { playSound, stopSound } from "./sound.js";
+import Stories, { NIGHT } from "./Stories.jsx";
 
 const SEEN_KEY = "petitnour-lettres-v1";
 
@@ -67,6 +68,19 @@ function Home({ seen, go }) {
         </span>
         <span className="text-2xl font-black" style={{ color: "#1E9C87" }}>
           Les petits mots
+        </span>
+      </button>
+
+      <button
+        onClick={() => go("histoires")}
+        className="pop flex-1 rounded-[36px] flex flex-col items-center justify-center gap-2"
+        style={{ background: NIGHT.cards[0], boxShadow: "0 8px 0 #1B1F45" }}
+      >
+        <span style={{ fontSize: 88, lineHeight: 1 }} aria-hidden>
+          🌙
+        </span>
+        <span className="text-2xl font-black" style={{ color: NIGHT.text }}>
+          Les histoires du soir
         </span>
       </button>
     </div>
@@ -280,6 +294,7 @@ export default function App() {
       {screen === "home" && <Home seen={seen} go={setScreen} />}
       {screen === "alphabet" && <Alphabet seen={seen} markSeen={markSeen} goHome={() => setScreen("home")} />}
       {screen === "invocations" && <Invocations goHome={() => setScreen("home")} />}
+      {screen === "histoires" && <Stories goHome={() => setScreen("home")} />}
     </div>
   );
 }
