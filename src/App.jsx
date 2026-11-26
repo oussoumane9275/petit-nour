@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { LETTERS, INVOCATIONS, PALETTE } from "./data.js";
 import { playSound, stopSound } from "./sound.js";
 import Stories, { NIGHT } from "./Stories.jsx";
+import Art from "./Art.jsx";
 
 const SEEN_KEY = "petitnour-lettres-v1";
 
@@ -63,9 +64,7 @@ function Home({ seen, go }) {
         className="pop flex-1 rounded-[36px] flex flex-col items-center justify-center gap-2"
         style={{ background: "#D6F3EE", boxShadow: "0 8px 0 #9ad9ce" }}
       >
-        <span style={{ fontSize: 88, lineHeight: 1 }} aria-hidden>
-          🤲
-        </span>
+        <Art name="boy-reading" size={120} />
         <span className="text-2xl font-black" style={{ color: "#1E9C87" }}>
           Les petits mots
         </span>
@@ -76,9 +75,7 @@ function Home({ seen, go }) {
         className="pop flex-1 rounded-[36px] flex flex-col items-center justify-center gap-2"
         style={{ background: NIGHT.cards[0], boxShadow: "0 8px 0 #1B1F45" }}
       >
-        <span style={{ fontSize: 88, lineHeight: 1 }} aria-hidden>
-          🌙
-        </span>
+        <Art name="moon" size={120} />
         <span className="text-2xl font-black" style={{ color: NIGHT.text }}>
           Les histoires du soir
         </span>
@@ -164,9 +161,7 @@ function LetterDetail({ index, setIndex, onClose }) {
         key={`w${item.id}${tick}`}
         style={{ boxShadow: `0 8px 0 ${c.fg}55`, maxHeight: "34%" }}
       >
-        <span style={{ fontSize: 96, lineHeight: 1 }} aria-hidden>
-          {item.emoji}
-        </span>
+        <Art name={item.art} emoji={item.emoji} size={150} />
         <span className="ar" style={{ fontSize: 40, color: c.fg }}>
           {item.word}
         </span>
@@ -255,9 +250,7 @@ function Invocations({ goHome }) {
               className={`pop rounded-[32px] flex items-center gap-4 px-5 py-4 ${active === item.id ? "wiggle" : ""}`}
               style={{ background: c.bg, boxShadow: `0 6px 0 ${c.fg}55` }}
             >
-              <span style={{ fontSize: 64, lineHeight: 1 }} aria-hidden>
-                {item.emoji}
-              </span>
+              <Art name={item.art} emoji={item.emoji} size={72} />
               <span className="flex-1 flex flex-col items-end">
                 <span className="ar" style={{ fontSize: 40, color: c.fg }}>
                   {item.ar}

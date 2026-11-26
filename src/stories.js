@@ -5,10 +5,12 @@ export const STORIES = [
     id: "datte",
     title: "Le petit lion et la datte",
     emoji: "🦁",
+    cover: "lion",
     retient: "Dire Bismillah avant de manger, Alhamdulillah après, et partager.",
     pages: [
       {
         emoji: "🦁",
+        art: "lion",
         lines: [
           "Alifou le petit lion a très, très faim. Maman lui donne une belle datte.",
           "« Attends ! dit Maman. Qu'est-ce qu'on dit avant de manger ? »",
@@ -17,6 +19,7 @@ export const STORIES = [
       },
       {
         emoji: "🐦",
+        art: "bird",
         lines: [
           "Alifou voit son ami Piou, le petit oiseau, tout triste.",
           "« Moi aussi, j'ai faim », dit Piou.",
@@ -26,6 +29,7 @@ export const STORIES = [
       },
       {
         emoji: "😴",
+        art: "lion",
         lines: [
           "Alifou se sent tout chaud dans son cœur. Quand on partage, on est deux fois plus content.",
           "« **Alhamdulillah !** Merci Allah ! »",
@@ -38,6 +42,7 @@ export const STORIES = [
     id: "merci",
     title: "Alifou dit merci",
     emoji: "☀️",
+    cover: "star",
     retient: "Remercier Allah pour tout ce qu'on a.",
     pages: [
       {
@@ -49,6 +54,7 @@ export const STORIES = [
       },
       {
         emoji: "💧",
+        art: "faucet",
         lines: [
           "Il boit de l'eau fraîche. « Quelle bonne eau ! **Alhamdulillah**, merci Allah ! »",
           "Papa lui fait un gros câlin. « Quel gros câlin ! **Alhamdulillah**, merci Allah ! »",
@@ -56,6 +62,7 @@ export const STORIES = [
       },
       {
         emoji: "🧸",
+        art: "bear",
         lines: [
           "Alifou compte tout ce qu'il a : le soleil, l'eau, Papa, Maman, son doudou, et ses quatre pattes qui courent !",
           "À chaque fois : « **Alhamdulillah**, merci Allah ! »",
@@ -63,6 +70,7 @@ export const STORIES = [
       },
       {
         emoji: "😊",
+        art: "lion",
         lines: ["Le soir, Alifou a tellement de merci dans son cœur qu'il s'endort avec le sourire."],
       },
     ],
@@ -71,10 +79,12 @@ export const STORIES = [
     id: "salam",
     title: "Salam, Piou !",
     emoji: "🐦",
+    cover: "bird",
     retient: "Saluer, c'est souhaiter la paix.",
     pages: [
       {
         emoji: "🐦",
+        art: "bird",
         lines: [
           "Alifou se promène dans la forêt. Il voit son ami Piou sur une branche.",
           "« **Salam**, Piou ! » dit Alifou. Cela veut dire : « Que la paix soit sur toi ! »",
@@ -90,6 +100,7 @@ export const STORIES = [
       },
       {
         emoji: "🐱",
+        art: "cat",
         lines: [
           "Puis Minou le chaton qui joue avec une feuille.",
           "« **Salam**, Minou ! » — « **Wa alaykum salam**, Alifou ! »",
@@ -97,6 +108,7 @@ export const STORIES = [
       },
       {
         emoji: "🌙",
+        art: "moon",
         lines: [
           "Tout le monde sourit. Un salam, c'est un petit cadeau qui ne coûte rien et qui rend tout le monde heureux.",
           "Alifou rentre, fatigué et content. Il dit « Salam » à la lune. Bonne nuit.",
@@ -108,10 +120,12 @@ export const STORIES = [
     id: "jouets",
     title: "Le coffre à jouets",
     emoji: "🧸",
+    cover: "bear",
     retient: "Aider à ranger, et compter jusqu'à 3.",
     pages: [
       {
         emoji: "🧸",
+        art: "bear",
         lines: [
           "Oh là là ! La chambre d'Alifou est pleine de jouets partout !",
           "« On range ? » dit Maman. « **Bismillah** ! » dit Alifou.",
@@ -119,6 +133,7 @@ export const STORIES = [
       },
       {
         emoji: "⚽",
+        art: "ball",
         lines: [
           "Il prend **un** ballon : pof, dans le coffre !",
           "Il prend **deux** cubes : pof, pof !",
@@ -127,6 +142,7 @@ export const STORIES = [
       },
       {
         emoji: "😴",
+        art: "moon",
         lines: [
           "« Bravo ! » dit Maman. La chambre est toute propre.",
           "Alifou est fier. « **Alhamdulillah** ! »",
@@ -139,10 +155,12 @@ export const STORIES = [
     id: "minou",
     title: "Minou a soif",
     emoji: "🐱",
+    cover: "cat",
     retient: "Être gentil avec les animaux.",
     pages: [
       {
         emoji: "🥵",
+        art: "cat",
         lines: [
           "Il fait très chaud. Alifou voit Minou le chaton, la langue sortie.",
           "« Minou a soif ! » dit Alifou.",
@@ -150,6 +168,7 @@ export const STORIES = [
       },
       {
         emoji: "💧",
+        art: "faucet",
         lines: [
           "Il court chercher un bol. Il le remplit d'eau fraîche.",
           "« **Bismillah**. Tiens, Minou ! »",
@@ -158,6 +177,7 @@ export const STORIES = [
       },
       {
         emoji: "😴",
+        art: "cat",
         lines: [
           "Alifou est tout content. Être gentil avec les animaux fait plaisir à Allah.",
           "« **Alhamdulillah** », dit Alifou.",
@@ -170,6 +190,7 @@ export const STORIES = [
     id: "bonne-nuit",
     title: "Bonne nuit, Alifou",
     emoji: "🌙",
+    cover: "moon",
     retient: "Une petite habitude du soir pour s'endormir tranquille.",
     pages: [
       {
@@ -181,6 +202,7 @@ export const STORIES = [
       },
       {
         emoji: "📖",
+        art: "boy-reading",
         lines: [
           "Maman lui lit une petite histoire. Alifou a un peu sommeil.",
           "« On dit un petit mot à Allah avant de dormir », dit Maman.",
@@ -188,6 +210,7 @@ export const STORIES = [
       },
       {
         emoji: "🌙",
+        art: "moon",
         lines: [
           "Alifou ferme les yeux et dit tout doucement : « **Bismillah**… Allah me protège. »",
           "La lune brille. Les étoiles font coucou.",
@@ -200,6 +223,7 @@ export const STORIES = [
     id: "pardon",
     title: "Pardon, Doudou",
     emoji: "🧱",
+    cover: "lion",
     retient: "Demander pardon et pardonner.",
     pages: [
       {

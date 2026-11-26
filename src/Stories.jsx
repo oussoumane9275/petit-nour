@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { STORIES } from "./stories.js";
 import { audioAvailable, stopSound } from "./sound.js";
+import Art from "./Art.jsx";
 
 export const NIGHT = {
   bg: "#1B1F45",
@@ -97,9 +98,7 @@ function Reader({ story, onClose }) {
       </div>
 
       <div key={`${story.id}-${page}`} className="bounce-in flex-1 flex flex-col items-center justify-center gap-5 text-center overflow-y-auto">
-        <div style={{ fontSize: 120, lineHeight: 1 }} aria-hidden>
-          {p.emoji}
-        </div>
+        <Art name={p.art} emoji={p.emoji} size={200} />
         <div className="flex flex-col gap-3 px-1" style={{ fontSize: 24, lineHeight: 1.4, fontWeight: 700 }}>
           {p.lines.map((line, i) => (
             <p key={i} style={{ margin: 0 }}>
@@ -168,9 +167,7 @@ export default function Stories({ goHome }) {
                 color: NIGHT.text,
               }}
             >
-              <span style={{ fontSize: 72, lineHeight: 1 }} aria-hidden>
-                {s.emoji}
-              </span>
+              <Art name={s.cover} emoji={s.emoji} size={110} />
               <span className="text-sm font-black text-center leading-tight">{s.title}</span>
             </button>
           ))}
