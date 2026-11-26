@@ -1,0 +1,175 @@
+import React, { useMemo, useState } from "react";
+import { LETTERS } from "./data.js";
+import { STICKERS } from "./stickers.js";
+import { STORIES } from "./stories.js";
+import { SURAHS } from "./surahs.js";
+import { starsOf, unlockedOf, useStore } from "./store.js";
+import { BackButton, Screen, shuffle } from "./ui.jsx";
+
+const LIMITS = [0, 10, 15, 20, 30, 45, 60];
+
+// Petite question de calcul : un enfant de 3 à 5 ans ne sait pas y répondre.
+export function Gate({ onPass, onCancel }) {
+  const [tries, setTries] = useState(0);
+  const q = useMemo(() => {
+    const a = 6 + Math.floor(Math.random() * 4);
+    const b = 6 + Math.floor(Math.random() * 4);
+    const good = a * b;
+    const bad = new Set();
+    while (bad.size < 3) {
+      const d = good + (Math.floor(Math.random() * 11) - 5) * (Math.random() < 0.5 ? 1 : 2);
+      if (d !== good && d > 0) bad.add(d);
+    }
+    return { a, b, good, options: shuffle([good, ...bad]) };
+  }, [tries]);
+
+  return (
+    <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-6 p-6 text-center" style={{ background: "#FFF7E6" }}>
+      <div className="text-3xl" aria-hidden>
+        🔒
+      </div>
+      <div className="text-xl font-black" style={{ color: "#3b2a1a" }}>
+        Espace réservé aux parents
+      </div>
+      <div className="text-2xl font-black" style={{ color: "#7449C9" }}>
+        {q.a} × {q.b} = ?
+      </div>
+      <div className="grid grid-cols-2 gap-3 w-full" style={{ maxWidth: 320 }}>
+        {q.options.map((o) => (
+          <button
+            key={o}
+            onClick={() => (o === q.good ? onPass() : setTries((t) => t + 1))}
+            className="pop rounded-2xl bg-white py-4 text-3xl font-black"
+            style={{ boxShadow: "0 5px 0 #e8d9b8", color: "#3b2a1a" }}
+          >
+            {o}
+          </button>
+        ))}
+      </div>
+      <button onClick={onCancel} className="pop rounded-full px-6 py-3 font-black" style={{ color: "#8a7a5c" }}>
+        Annuler
+      </button>
+    </div>
+  );
+}
+
+function Card({ title, children }) {
+  return (
+    <div className="rounded-3xl bg-white p-4 flex flex-col gap-3" style={{ boxShadow: "0 4px 0 #e8d9b8" }}>
+      <div className="font-black" style={{ color: "#7449C9" }}>
+        {title}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Row({ label, value, total }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="flex-1 text-sm font-bold" style={{ color: "#3b2a1a" }}>
+        {label}
+      </span>
+      <div className="rounded-full overflow-hidden" style={{ width: 90, height: 10, background: "#f1e6cd" }}>
+        <div style={{ width: `${Math.min(100, (value / total) * 100)}%`, height: "100%", background: "#3DBE6B" }} />
+      </div>
+      <span className="text-sm font-black w-12 text-right" style={{ color: "#8a7a5c" }}>
+        {value}/{total}
+      </span>
+    </div>
+  );
+}
+
+export default function Parent({ onClose, usage, addTime, locked }) {
+  const { s, update, reset } = useStore();
+  const [confirm, setConfirm] = useState(false);
+  const min = Math.floor(usage().sec / 60);
+
+  return (
+    <Screen bg="#FFF7E6">
+      <div className="flex items-center justify-between">
+        <BackButton onClick={onClose} label="Fermer l'espace parent" icon="✖️" />
+        <div className="text-xl font-black" style={{ color: "#3b2a1a" }}>
+          Espace parent
+        </div>
+        <div style={{ width: 64 }} />
+      </div>
+
+      <div className="flex flex-col gap-4 overflow-y-auto pb-8">
+        <Card title="Temps de jeu par jour">
+          <div className="flex flex-wrap gap-2">
+            {LIMITS.map((l) => (
+              <button
+                key={l}
+                onClick={() => update((p) => ({ ...p, limitMin: l }))}
+                className="pop rounded-full px-4 py-2 font-black"
+                style={{
+                  background: s.limitMin === l ? "#7449C9" : "#f1e6cd",
+                  color: s.limitMin === l ? "#fff" : "#8a7a5c",
+                }}
+              >
+                {l === 0 ? "Sans limite" : `${l} min`}
+              </button>
+            ))}
+          </div>
+          <div className="text-sm font-bold" style={{ color: "#8a7a5c" }}>
+            Aujourd'hui : {min} min{locked ? " — limite atteinte" : ""}
+          </div>
+          {s.limitMin > 0 && (
+            <button
+              onClick={() => addTime(10)}
+              className="pop rounded-full px-4 py-3 font-black self-start"
+              style={{ background: "#D6F3EE", color: "#1E9C87" }}
+            >
+              + 10 minutes aujourd'hui
+            </button>
+          )}
+        </Card>
+
+        <Card title="Progression">
+          <Row label="Lettres découvertes" value={s.letters.length} total={LETTERS.length} />
+          <Row label="Histoires lues" value={s.stories.length} total={STORIES.length} />
+          <Row label="Sourates écoutées" value={s.surahs.length} total={SURAHS.length} />
+          <Row label="Autocollants" value={unlockedOf(s)} total={STICKERS.length} />
+          <div className="text-sm font-bold" style={{ color: "#8a7a5c" }}>
+            ⭐ {starsOf(s)} étoiles gagnées
+          </div>
+        </Card>
+
+        <Card title="Vie privée">
+          <div className="text-sm font-bold" style={{ color: "#3b2a1a" }}>
+            Aucune publicité, aucun compte, aucune donnée envoyée. Tout reste sur cet appareil.
+          </div>
+        </Card>
+
+        <Card title="Recommencer à zéro">
+          {confirm ? (
+            <div className="flex gap-3">
+              <button
+                onClick={() => {
+                  reset();
+                  setConfirm(false);
+                }}
+                className="pop rounded-full px-4 py-3 font-black"
+                style={{ background: "#E2553A", color: "#fff" }}
+              >
+                Oui, tout effacer
+              </button>
+              <button onClick={() => setConfirm(false)} className="pop rounded-full px-4 py-3 font-black" style={{ background: "#f1e6cd", color: "#8a7a5c" }}>
+                Non
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => setConfirm(true)}
+              className="pop rounded-full px-4 py-3 font-black self-start"
+              style={{ background: "#f1e6cd", color: "#8a7a5c" }}
+            >
+              Effacer la progression
+            </button>
+          )}
+        </Card>
+      </div>
+    </Screen>
+  );
+}

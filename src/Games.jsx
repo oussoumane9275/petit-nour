@@ -1,0 +1,331 @@
+import React, { useEffect, useRef, useState } from "react";
+import { LETTERS, PALETTE } from "./data.js";
+import { playSound, stopSound } from "./sound.js";
+import { BackButton, Screen, shuffle } from "./ui.jsx";
+import { useStore } from "./store.js";
+import Art from "./Art.jsx";
+import Glyph from "./Glyph.jsx";
+
+const ROUNDS = 3;
+const MEMORY_ART = ["lion", "cat", "bird", "bear", "apple", "ball", "elephant", "banana", "panda", "star", "flower", "car"];
+const COUNT_ART = ["apple", "ball", "star", "banana", "flower"];
+const NUMBER_WORDS = ["", "وَاحِد", "اثْنَان", "ثَلَاثَة", "أَرْبَعَة", "خَمْسَة"];
+
+const letterOptions = (target, pool) =>
+  shuffle([target, ...shuffle(pool.filter((l) => l.id !== target.id)).slice(0, 2)]).map((l, i) => ({
+    key: l.id,
+    correct: l.id === target.id,
+    node: <Glyph ch={l.letter} size={84} color={PALETTE[i % PALETTE.length].fg} />,
+  }));
+
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+const GAMES = [
+  {
+    id: "lettre",
+    title: "Quelle lettre ?",
+    art: "boy-reading",
+    make() {
+      const t = pick(LETTERS);
+      return {
+        hint: "Écoute et trouve la lettre",
+        prompt: <span style={{ fontSize: 96, lineHeight: 1 }}>🔊</span>,
+        say: { audio: `audio/lettres/${t.id}.mp3`, text: t.name },
+        options: letterOptions(t, LETTERS),
+      };
+    },
+  },
+  {
+    id: "dessin",
+    title: "Quelle est la première lettre ?",
+    art: "lion",
+    make() {
+      const pool = LETTERS.filter((l) => l.art);
+      const t = pick(pool);
+      return {
+        hint: "Quelle lettre commence ce mot ?",
+        prompt: <Art name={t.art} size={170} />,
+        say: { audio: `audio/mots/${t.id}.mp3`, text: t.word },
+        options: letterOptions(t, pool),
+      };
+    },
+  },
+  {
+    id: "compte",
+    title: "Combien ?",
+    art: "apple",
+    make() {
+      const n = 1 + Math.floor(Math.random() * 5);
+      const art = pick(COUNT_ART);
+      const nums = shuffle([n, ...shuffle([1, 2, 3, 4, 5].filter((x) => x !== n)).slice(0, 2)]);
+      return {
+        hint: "Combien y en a-t-il ?",
+        prompt: (
+          <div className="flex flex-wrap justify-center gap-1" style={{ maxWidth: 300 }}>
+            {Array.from({ length: n }, (_, i) => (
+              <Art key={i} name={art} size={n > 3 ? 84 : 100} />
+            ))}
+          </div>
+        ),
+        say: { text: NUMBER_WORDS[n] },
+        options: nums.map((x, i) => ({
+          key: x,
+          correct: x === n,
+          node: (
+            <span className="font-black" style={{ fontSize: 76, lineHeight: 1, color: PALETTE[i % PALETTE.length].fg }}>
+              {x}
+            </span>
+          ),
+        })),
+      };
+    },
+  },
+];
+
+function Done({ onAgain, onExit, text }) {
+  return (
+    <div className="flex-1 flex flex-col items-center justify-center gap-5 text-center bounce-in">
+      <Art name="star" size={190} />
+      <div className="text-4xl font-black" style={{ color: "#E2553A" }}>
+        Bravo !
+      </div>
+      <div className="text-xl font-black" style={{ color: "#C99100" }}>
+        {text || "+1 ⭐"}
+      </div>
+      <div className="flex gap-4">
+        <button
+          onClick={onAgain}
+          className="pop rounded-full px-6 py-4 text-xl font-black"
+          style={{ background: "#2F7BE0", color: "#fff", boxShadow: "0 5px 0 #0003" }}
+        >
+          🔁 Rejouer
+        </button>
+        <button
+          onClick={onExit}
+          className="pop rounded-full px-6 py-4 text-xl font-black"
+          style={{ background: "#fff", color: "#8a7a5c", boxShadow: "0 5px 0 #e8d9b8" }}
+        >
+          Les jeux
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ChoiceGame({ game, onExit }) {
+  const { award } = useStore();
+  const [n, setN] = useState(0);
+  const [round, setRound] = useState(() => game.make());
+  const [wrong, setWrong] = useState([]);
+  const [ok, setOk] = useState(false);
+  const timer = useRef(null);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (n < ROUNDS) playSound(round.say);
+  }, [round]);
+
+  const choose = (o) => {
+    if (ok || wrong.includes(o.key)) return;
+    if (!o.correct) {
+      setWrong((w) => [...w, o.key]);
+      return;
+    }
+    setOk(true);
+    timer.current = setTimeout(() => {
+      if (n + 1 >= ROUNDS) {
+        award("bonus");
+        setN(ROUNDS);
+      } else {
+        setN(n + 1);
+        setRound(game.make());
+        setWrong([]);
+        setOk(false);
+      }
+    }, 900);
+  };
+
+  const again = () => {
+    setN(0);
+    setRound(game.make());
+    setWrong([]);
+    setOk(false);
+  };
+
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <BackButton onClick={onExit} label="Retour aux jeux" icon="✖️" />
+        <div className="flex gap-2" aria-label={`Question ${Math.min(n + 1, ROUNDS)} sur ${ROUNDS}`}>
+          {Array.from({ length: ROUNDS }, (_, i) => (
+            <span
+              key={i}
+              className="rounded-full"
+              style={{ width: 14, height: 14, background: i < n ? "#2F7BE0" : i === n ? "#FFC93C" : "#e8d9b8" }}
+            />
+          ))}
+        </div>
+        <div style={{ width: 64 }} />
+      </div>
+      {n >= ROUNDS ? (
+        <Done onAgain={again} onExit={onExit} />
+      ) : (
+        <div key={`${n}-${round.hint}`} className="flex-1 flex flex-col items-center justify-around gap-4 bounce-in">
+          <div className="text-xl font-black text-center" style={{ color: "#8a7a5c" }}>
+            {round.hint}
+          </div>
+          <button
+            onClick={() => playSound(round.say)}
+            aria-label="Réécouter"
+            className="pop flex items-center justify-center rounded-[40px] bg-white px-6 py-4"
+            style={{ boxShadow: "0 6px 0 #e8d9b8", minHeight: 150 }}
+          >
+            {round.prompt}
+          </button>
+          <div className="grid grid-cols-3 gap-3 w-full">
+            {round.options.map((o) => {
+              const isWrong = wrong.includes(o.key);
+              return (
+                <button
+                  key={o.key}
+                  onClick={() => choose(o)}
+                  aria-label="Réponse"
+                  className={`pop rounded-3xl bg-white flex items-center justify-center ${isWrong ? "wiggle" : ""}`}
+                  style={{
+                    aspectRatio: "1",
+                    opacity: isWrong ? 0.3 : 1,
+                    boxShadow: "0 6px 0 #e8d9b8",
+                    outline: ok && o.correct ? "5px solid #3DBE6B" : "none",
+                  }}
+                >
+                  {o.node}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Memory({ onExit }) {
+  const { award } = useStore();
+  const deal = () => shuffle(shuffle(MEMORY_ART).slice(0, 3).flatMap((a) => [a, a]).map((a, i) => ({ id: i, art: a })));
+  const [cards, setCards] = useState(deal);
+  const [open, setOpen] = useState([]);
+  const [found, setFound] = useState([]);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const won = found.length === cards.length;
+
+  const flip = (c) => {
+    if (open.length >= 2 || open.includes(c.id) || found.includes(c.id)) return;
+    const now = [...open, c.id];
+    setOpen(now);
+    if (now.length === 2) {
+      const [a, b] = now.map((id) => cards.find((x) => x.id === id));
+      timer.current = setTimeout(() => {
+        if (a.art === b.art) {
+          const nf = [...found, a.id, b.id];
+          setFound(nf);
+          if (nf.length === cards.length) award("bonus");
+        }
+        setOpen([]);
+      }, 800);
+    }
+  };
+
+  const again = () => {
+    setCards(deal());
+    setOpen([]);
+    setFound([]);
+  };
+
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <BackButton onClick={onExit} label="Retour aux jeux" icon="✖️" />
+        <div className="text-xl font-black" style={{ color: "#8a7a5c" }}>
+          Retrouve les paires
+        </div>
+        <div style={{ width: 64 }} />
+      </div>
+      {won ? (
+        <Done onAgain={again} onExit={onExit} />
+      ) : (
+        <div className="flex-1 grid grid-cols-2 gap-4 content-center">
+          {cards.map((c) => {
+            const shown = open.includes(c.id) || found.includes(c.id);
+            return (
+              <button
+                key={c.id}
+                onClick={() => flip(c)}
+                aria-label={shown ? "Carte retournée" : "Carte cachée"}
+                className="pop rounded-3xl flex items-center justify-center"
+                style={{
+                  aspectRatio: "1",
+                  background: shown ? "#fff" : "#7449C9",
+                  boxShadow: `0 6px 0 ${shown ? "#e8d9b8" : "#4b2d96"}`,
+                  outline: found.includes(c.id) ? "5px solid #3DBE6B" : "none",
+                }}
+              >
+                {shown ? <Art name={c.art} size={100} /> : <span style={{ fontSize: 56, color: "#fff" }}>?</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </>
+  );
+}
+
+export default function Games({ goHome }) {
+  const [open, setOpen] = useState(null);
+  useEffect(() => stopSound, []);
+
+  if (open === "memoire") {
+    return (
+      <Screen bg="#FFF7E6">
+        <Memory onExit={() => setOpen(null)} />
+      </Screen>
+    );
+  }
+  const game = GAMES.find((g) => g.id === open);
+  if (game) {
+    return (
+      <Screen bg="#FFF7E6">
+        <ChoiceGame key={game.id} game={game} onExit={() => setOpen(null)} />
+      </Screen>
+    );
+  }
+
+  const tiles = [...GAMES.map((g) => ({ id: g.id, title: g.title, art: g.art })), { id: "memoire", title: "Les paires", art: "panda" }];
+  return (
+    <Screen>
+      <div className="flex items-center">
+        <BackButton onClick={goHome} />
+      </div>
+      <div className="grid grid-cols-2 gap-4 overflow-y-auto pb-6">
+        {tiles.map((t, i) => {
+          const c = PALETTE[(i + 3) % PALETTE.length];
+          return (
+            <button
+              key={t.id}
+              onClick={() => setOpen(t.id)}
+              aria-label={t.title}
+              className="pop rounded-[32px] flex flex-col items-center justify-center gap-2 p-3"
+              style={{ background: c.bg, boxShadow: `0 6px 0 ${c.fg}55`, aspectRatio: "1" }}
+            >
+              <Art name={t.art} size={96} />
+              <span className="text-sm font-black text-center leading-tight" style={{ color: c.fg }}>
+                {t.title}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </Screen>
+  );
+}

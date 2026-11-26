@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { STORIES } from "./stories.js";
 import { audioAvailable, stopSound } from "./sound.js";
 import Art from "./Art.jsx";
+import { useStore } from "./store.js";
 
 export const NIGHT = {
   bg: "#1B1F45",
@@ -75,6 +76,10 @@ function Reader({ story, onClose }) {
   const [page, setPage] = useState(0);
   const last = story.pages.length - 1;
   const p = story.pages[page];
+  const { award } = useStore();
+  useEffect(() => {
+    if (page === last) award("stories", story.id);
+  }, [page]);
 
   return (
     <div
