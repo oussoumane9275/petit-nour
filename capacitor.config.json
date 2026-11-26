@@ -1,0 +1,8 @@
+{
+  "appId": "com.oussoumane.petitnour",
+  "appName": "Petit Nour",
+  "webDir": "www",
+  "backgroundColor": "#FFF7E6",
+  "android": { "backgroundColor": "#FFF7E6" },
+  "server": { "androidScheme": "https" }
+}
