@@ -1,0 +1,22 @@
+{
+  "name": "petit-nour",
+  "version": "0.1.0",
+  "description": "Petit Nour - application islamique pour les enfants de 3 a 5 ans (nom provisoire)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@fontsource/amiri": "^5.0.13",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.39",
+    "tailwindcss": "^3.4.4",
+    "vite": "^5.3.1"
+  }
+}

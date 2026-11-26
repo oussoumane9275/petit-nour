@@ -1,0 +1,49 @@
+// Chaque lettre : nom prononcé, mot exemple (avec voyelles), image (emoji) et sens en français pour le parent.
+// Les fichiers audio facultatifs se déposent dans public/audio/lettres/<id>.mp3 et public/audio/mots/<id>.mp3 ;
+// sans fichier, la voix du téléphone lit le texte.
+export const LETTERS = [
+  { id: "alif", letter: "أ", name: "أَلِف", word: "أَسَد", emoji: "🦁", fr: "lion" },
+  { id: "ba", letter: "ب", name: "بَاء", word: "بَطَّة", emoji: "🦆", fr: "canard" },
+  { id: "ta", letter: "ت", name: "تَاء", word: "تُفَّاحَة", emoji: "🍎", fr: "pomme" },
+  { id: "tha", letter: "ث", name: "ثَاء", word: "ثَعْلَب", emoji: "🦊", fr: "renard" },
+  { id: "jim", letter: "ج", name: "جِيم", word: "جَمَل", emoji: "🐪", fr: "chameau" },
+  { id: "ha", letter: "ح", name: "حَاء", word: "حِصَان", emoji: "🐴", fr: "cheval" },
+  { id: "kha", letter: "خ", name: "خَاء", word: "خَرُوف", emoji: "🐑", fr: "mouton" },
+  { id: "dal", letter: "د", name: "دَال", word: "دُبّ", emoji: "🐻", fr: "ours" },
+  { id: "dhal", letter: "ذ", name: "ذَال", word: "ذُرَة", emoji: "🌽", fr: "maïs" },
+  { id: "ra", letter: "ر", name: "رَاء", word: "رَغِيف", emoji: "🍞", fr: "pain" },
+  { id: "zay", letter: "ز", name: "زَاي", word: "زَرَافَة", emoji: "🦒", fr: "girafe" },
+  { id: "sin", letter: "س", name: "سِين", word: "سَمَكَة", emoji: "🐟", fr: "poisson" },
+  { id: "shin", letter: "ش", name: "شِين", word: "شَمْس", emoji: "☀️", fr: "soleil" },
+  { id: "sad", letter: "ص", name: "صَاد", word: "صَقْر", emoji: "🦅", fr: "faucon" },
+  { id: "dad", letter: "ض", name: "ضَاد", word: "ضِفْدَع", emoji: "🐸", fr: "grenouille" },
+  { id: "ta2", letter: "ط", name: "طَاء", word: "طَائِرَة", emoji: "✈️", fr: "avion" },
+  { id: "dha", letter: "ظ", name: "ظَاء", word: "ظَرْف", emoji: "✉️", fr: "enveloppe" },
+  { id: "ayn", letter: "ع", name: "عَيْن", word: "عُصْفُور", emoji: "🐦", fr: "oiseau" },
+  { id: "ghayn", letter: "غ", name: "غَيْن", word: "غَيْمَة", emoji: "☁️", fr: "nuage" },
+  { id: "fa", letter: "ف", name: "فَاء", word: "فِيل", emoji: "🐘", fr: "éléphant" },
+  { id: "qaf", letter: "ق", name: "قَاف", word: "قِطَّة", emoji: "🐱", fr: "chat" },
+  { id: "kaf", letter: "ك", name: "كَاف", word: "كَلْب", emoji: "🐶", fr: "chien" },
+  { id: "lam", letter: "ل", name: "لَام", word: "لَيْمُون", emoji: "🍋", fr: "citron" },
+  { id: "mim", letter: "م", name: "مِيم", word: "مَوْز", emoji: "🍌", fr: "banane" },
+  { id: "nun", letter: "ن", name: "نُون", word: "نَحْلَة", emoji: "🐝", fr: "abeille" },
+  { id: "ha2", letter: "ه", name: "هَاء", word: "هِلَال", emoji: "🌙", fr: "croissant de lune" },
+  { id: "waw", letter: "و", name: "وَاو", word: "وَرْدَة", emoji: "🌹", fr: "rose" },
+  { id: "ya", letter: "ي", name: "يَاء", word: "يَد", emoji: "✋", fr: "main" },
+];
+
+export const INVOCATIONS = [
+  { id: "bismillah", ar: "بِسْمِ اللَّه", emoji: "🍽️", fr: "Avant de manger", say: "بِسْمِ اللَّه" },
+  { id: "alhamdulillah", ar: "الحَمْدُ لِلَّه", emoji: "😊", fr: "Merci Allah", say: "الحَمْدُ لِلَّه", audio: "audio/alhamdulillah.ogg" },
+  { id: "subhanallah", ar: "سُبْحَانَ الله", emoji: "🌟", fr: "Allah est parfait", say: "سُبْحَانَ الله", audio: "audio/subhanallah.ogg" },
+  { id: "allahu-akbar", ar: "اللهُ أَكْبَر", emoji: "🕌", fr: "Allah est le plus grand", say: "اللهُ أَكْبَر", audio: "audio/allahu-akbar.ogg" },
+  { id: "salam", ar: "السَّلَامُ عَلَيْكُم", emoji: "👋", fr: "Dire bonjour", say: "السَّلَامُ عَلَيْكُم" },
+];
+
+export const PALETTE = [
+  { bg: "#FFE3DA", fg: "#E2553A" },
+  { bg: "#D6F3EE", fg: "#1E9C87" },
+  { bg: "#FFF0C2", fg: "#C99100" },
+  { bg: "#DCEBFF", fg: "#2F7BE0" },
+  { bg: "#E9E0FA", fg: "#7449C9" },
+];
