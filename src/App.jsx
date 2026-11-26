@@ -3,6 +3,7 @@ import { LETTERS, INVOCATIONS, PALETTE } from "./data.js";
 import { playSound, stopSound } from "./sound.js";
 import Stories, { NIGHT } from "./Stories.jsx";
 import Art from "./Art.jsx";
+import Glyph from "./Glyph.jsx";
 
 const SEEN_KEY = "petitnour-lettres-v1";
 
@@ -98,9 +99,7 @@ function LetterCard({ item, index, seen, onOpen }) {
         border: found ? "none" : "3px dashed #e8d9b8",
       }}
     >
-      <span className="ar" style={{ fontSize: 52, lineHeight: 1, color: found ? c.fg : "#b9a98a" }}>
-        {item.letter}
-      </span>
+      <Glyph ch={item.letter} size={52} color={found ? c.fg : "#b9a98a"} />
     </button>
   );
 }
@@ -146,9 +145,7 @@ function LetterDetail({ index, setIndex, onClose }) {
         className="pop bounce-in flex-1 w-full rounded-[40px] bg-white flex items-center justify-center"
         style={{ boxShadow: `0 8px 0 ${c.fg}55`, maxHeight: "38%" }}
       >
-        <span className="ar" style={{ fontSize: 170, lineHeight: 1, color: c.fg }}>
-          {item.letter}
-        </span>
+        <Glyph ch={item.letter} size={170} color={c.fg} />
       </button>
 
       <button
