@@ -2,9 +2,11 @@ import React, { useMemo, useState } from "react";
 import { LETTERS } from "./data.js";
 import { STICKERS } from "./stickers.js";
 import { STORIES } from "./stories.js";
+import { THEMES } from "./themes.js";
 import { SURAHS } from "./surahs.js";
 import { starsOf, unlockedOf, useStore } from "./store.js";
 import { BackButton, Screen, shuffle } from "./ui.jsx";
+import { sfxEnabled, setSfxEnabled } from "./sfx.js";
 
 const LIMITS = [0, 10, 15, 20, 30, 45, 60];
 
@@ -83,6 +85,7 @@ function Row({ label, value, total }) {
 export default function Parent({ onClose, usage, addTime, locked }) {
   const { s, update, reset } = useStore();
   const [confirm, setConfirm] = useState(false);
+  const [sfxOn, setSfxOn] = useState(sfxEnabled());
   const min = Math.floor(usage().sec / 60);
 
   return (
@@ -128,12 +131,26 @@ export default function Parent({ onClose, usage, addTime, locked }) {
 
         <Card title="Progression">
           <Row label="Lettres découvertes" value={s.letters.length} total={LETTERS.length} />
-          <Row label="Histoires lues" value={s.stories.length} total={STORIES.length} />
+          <Row label="Lettres écrites au doigt" value={s.traces.length} total={LETTERS.length} />
+          <Row label="Histoires et leçons lues" value={s.stories.length} total={STORIES.length + THEMES.reduce((n, t) => n + t.items.length, 0)} />
           <Row label="Sourates écoutées" value={s.surahs.length} total={SURAHS.length} />
           <Row label="Autocollants" value={unlockedOf(s)} total={STICKERS.length} />
           <div className="text-sm font-bold" style={{ color: "#8a7a5c" }}>
             ⭐ {starsOf(s)} étoiles gagnées
           </div>
+        </Card>
+
+        <Card title="Sons d'effets">
+          <button
+            onClick={() => {
+              setSfxEnabled(!sfxOn);
+              setSfxOn(!sfxOn);
+            }}
+            className="pop rounded-full px-4 py-3 font-black self-start"
+            style={{ background: sfxOn ? "#D6F3EE" : "#f1e6cd", color: sfxOn ? "#1E9C87" : "#8a7a5c" }}
+          >
+            {sfxOn ? "🔊 Activés" : "🔇 Coupés"}
+          </button>
         </Card>
 
         <Card title="Vie privée">

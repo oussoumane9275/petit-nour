@@ -4,24 +4,46 @@ import { playSound, stopSound } from "./sound.js";
 import Stories, { NIGHT } from "./Stories.jsx";
 import Surahs from "./Surahs.jsx";
 import Games from "./Games.jsx";
+import Themes from "./Themes.jsx";
+import Trace from "./Trace.jsx";
 import Rewards from "./Rewards.jsx";
 import Parent, { Gate } from "./Parent.jsx";
 import Art from "./Art.jsx";
 import Glyph from "./Glyph.jsx";
-import { BackButton } from "./ui.jsx";
+import { Badge, Page, Ring } from "./ui.jsx";
+import { sfx } from "./sfx.js";
+import { STORIES } from "./stories.js";
+import { SURAHS } from "./surahs.js";
 import { STICKERS } from "./stickers.js";
 import { StoreCtx, readUsage, starsOf, unlockedOf, useStore, useStoreState, writeUsage } from "./store.js";
 
-function Tile({ onClick, label, bg, shadow, color, children }) {
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 5 || h >= 19) return "Bonsoir !";
+  if (h < 12) return "Bonjour !";
+  return "Salam !";
+}
+
+function Card({ onClick, label, bg, shadow, color, art, progress, badge, wide }) {
   return (
     <button
       onClick={onClick}
       aria-label={label}
-      className="pop rounded-[32px] flex flex-col items-center justify-center gap-1 p-2"
-      style={{ background: bg, boxShadow: `0 7px 0 ${shadow}`, color }}
+      className={`pop relative rounded-[30px] flex flex-col items-center justify-end gap-1 px-2 pb-3 ${wide ? "w-full" : ""}`}
+      style={{ background: bg, boxShadow: `0 7px 0 ${shadow}`, color, minHeight: 0 }}
     >
-      {children}
-      <span className="text-lg font-black leading-tight text-center">{label}</span>
+      <div className="flex-1 flex items-center justify-center" style={{ marginTop: -4, paddingTop: 6 }}>
+        {art}
+      </div>
+      <span className="text-base font-black leading-tight text-center">{label}</span>
+      {progress !== undefined && (
+        <span className="absolute top-2 right-2">
+          <Ring value={progress.v} size={42} color={color} track={color + "33"}>
+            {Math.round(progress.v * 100)}%
+          </Ring>
+        </span>
+      )}
+      {badge}
     </button>
   );
 }
@@ -29,17 +51,36 @@ function Tile({ onClick, label, bg, shadow, color, children }) {
 function Home({ go, openParent }) {
   const { s } = useStore();
   const stars = starsOf(s);
+  const [hi, setHi] = useState(0);
+  const unlocked = unlockedOf(s);
+
+  const sayHi = () => {
+    setHi((n) => n + 1);
+    playSound({ text: "السَّلَامُ عَلَيْكُم" });
+  };
+
   return (
-    <div className="flex flex-col h-full p-4 gap-4" style={{ paddingTop: "max(16px, env(safe-area-inset-top))" }}>
-      <div className="flex items-center justify-between gap-2">
-        <div className="text-2xl font-black whitespace-nowrap" style={{ color: "#E2553A" }}>
-          Petit Nour <span aria-hidden>✨</span>
+    <div className="flex flex-col h-full relative" style={{ background: "linear-gradient(#9ADBFF 0%, #D6F1FF 38%, #BFE8A5 38%)" }}>
+      {/* ciel */}
+      <div className="absolute inset-x-0 top-0 pointer-events-none" style={{ height: 232 }} aria-hidden>
+        <div className="cloud" style={{ top: 70, left: "58%", width: 70 }} />
+        <div className="cloud" style={{ top: 120, left: "8%", width: 50, opacity: 0.8 }} />
+        <svg viewBox="0 0 400 90" preserveAspectRatio="none" className="absolute inset-x-0" style={{ bottom: 0, height: 96 }}>
+          <path d="M0 50 Q90 0 200 40 T400 30 V90 H0Z" fill="#9BDB8A" />
+          <path d="M0 68 Q120 30 240 62 T400 52 V90 H0Z" fill="#6DBE6B" />
+        </svg>
+      </div>
+
+      {/* barre du haut */}
+      <div className="relative flex items-center justify-between px-4 gap-2" style={{ paddingTop: "max(14px, env(safe-area-inset-top))" }}>
+        <div className="text-2xl font-black whitespace-nowrap" style={{ color: "#fff", textShadow: "0 2px 0 #0003" }}>
+          Petit Nour
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => go("recompenses")}
             className="pop flex items-center gap-1 rounded-full px-3 py-2 text-xl font-black whitespace-nowrap"
-            style={{ background: "#FFF0C2", color: "#C99100" }}
+            style={{ background: "#FFF0C2", color: "#B07F00", boxShadow: "0 4px 0 #0002" }}
             aria-label={`${stars} étoiles, voir mes autocollants`}
           >
             ⭐ {stars}
@@ -48,34 +89,105 @@ function Home({ go, openParent }) {
             onClick={openParent}
             aria-label="Espace parent"
             className="pop rounded-full flex items-center justify-center"
-            style={{ width: 44, height: 44, background: "#f1e6cd", fontSize: 20 }}
+            style={{ width: 44, height: 44, background: "#ffffffcc", fontSize: 20, boxShadow: "0 4px 0 #0002" }}
           >
             🔒
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 grid-rows-3 gap-4 flex-1 min-h-0">
-        <Tile onClick={() => go("alphabet")} label="Les lettres" bg="#FFE3DA" shadow="#f3b9a8" color="#E2553A">
-          <span className="ar" style={{ fontSize: 56, lineHeight: 1.1 }}>
-            أ ب
-          </span>
-        </Tile>
-        <Tile onClick={() => go("invocations")} label="Les petits mots" bg="#D6F3EE" shadow="#9ad9ce" color="#1E9C87">
-          <Art name="boy-reading" size={84} />
-        </Tile>
-        <Tile onClick={() => go("sourates")} label="Les sourates" bg="#E9E0FA" shadow="#c8b6ef" color="#7449C9">
-          <Art name="quran" size={84} />
-        </Tile>
-        <Tile onClick={() => go("jeux")} label="Les jeux" bg="#DCEBFF" shadow="#a9c9f5" color="#2F7BE0">
-          <Art name="ball" size={84} />
-        </Tile>
-        <Tile onClick={() => go("histoires")} label="Les histoires du soir" bg={NIGHT.cards[0]} shadow="#1B1F45" color={NIGHT.text}>
-          <Art name="moon" size={84} />
-        </Tile>
-        <Tile onClick={() => go("recompenses")} label="Mes autocollants" bg="#FFF0C2" shadow="#e6cf86" color="#C99100">
-          <Art name="gift" size={84} />
-        </Tile>
+      {/* mascotte + bulle */}
+      <div className="relative flex items-end gap-1 px-4 shrink-0" style={{ height: 156 }}>
+        <button onClick={sayHi} aria-label="Dire salam à Alifou" className={`pop shrink-0 ${hi ? "wiggle" : ""}`} key={`lion${hi}`} style={{ zIndex: 2 }}>
+          <Art name="lion" size={140} />
+        </button>
+        <div
+          className="relative rounded-3xl px-4 py-3 mb-12 font-black"
+          style={{ background: "#fff", color: "#3b2a1a", boxShadow: "0 5px 0 #0002", fontSize: 18, lineHeight: 1.25 }}
+        >
+          {greeting()}
+          <br />
+          <span style={{ color: "#E2553A" }}>On apprend ?</span>
+          <span
+            aria-hidden
+            style={{ position: "absolute", left: -9, bottom: 14, width: 0, height: 0, borderTop: "9px solid transparent", borderBottom: "9px solid transparent", borderRight: "11px solid #fff" }}
+          />
+        </div>
+      </div>
+
+      {/* feuille de cartes */}
+      <div
+        className="relative flex-1 min-h-0 overflow-y-auto grid grid-cols-2 gap-x-4 gap-y-5 px-4 pb-6 pt-8"
+        style={{ gridAutoRows: "minmax(170px, 1fr)" }}
+        style={{ background: "#FFF7E6", borderRadius: "36px 36px 0 0", boxShadow: "0 -5px 0 #0001", gridAutoRows: "minmax(170px, 1fr)" }}
+      >
+        <Card
+          onClick={() => go("alphabet")}
+          label="Les lettres"
+          bg="#FFE3DA"
+          shadow="#f3b9a8"
+          color="#D6452B"
+          art={
+            <div className="flex gap-1.5" dir="rtl" aria-hidden>
+              {["أ", "ب", "ت"].map((l, i) => (
+                <span
+                  key={l}
+                  className="rounded-2xl bg-white flex items-center justify-center"
+                  style={{ width: 44, height: 56, boxShadow: "0 3px 0 #f3b9a8", transform: `rotate(${(i - 1) * 7}deg)` }}
+                >
+                  <Glyph ch={l} size={38} color="#D6452B" />
+                </span>
+              ))}
+            </div>
+          }
+          progress={{ v: s.letters.length / LETTERS.length, t: s.letters.length }}
+        />
+        <Card onClick={() => go("invocations")} label="Les petits mots" bg="#D6F3EE" shadow="#9ad9ce" color="#16806E" art={<Art name="boy-reading" size={100} />} />
+        <Card
+          onClick={() => go("sourates")}
+          label="Les sourates"
+          bg="#E9E0FA"
+          shadow="#c8b6ef"
+          color="#6238B8"
+          art={<Art name="quran" size={100} />}
+          progress={{ v: s.surahs.length / SURAHS.length, t: s.surahs.length }}
+        />
+        <Card onClick={() => go("jeux")} label="Les jeux" bg="#DCEBFF" shadow="#a9c9f5" color="#1F63C4" art={<Art name="ball" size={100} />} />
+        <Card
+          onClick={() => go("histoires")}
+          label="Les histoires du soir"
+          bg={NIGHT.cards[0]}
+          shadow="#1B1F45"
+          color={NIGHT.text}
+          art={<Art name="moon" size={100} />}
+          progress={{ v: STORIES.filter((x) => s.stories.includes(x.id)).length / STORIES.length, t: STORIES.filter((x) => s.stories.includes(x.id)).length }}
+        />
+        <Card
+          onClick={() => go("recompenses")}
+          label="Mes autocollants"
+          bg="#FFF0C2"
+          shadow="#e6cf86"
+          color="#8F6600"
+          art={<Art name="gift" size={100} />}
+          progress={{ v: unlocked / STICKERS.length, t: unlocked }}
+        />
+        <div className="col-span-2 flex">
+          <Card
+            onClick={() => go("decouvrir")}
+            label="Découvrir : piliers, prophètes, rentrée, Aïd"
+            bg="#FFE9D2"
+            shadow="#efc49a"
+            color="#A8480F"
+            art={
+              <div className="flex gap-2">
+                <Art name="mosque" size={86} />
+                <Art name="kaaba" size={86} />
+                <Art name="sheep" size={86} />
+              </div>
+            }
+            wide
+          />
+        </div>
       </div>
     </div>
   );
@@ -88,14 +200,15 @@ function LetterCard({ item, index, seen, onOpen }) {
     <button
       onClick={() => onOpen(index)}
       aria-label={item.name}
-      className="pop aspect-square rounded-3xl flex items-center justify-center"
-      style={{
-        background: found ? c.bg : "#fff",
-        boxShadow: `0 5px 0 ${found ? c.fg + "55" : "#e8d9b8"}`,
-        border: found ? "none" : "3px dashed #e8d9b8",
-      }}
+      className="pop relative aspect-square rounded-3xl flex items-center justify-center"
+      style={{ background: c.bg, boxShadow: `0 5px 0 ${c.fg}44` }}
     >
-      <Glyph ch={item.letter} size={52} color={found ? c.fg : "#b9a98a"} />
+      {found && (
+        <span className="absolute top-1 left-1.5 text-xs" aria-label="Déjà découverte">
+          ⭐
+        </span>
+      )}
+      <Glyph ch={item.letter} size={52} color={c.fg} />
     </button>
   );
 }
@@ -104,6 +217,7 @@ function LetterDetail({ index, setIndex, onClose }) {
   const item = LETTERS[index];
   const c = PALETTE[index % PALETTE.length];
   const [tick, setTick] = useState(0);
+  const [tracing, setTracing] = useState(false);
 
   useEffect(() => {
     playSound({ audio: `audio/lettres/${item.id}.mp3`, text: item.name });
@@ -129,10 +243,22 @@ function LetterDetail({ index, setIndex, onClose }) {
         >
           ✖️
         </button>
+        <button
+          onClick={() => {
+            stopSound();
+            setTracing(true);
+          }}
+          aria-label="Écrire la lettre avec le doigt"
+          className="pop rounded-full flex items-center gap-2 px-5 font-black text-lg"
+          style={{ height: 64, background: c.fg, color: "#fff", boxShadow: "0 4px 0 #0003" }}
+        >
+          ✏️ Écrire
+        </button>
         <span className="text-xl font-black" style={{ color: c.fg }}>
           {index + 1} / {LETTERS.length}
         </span>
       </div>
+      {tracing && <Trace item={item} index={index} onClose={() => setTracing(false)} />}
 
       <button
         key={item.id}
@@ -197,19 +323,13 @@ function Alphabet({ goHome }) {
 
   return (
     <div className="relative h-full">
-      <div className="flex flex-col h-full p-4 gap-4" style={{ paddingTop: "max(16px, env(safe-area-inset-top))" }}>
-        <div className="flex items-center justify-between">
-          <BackButton onClick={goHome} />
-          <div className="text-xl font-black" style={{ color: "#C99100" }}>
-            ⭐ {seen.size} / {LETTERS.length}
-          </div>
-        </div>
-        <div dir="rtl" className="grid grid-cols-4 gap-3 overflow-y-auto pb-6">
+      <Page title="Les lettres" color="#D6452B" onBack={goHome} right={<Badge>⭐ {seen.size}/{LETTERS.length}</Badge>}>
+        <div dir="rtl" className="grid grid-cols-4 gap-3 pb-6">
           {LETTERS.map((item, i) => (
             <LetterCard key={item.id} item={item} index={i} seen={seen} onOpen={openLetter} />
           ))}
         </div>
-      </div>
+      </Page>
       {open !== null && <LetterDetail index={open} setIndex={openLetter} onClose={() => setOpen(null)} />}
     </div>
   );
@@ -218,11 +338,8 @@ function Alphabet({ goHome }) {
 function Invocations({ goHome }) {
   const [active, setActive] = useState(null);
   return (
-    <div className="flex flex-col h-full p-4 gap-4" style={{ paddingTop: "max(16px, env(safe-area-inset-top))" }}>
-      <div className="flex items-center">
-        <BackButton onClick={goHome} />
-      </div>
-      <div className="flex flex-col gap-4 overflow-y-auto pb-6">
+    <Page title="Les petits mots" color="#16806E" onBack={goHome}>
+      <div className="flex flex-col gap-4 pb-6">
         {INVOCATIONS.map((item, i) => {
           const c = PALETTE[(i + 1) % PALETTE.length];
           return (
@@ -249,7 +366,7 @@ function Invocations({ goHome }) {
           );
         })}
       </div>
-    </div>
+    </Page>
   );
 }
 
@@ -299,6 +416,7 @@ function Shell() {
   useEffect(() => {
     if (unlocked > s.claimed) {
       setCelebrate(STICKERS[unlocked - 1]);
+      sfx.star();
       update((p) => ({ ...p, claimed: unlocked }));
     }
   }, [unlocked, s.claimed]);
@@ -347,14 +465,17 @@ function Shell() {
 
   return (
     <div className="relative h-full w-full mx-auto overflow-hidden" style={{ maxWidth: 560 }}>
+      <div key={screen} className="screen-in h-full w-full">
       {screen === "home" && <Home go={setScreen} openParent={openParent} />}
       {screen === "alphabet" && <Alphabet goHome={goHome} />}
       {screen === "invocations" && <Invocations goHome={goHome} />}
       {screen === "histoires" && <Stories goHome={goHome} />}
       {screen === "sourates" && <Surahs goHome={goHome} />}
       {screen === "jeux" && <Games goHome={goHome} />}
+      {screen === "decouvrir" && <Themes goHome={goHome} />}
       {screen === "recompenses" && <Rewards goHome={goHome} />}
       {screen === "parent" && <Parent onClose={goHome} usage={() => usage.current} addTime={addTime} locked={locked} />}
+      </div>
       {locked && screen !== "parent" && <Rest openParent={openParent} />}
       {celebrate && !locked && <Celebration sticker={celebrate} onClose={() => setCelebrate(null)} />}
       {gate && (

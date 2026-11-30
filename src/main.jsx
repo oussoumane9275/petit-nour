@@ -5,4 +5,14 @@ import "@fontsource/amiri/arabic-700.css";
 import "./index.css";
 import App from "./App.jsx";
 
+import { sfx } from "./sfx.js";
+
+document.addEventListener(
+  "click",
+  (e) => {
+    if (e.target.closest && e.target.closest("button")) sfx.tap();
+  },
+  true
+);
+
 createRoot(document.getElementById("root")).render(<App />);

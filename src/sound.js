@@ -17,6 +17,29 @@ function speak(text) {
   window.speechSynthesis.speak(u);
 }
 
+// Consigne parlée en français ; enchaîne ensuite (même si la voix n'est pas disponible).
+export function sayFr(text, then) {
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    then && then();
+  };
+  if (!text || !("speechSynthesis" in window)) return finish();
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "fr-FR";
+    u.rate = 0.9;
+    u.onend = finish;
+    u.onerror = finish;
+    window.speechSynthesis.speak(u);
+    setTimeout(finish, 3500);
+  } catch {
+    finish();
+  }
+}
+
 export function playSound({ audio, text }) {
   stopSound();
   if (audio) {

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { SURAHS } from "./surahs.js";
 import { PALETTE } from "./data.js";
-import { BackButton, Screen } from "./ui.jsx";
+import { BackButton, Badge, Page } from "./ui.jsx";
 import { stopSound } from "./sound.js";
 import { useStore } from "./store.js";
 import Art from "./Art.jsx";
@@ -96,14 +96,8 @@ export default function Surahs({ goHome }) {
 
   return (
     <div className="relative h-full">
-      <Screen>
-        <div className="flex items-center justify-between">
-          <BackButton onClick={goHome} />
-          <div className="text-xl font-black" style={{ color: "#1E9C87" }}>
-            {s.surahs.length} / {SURAHS.length}
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-4 overflow-y-auto pb-6">
+      <Page title="Les sourates" color="#6238B8" onBack={goHome} right={<Badge>{s.surahs.length}/{SURAHS.length}</Badge>}>
+        <div className="grid grid-cols-2 gap-4 pb-6">
           {SURAHS.map((x, i) => {
             const c = PALETTE[i % PALETTE.length];
             return (
@@ -133,7 +127,7 @@ export default function Surahs({ goHome }) {
             );
           })}
         </div>
-      </Screen>
+      </Page>
       {surah && <Reader key={surah.id} surah={surah} color={color} onClose={() => setOpen(null)} />}
     </div>
   );

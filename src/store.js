@@ -6,11 +6,11 @@ const OLD_LETTERS_KEY = "petitnour-lettres-v1";
 const USAGE_KEY = "petitnour-usage-v1";
 
 export const today = () => new Date().toLocaleDateString("sv");
-export const starsOf = (s) => s.letters.length + s.stories.length + s.surahs.length + s.bonus;
+export const starsOf = (s) => s.letters.length + s.stories.length + s.surahs.length + s.traces.length + s.bonus;
 export const unlockedOf = (s) => Math.min(Math.floor(starsOf(s) / STARS_PER_STICKER), STICKERS.length);
 
 function fresh() {
-  return { letters: [], stories: [], surahs: [], bonus: 0, claimed: 0, limitMin: 0 };
+  return { letters: [], stories: [], surahs: [], traces: [], bonus: 0, claimed: 0, limitMin: 0 };
 }
 
 function load() {

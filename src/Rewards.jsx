@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { STICKERS, STARS_PER_STICKER } from "./stickers.js";
-import { BackButton, Screen } from "./ui.jsx";
+import { Badge, Page } from "./ui.jsx";
 import { starsOf, unlockedOf, useStore } from "./store.js";
 import Art from "./Art.jsx";
 
@@ -12,19 +12,13 @@ export default function Rewards({ goHome }) {
   const missing = STARS_PER_STICKER - (stars % STARS_PER_STICKER);
 
   return (
-    <Screen bg="#FFF7E6">
-      <div className="flex items-center justify-between">
-        <BackButton onClick={goHome} />
-        <div className="rounded-full px-4 py-2 text-2xl font-black" style={{ background: "#FFF0C2", color: "#C99100" }}>
-          ⭐ {stars}
-        </div>
-      </div>
-      <div className="text-center font-black" style={{ color: "#7449C9" }}>
+    <Page title="Mes autocollants" color="#F5B82E" ink="#5A3E00" onBack={goHome} right={<Badge bg="#ffffff88" color="#5A3E00">⭐ {stars}</Badge>}>
+      <div className="text-center font-black pb-3" style={{ color: "#7449C9" }}>
         {unlocked >= STICKERS.length
           ? "Bravo ! Tu as tous les autocollants !"
           : `Encore ${missing} ⭐ pour un nouvel autocollant`}
       </div>
-      <div className="grid grid-cols-3 gap-3 overflow-y-auto pb-6">
+      <div className="grid grid-cols-3 gap-3 pb-6">
         {STICKERS.map((st, i) => {
           const got = i < unlocked;
           return (
@@ -51,6 +45,6 @@ export default function Rewards({ goHome }) {
           );
         })}
       </div>
-    </Screen>
+    </Page>
   );
 }

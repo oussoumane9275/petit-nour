@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LETTERS, PALETTE } from "./data.js";
-import { playSound, stopSound } from "./sound.js";
-import { BackButton, Screen, shuffle } from "./ui.jsx";
+import { playSound, sayFr, stopSound } from "./sound.js";
+import { sfx } from "./sfx.js";
+import { BackButton, Page, Screen, shuffle } from "./ui.jsx";
 import { useStore } from "./store.js";
 import Art from "./Art.jsx";
 import Glyph from "./Glyph.jsx";
@@ -118,23 +119,41 @@ function ChoiceGame({ game, onExit }) {
   const [round, setRound] = useState(() => game.make());
   const [wrong, setWrong] = useState([]);
   const [ok, setOk] = useState(false);
+  const [hint, setHint] = useState(false);
   const timer = useRef(null);
+  const idle = useRef(null);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+      clearTimeout(idle.current);
+    },
+    []
+  );
   useEffect(() => {
-    if (n < ROUNDS) playSound(round.say);
+    if (n >= ROUNDS) return;
+    setHint(false);
+    clearTimeout(idle.current);
+    idle.current = setTimeout(() => setHint(true), 9000);
+    sayFr(round.hint, () => playSound(round.say));
   }, [round]);
 
   const choose = (o) => {
     if (ok || wrong.includes(o.key)) return;
     if (!o.correct) {
-      setWrong((w) => [...w, o.key]);
+      sfx.bad();
+      setWrong((w) => {
+        if (w.length + 1 >= 2) setHint(true);
+        return [...w, o.key];
+      });
       return;
     }
+    sfx.good();
     setOk(true);
     timer.current = setTimeout(() => {
       if (n + 1 >= ROUNDS) {
         award("bonus");
+        sfx.win();
         setN(ROUNDS);
       } else {
         setN(n + 1);
@@ -190,7 +209,7 @@ function ChoiceGame({ game, onExit }) {
                   key={o.key}
                   onClick={() => choose(o)}
                   aria-label="Réponse"
-                  className={`pop rounded-3xl bg-white flex items-center justify-center ${isWrong ? "wiggle" : ""}`}
+                  className={`pop rounded-3xl bg-white flex items-center justify-center ${isWrong ? "wiggle" : ""} ${hint && o.correct && !ok ? "pulse" : ""}`}
                   style={{
                     aspectRatio: "1",
                     opacity: isWrong ? 0.3 : 1,
@@ -230,7 +249,13 @@ function Memory({ onExit }) {
         if (a.art === b.art) {
           const nf = [...found, a.id, b.id];
           setFound(nf);
-          if (nf.length === cards.length) award("bonus");
+          sfx.good();
+          if (nf.length === cards.length) {
+            award("bonus");
+            sfx.win();
+          }
+        } else {
+          sfx.bad();
         }
         setOpen([]);
       }, 800);
@@ -303,11 +328,8 @@ export default function Games({ goHome }) {
 
   const tiles = [...GAMES.map((g) => ({ id: g.id, title: g.title, art: g.art })), { id: "memoire", title: "Les paires", art: "panda" }];
   return (
-    <Screen>
-      <div className="flex items-center">
-        <BackButton onClick={goHome} />
-      </div>
-      <div className="grid grid-cols-2 gap-4 overflow-y-auto pb-6">
+    <Page title="Les jeux" color="#1F63C4" onBack={goHome}>
+      <div className="grid grid-cols-2 gap-4 pb-6">
         {tiles.map((t, i) => {
           const c = PALETTE[(i + 3) % PALETTE.length];
           return (
@@ -326,6 +348,6 @@ export default function Games({ goHome }) {
           );
         })}
       </div>
-    </Screen>
+    </Page>
   );
 }
