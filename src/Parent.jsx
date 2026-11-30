@@ -4,7 +4,7 @@ import { STICKERS } from "./stickers.js";
 import { STORIES } from "./stories.js";
 import { THEMES } from "./themes.js";
 import { SURAHS } from "./surahs.js";
-import { starsOf, unlockedOf, useStore } from "./store.js";
+import { challengeOfDay, starsOf, today, unlockedOf, useStore } from "./store.js";
 import { BackButton, Screen, shuffle } from "./ui.jsx";
 import { sfxEnabled, setSfxEnabled } from "./sfx.js";
 
@@ -99,6 +99,28 @@ export default function Parent({ onClose, usage, addTime, locked }) {
       </div>
 
       <div className="flex flex-col gap-4 overflow-y-auto pb-8">
+        <Card title="Défi du jour (Alifou)">
+          <div className="text-sm font-bold" style={{ color: "#3b2a1a" }}>
+            Aujourd'hui : {challengeOfDay()}
+          </div>
+          {s.alifou.challenge === today() ? (
+            <div className="font-black" style={{ color: "#1E9C87" }}>
+              ✅ Validé, 2 étoiles offertes
+            </div>
+          ) : (
+            <button
+              onClick={() => update((p) => ({ ...p, bonus: p.bonus + 2, alifou: { ...p.alifou, challenge: today() } }))}
+              className="pop rounded-full px-4 py-3 font-black self-start"
+              style={{ background: "#FFF0C2", color: "#8F6600" }}
+            >
+              Mon enfant l'a fait ✅
+            </button>
+          )}
+          <div className="text-sm font-bold" style={{ color: "#8a7a5c" }}>
+            Série d'Alifou : {s.alifou.streak + (s.alifou.done.length >= 3 ? 1 : 0)} jour(s) de suite (3 habitudes sur 4 minimum).
+          </div>
+        </Card>
+
         <Card title="Temps de jeu par jour">
           <div className="flex flex-wrap gap-2">
             {LIMITS.map((l) => (

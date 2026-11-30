@@ -6,6 +6,7 @@ import Surahs from "./Surahs.jsx";
 import Games from "./Games.jsx";
 import Themes from "./Themes.jsx";
 import Trace from "./Trace.jsx";
+import Alifou from "./Alifou.jsx";
 import Rewards from "./Rewards.jsx";
 import Parent, { Gate } from "./Parent.jsx";
 import Art from "./Art.jsx";
@@ -15,7 +16,7 @@ import { sfx } from "./sfx.js";
 import { STORIES } from "./stories.js";
 import { SURAHS } from "./surahs.js";
 import { STICKERS } from "./stickers.js";
-import { StoreCtx, readUsage, starsOf, unlockedOf, useStore, useStoreState, writeUsage } from "./store.js";
+import { StoreCtx, readUsage, rollAlifou, starsOf, today, unlockedOf, useStore, useStoreState, writeUsage } from "./store.js";
 
 function greeting() {
   const h = new Date().getHours();
@@ -54,9 +55,11 @@ function Home({ go, openParent }) {
   const [hi, setHi] = useState(0);
   const unlocked = unlockedOf(s);
 
+  const left = 4 - s.alifou.done.length;
   const sayHi = () => {
     setHi((n) => n + 1);
     playSound({ text: "السَّلَامُ عَلَيْكُم" });
+    setTimeout(() => go("alifou"), 450);
   };
 
   return (
@@ -98,8 +101,17 @@ function Home({ go, openParent }) {
 
       {/* mascotte + bulle */}
       <div className="relative flex items-end gap-1 px-4 shrink-0" style={{ height: 156 }}>
-        <button onClick={sayHi} aria-label="Dire salam à Alifou" className={`pop shrink-0 ${hi ? "wiggle" : ""}`} key={`lion${hi}`} style={{ zIndex: 2 }}>
+        <button onClick={sayHi} aria-label="Dire salam à Alifou" className={`pop relative shrink-0 ${hi ? "wiggle" : ""}`} key={`lion${hi}`} style={{ zIndex: 2 }}>
           <Art name="lion" size={140} />
+          {left > 0 && (
+            <span
+              className="absolute -top-1 right-0 rounded-full flex items-center justify-center text-sm font-black pulse"
+              style={{ width: 28, height: 28, background: "#E2553A", color: "#fff", boxShadow: "0 3px 0 #0003" }}
+              aria-label={`${left} habitudes à faire avec Alifou`}
+            >
+              {left}
+            </span>
+          )}
         </button>
         <div
           className="relative rounded-3xl px-4 py-3 mb-12 font-black"
@@ -107,7 +119,7 @@ function Home({ go, openParent }) {
         >
           {greeting()}
           <br />
-          <span style={{ color: "#E2553A" }}>On apprend ?</span>
+          <span style={{ color: "#E2553A" }}>{left > 0 ? "Viens jouer avec moi !" : "À demain, inch'Allah !"}</span>
           <span
             aria-hidden
             style={{ position: "absolute", left: -9, bottom: 14, width: 0, height: 0, borderTop: "9px solid transparent", borderBottom: "9px solid transparent", borderRight: "11px solid #fff" }}
@@ -457,6 +469,13 @@ function Shell() {
     setLocked(false);
   };
 
+  useEffect(() => {
+    const roll = () => update((p) => (p.alifou.day === today() ? p : { ...p, alifou: rollAlifou(p.alifou) }));
+    roll();
+    document.addEventListener("visibilitychange", roll);
+    return () => document.removeEventListener("visibilitychange", roll);
+  }, []);
+
   const goHome = () => setScreen("home");
   const openParent = () => {
     stopSound();
@@ -473,6 +492,7 @@ function Shell() {
       {screen === "sourates" && <Surahs goHome={goHome} />}
       {screen === "jeux" && <Games goHome={goHome} />}
       {screen === "decouvrir" && <Themes goHome={goHome} />}
+      {screen === "alifou" && <Alifou goHome={goHome} />}
       {screen === "recompenses" && <Rewards goHome={goHome} />}
       {screen === "parent" && <Parent onClose={goHome} usage={() => usage.current} addTime={addTime} locked={locked} />}
       </div>
