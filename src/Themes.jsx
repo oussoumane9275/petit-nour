@@ -1,5 +1,11 @@
 import React, { useState } from "react";
-import { THEMES } from "./themes.js";
+import { THEMES as OTHER } from "./themes.js";
+import { STORIES } from "./stories.js";
+
+export const ALL_THEMES = [
+  { id: "soir", title: "Les histoires du soir", art: "moon", color: "#2B3170", bg: "#E4E6FA", night: true, items: STORIES, intro: undefined },
+  ...OTHER,
+];
 import { Badge, Page } from "./ui.jsx";
 import { useStore } from "./store.js";
 import Stories from "./Stories.jsx";
@@ -8,7 +14,7 @@ import Art from "./Art.jsx";
 export default function Themes({ goHome }) {
   const { s } = useStore();
   const [open, setOpen] = useState(null);
-  const theme = THEMES.find((t) => t.id === open);
+  const theme = ALL_THEMES.find((t) => t.id === open);
 
   if (theme) {
     return (
@@ -18,16 +24,16 @@ export default function Themes({ goHome }) {
         items={theme.items}
         title={theme.title}
         color={theme.color}
-        night={false}
+        night={!!theme.night}
         intro={theme.intro}
       />
     );
   }
 
   return (
-    <Page title="Découvrir" color="#C2561E" onBack={goHome}>
+    <Page title="Les histoires" color="#2B3170" onBack={goHome}>
       <div className="flex flex-col gap-4 pb-6">
-        {THEMES.map((t) => {
+        {ALL_THEMES.map((t) => {
           const done = t.items.filter((i) => s.stories.includes(i.id)).length;
           return (
             <button
@@ -41,7 +47,7 @@ export default function Themes({ goHome }) {
               <span className="flex-1 flex flex-col gap-1">
                 <span className="text-xl font-black leading-tight">{t.title}</span>
                 <span className="text-sm font-bold" style={{ color: "#6b5b3c" }}>
-                  {t.items.length} leçons
+                  {t.items.length} {t.night ? "histoires" : "leçons"}
                 </span>
               </span>
               <Badge bg={t.color + "22"} color={t.color}>

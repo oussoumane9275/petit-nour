@@ -5,7 +5,7 @@ export const THEMES = [
   {
     id: "piliers",
     title: "Les 5 piliers de l'islam",
-    art: "mosque",
+    art: "mosque-green",
     color: "#16806E",
     bg: "#D6F3EE",
     intro: "L'islam est comme une maison solide, construite sur cinq piliers.",
@@ -37,7 +37,7 @@ export const THEMES = [
       {
         id: "pilier-priere",
         title: "2. La prière",
-        cover: "prayer-mat",
+        cover: "dua-hands",
         emoji: "🕌",
         retient: "On prie Allah cinq fois par jour.",
         pages: [
@@ -91,12 +91,12 @@ export const THEMES = [
       {
         id: "pilier-ramadan",
         title: "4. Le Ramadan",
-        cover: "moon",
+        cover: "lantern",
         emoji: "🌙",
         retient: "Pendant le Ramadan, les grands jeûnent pour faire plaisir à Allah.",
         pages: [
           {
-            art: "moon",
+            art: "lantern",
             lines: [
               "Un mois par an, c'est le **Ramadan**. On voit la nouvelle lune dans le ciel.",
               "Les grands ne mangent et ne boivent pas pendant la journée. C'est le jeûne.",
@@ -223,12 +223,12 @@ export const THEMES = [
       {
         id: "prophete-yunus",
         title: "Yunus et la baleine",
-        cover: undefined,
+        cover: "whale",
         emoji: "🐋",
         retient: "Allah entend ceux qui l'appellent, même dans le noir.",
         pages: [
           {
-            emoji: "⛵",
+            art: "whale",
             lines: [
               "Le prophète **Yunus** (paix sur lui) était parti en bateau sur la grande mer.",
               "Une tempête arrive. Et une très grande baleine avale Yunus !",
@@ -316,7 +316,7 @@ export const THEMES = [
   {
     id: "rentree",
     title: "La rentrée des classes",
-    art: "boy-reading",
+    art: "chalkboard",
     color: "#1F63C4",
     bg: "#DCEBFF",
     intro: "C'est la rentrée ! Alifou et ses amis apprennent plein de choses.",
@@ -324,7 +324,7 @@ export const THEMES = [
       {
         id: "rentree-cartable",
         title: "Le cartable d'Alifou",
-        cover: "lion",
+        cover: "school-bus",
         emoji: "🎒",
         retient: "On dit « Bismillah » en sortant, et on demande à Allah de nous aider.",
         pages: [
@@ -336,7 +336,7 @@ export const THEMES = [
             ],
           },
           {
-            emoji: "🎒",
+            art: "bookshelf",
             lines: [
               "Alifou dit : « **Bismillah** ! » et il prend son cartable : un cahier, un crayon, une trousse.",
               "Il se sent déjà plus courageux.",
@@ -354,7 +354,7 @@ export const THEMES = [
       {
         id: "rentree-ami",
         title: "Un nouvel ami",
-        cover: "bird",
+        cover: "rabbit",
         emoji: "🤝",
         retient: "Dire « salam » et partager pour se faire des amis.",
         pages: [
@@ -377,7 +377,7 @@ export const THEMES = [
       {
         id: "rentree-science",
         title: "Rabbi zidni ilma",
-        cover: "boy-reading",
+        cover: "chalkboard",
         emoji: "📚",
         retient: "On demande à Allah de nous donner plus de science.",
         pages: [
@@ -410,7 +410,7 @@ export const THEMES = [
   {
     id: "aid",
     title: "La fête de l'Aïd",
-    art: "gift",
+    art: "lantern",
     color: "#B07F00",
     bg: "#FFF0C2",
     intro: "Il y a deux grandes fêtes en islam : l'Aïd al-Fitr et l'Aïd al-Adha.",

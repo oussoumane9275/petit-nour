@@ -2,6 +2,37 @@ import { createContext, useCallback, useContext, useState } from "react";
 import { STICKERS, STARS_PER_STICKER } from "./stickers.js";
 
 const KEY = "petitnour-v2";
+const PKEY = "petitnour-profiles";
+
+// Le premier enfant garde les clés historiques (sa progression d'avant est conservée).
+let activePid = "p1";
+export const setActiveProfile = (id) => {
+  activePid = id;
+};
+const keyFor = (base, id = activePid) => (id === "p1" ? base : `${base}:${id}`);
+
+export const AVATARS = ["lion", "girl-wave", "boy-wave", "girl-reading", "rabbit", "cat", "panda", "bear", "penguin", "elephant", "duck", "horse"];
+
+export function loadProfiles() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PKEY) || "null");
+    if (p && Array.isArray(p.list) && p.list.length) return p;
+  } catch {}
+  return { list: [{ id: "p1", name: "Mon enfant", avatar: "lion" }] };
+}
+export function saveProfiles(p) {
+  try {
+    localStorage.setItem(PKEY, JSON.stringify(p));
+  } catch {}
+}
+export function deleteProfileData(id) {
+  try {
+    localStorage.removeItem(keyFor(KEY, id));
+    localStorage.removeItem(keyFor("petitnour-usage-v1", id));
+  } catch {}
+}
+export const ProfilesCtx = createContext(null);
+export const useProfiles = () => useContext(ProfilesCtx);
 const OLD_LETTERS_KEY = "petitnour-lettres-v1";
 const USAGE_KEY = "petitnour-usage-v1";
 
@@ -54,7 +85,7 @@ function fresh() {
 
 function load() {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    const raw = JSON.parse(localStorage.getItem(keyFor(KEY)) || "null");
     if (raw) {
       const s = { ...fresh(), ...raw };
       s.alifou = rollAlifou(s.alifou);
@@ -63,7 +94,7 @@ function load() {
   } catch {}
   let letters = [];
   try {
-    letters = JSON.parse(localStorage.getItem(OLD_LETTERS_KEY) || "[]");
+    if (activePid === "p1") letters = JSON.parse(localStorage.getItem(OLD_LETTERS_KEY) || "[]");
   } catch {}
   const s = { ...fresh(), letters };
   s.claimed = unlockedOf(s); // pas de pluie d'autocollants à la migration
@@ -72,7 +103,7 @@ function load() {
 
 function save(s) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(s));
+    localStorage.setItem(keyFor(KEY), JSON.stringify(s));
   } catch {}
 }
 
@@ -96,7 +127,7 @@ export function useStoreState() {
   );
   const reset = useCallback(() => {
     try {
-      localStorage.removeItem(USAGE_KEY);
+      localStorage.removeItem(keyFor(USAGE_KEY));
     } catch {}
     update(() => fresh());
   }, [update]);
@@ -108,13 +139,13 @@ export const useStore = () => useContext(StoreCtx);
 
 export function readUsage() {
   try {
-    const u = JSON.parse(localStorage.getItem(USAGE_KEY) || "null");
+    const u = JSON.parse(localStorage.getItem(keyFor(USAGE_KEY)) || "null");
     if (u && u.day === today()) return u;
   } catch {}
   return { day: today(), sec: 0, extra: 0 };
 }
 export function writeUsage(u) {
   try {
-    localStorage.setItem(USAGE_KEY, JSON.stringify(u));
+    localStorage.setItem(keyFor(USAGE_KEY), JSON.stringify(u));
   } catch {}
 }

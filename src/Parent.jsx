@@ -4,7 +4,9 @@ import { STICKERS } from "./stickers.js";
 import { STORIES } from "./stories.js";
 import { THEMES } from "./themes.js";
 import { SURAHS } from "./surahs.js";
-import { challengeOfDay, starsOf, today, unlockedOf, useStore } from "./store.js";
+import { AVATARS, challengeOfDay, deleteProfileData, starsOf, today, unlockedOf, useProfiles, useStore } from "./store.js";
+import { Avatar } from "./Profiles.jsx";
+import Art from "./Art.jsx";
 import { BackButton, Screen, shuffle } from "./ui.jsx";
 import { sfxEnabled, setSfxEnabled } from "./sfx.js";
 
@@ -84,6 +86,19 @@ function Row({ label, value, total }) {
 
 export default function Parent({ onClose, usage, addTime, locked }) {
   const { s, update, reset } = useStore();
+  const { profiles, setProfiles, pid, current } = useProfiles();
+  const [delId, setDelId] = useState(null);
+  const patch = (id, change) => setProfiles({ ...profiles, list: profiles.list.map((x) => (x.id === id ? { ...x, ...change } : x)) });
+  const addChild = () => {
+    const used = new Set(profiles.list.map((x) => x.avatar));
+    const avatar = AVATARS.find((x) => !used.has(x)) || "lion";
+    setProfiles({ ...profiles, list: [...profiles.list, { id: "p" + Date.now().toString(36), name: "Enfant " + (profiles.list.length + 1), avatar }] });
+  };
+  const removeChild = (id) => {
+    deleteProfileData(id);
+    setProfiles({ ...profiles, list: profiles.list.filter((x) => x.id !== id) });
+    setDelId(null);
+  };
   const [confirm, setConfirm] = useState(false);
   const [sfxOn, setSfxOn] = useState(sfxEnabled());
   const min = Math.floor(usage().sec / 60);
@@ -99,6 +114,56 @@ export default function Parent({ onClose, usage, addTime, locked }) {
       </div>
 
       <div className="flex flex-col gap-4 overflow-y-auto pb-8">
+        <Card title="Les enfants">
+          {profiles.list.map((c) => (
+            <div key={c.id} className="rounded-2xl p-3 flex flex-col gap-2" style={{ background: c.id === pid ? "#EEF9F2" : "#FFF7E6" }}>
+              <div className="flex items-center gap-3">
+                <Avatar name={c.avatar} size={52} />
+                <input
+                  id={"name-" + c.id}
+                  value={c.name}
+                  maxLength={14}
+                  onChange={(e) => patch(c.id, { name: e.target.value })}
+                  aria-label="Prénom de l'enfant"
+                  className="flex-1 min-w-0 rounded-xl px-3 py-2 font-black"
+                  style={{ background: "#fff", color: "#3b2a1a", border: "2px solid #e8d9b8" }}
+                />
+                {c.id !== pid && profiles.list.length > 1 &&
+                  (delId === c.id ? (
+                    <button onClick={() => removeChild(c.id)} className="pop rounded-full px-3 py-2 text-sm font-black" style={{ background: "#E2553A", color: "#fff" }}>
+                      Effacer ?
+                    </button>
+                  ) : (
+                    <button onClick={() => setDelId(c.id)} aria-label="Supprimer cet enfant" className="pop rounded-full px-3 py-2" style={{ background: "#f1e6cd" }}>
+                      🗑️
+                    </button>
+                  ))}
+              </div>
+              <div className="flex gap-1.5 flex-wrap">
+                {AVATARS.map((av) => (
+                  <button
+                    key={av}
+                    onClick={() => patch(c.id, { avatar: av })}
+                    aria-label={"Avatar " + av}
+                    className="pop rounded-full bg-white flex items-center justify-center"
+                    style={{ width: 40, height: 40, outline: c.avatar === av ? "3px solid #7449C9" : "none" }}
+                  >
+                    <Art name={av} size={30} />
+                  </button>
+                ))}
+              </div>
+              {c.id === pid && (
+                <div className="text-xs font-bold" style={{ color: "#1E9C87" }}>
+                  En train de jouer
+                </div>
+              )}
+            </div>
+          ))}
+          <button onClick={addChild} className="pop rounded-full px-4 py-3 font-black self-start" style={{ background: "#E9E0FA", color: "#6238B8" }}>
+            + Ajouter un enfant
+          </button>
+        </Card>
+
         <Card title="Défi du jour (Alifou)">
           <div className="text-sm font-bold" style={{ color: "#3b2a1a" }}>
             Aujourd'hui : {challengeOfDay()}
@@ -151,7 +216,7 @@ export default function Parent({ onClose, usage, addTime, locked }) {
           )}
         </Card>
 
-        <Card title="Progression">
+        <Card title={"Progression de " + current.name}>
           <Row label="Lettres découvertes" value={s.letters.length} total={LETTERS.length} />
           <Row label="Lettres écrites au doigt" value={s.traces.length} total={LETTERS.length} />
           <Row label="Histoires et leçons lues" value={s.stories.length} total={STORIES.length + THEMES.reduce((n, t) => n + t.items.length, 0)} />

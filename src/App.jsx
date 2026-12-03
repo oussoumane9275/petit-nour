@@ -14,15 +14,17 @@ import Glyph from "./Glyph.jsx";
 import { Badge, Page, Ring } from "./ui.jsx";
 import { sfx } from "./sfx.js";
 import { STORIES } from "./stories.js";
+import { THEMES } from "./themes.js";
 import { SURAHS } from "./surahs.js";
 import { STICKERS } from "./stickers.js";
-import { StoreCtx, readUsage, rollAlifou, starsOf, today, unlockedOf, useStore, useStoreState, writeUsage } from "./store.js";
+import { StoreCtx, ProfilesCtx, loadProfiles, readUsage, rollAlifou, saveProfiles, setActiveProfile, starsOf, today, unlockedOf, useProfiles, useStore, useStoreState, writeUsage } from "./store.js";
+import Picker, { Avatar } from "./Profiles.jsx";
 
 function greeting() {
   const h = new Date().getHours();
-  if (h < 5 || h >= 19) return "Bonsoir !";
-  if (h < 12) return "Bonjour !";
-  return "Salam !";
+  if (h < 5 || h >= 19) return "Bonsoir";
+  if (h < 12) return "Bonjour";
+  return "Salam";
 }
 
 function Card({ onClick, label, bg, shadow, color, art, progress, badge, wide }) {
@@ -51,11 +53,16 @@ function Card({ onClick, label, bg, shadow, color, art, progress, badge, wide })
 
 function Home({ go, openParent }) {
   const { s } = useStore();
+  const { profiles, current, choose } = useProfiles();
+  const who = current.name && current.name !== "Mon enfant" ? " " + current.name : "";
   const stars = starsOf(s);
   const [hi, setHi] = useState(0);
   const unlocked = unlockedOf(s);
 
   const left = 4 - s.alifou.done.length;
+  const everyStory = [...STORIES, ...THEMES.flatMap((t) => t.items)];
+  const storiesTotal = everyStory.length;
+  const storiesDone = everyStory.filter((x) => s.stories.includes(x.id)).length;
   const sayHi = () => {
     setHi((n) => n + 1);
     playSound({ text: "السَّلَامُ عَلَيْكُم" });
@@ -76,9 +83,26 @@ function Home({ go, openParent }) {
 
       {/* barre du haut */}
       <div className="relative flex items-center justify-between px-4 gap-2" style={{ paddingTop: "max(14px, env(safe-area-inset-top))" }}>
-        <div className="text-2xl font-black whitespace-nowrap" style={{ color: "#fff", textShadow: "0 2px 0 #0003" }}>
-          Petit Nour
-        </div>
+        {profiles.list.length > 1 ? (
+          <button
+            onClick={() => choose(null)}
+            aria-label={`${current.name}, changer d'enfant`}
+            className="pop flex items-center gap-2 rounded-full pr-4 min-w-0"
+            style={{ background: "#ffffffcc", boxShadow: "0 4px 0 #0002" }}
+          >
+            <Avatar name={current.avatar} size={44} />
+            <span className="font-black truncate" style={{ color: "#3b2a1a", maxWidth: 110 }}>
+              {current.name}
+            </span>
+            <span aria-hidden style={{ fontSize: 12 }}>
+              ▼
+            </span>
+          </button>
+        ) : (
+          <div className="text-2xl font-black whitespace-nowrap" style={{ color: "#fff", textShadow: "0 2px 0 #0003" }}>
+            Petit Nour
+          </div>
+        )}
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => go("recompenses")}
@@ -117,9 +141,13 @@ function Home({ go, openParent }) {
           className="relative rounded-3xl px-4 py-3 mb-12 font-black"
           style={{ background: "#fff", color: "#3b2a1a", boxShadow: "0 5px 0 #0002", fontSize: 18, lineHeight: 1.25 }}
         >
-          {greeting()}
-          <br />
-          <span style={{ color: "#E2553A" }}>{left > 0 ? "Viens jouer avec moi !" : "À demain, inch'Allah !"}</span>
+          <span className="block truncate" style={{ maxWidth: 190 }}>
+            {greeting()}
+            {who} !
+          </span>
+          <span className="block" style={{ color: "#E2553A", fontSize: 16 }}>
+            {left > 0 ? "Viens jouer avec moi !" : "À demain, inch'Allah !"}
+          </span>
           <span
             aria-hidden
             style={{ position: "absolute", left: -9, bottom: 14, width: 0, height: 0, borderTop: "9px solid transparent", borderBottom: "9px solid transparent", borderRight: "11px solid #fff" }}
@@ -166,13 +194,13 @@ function Home({ go, openParent }) {
         />
         <Card onClick={() => go("jeux")} label="Les jeux" bg="#DCEBFF" shadow="#a9c9f5" color="#1F63C4" art={<Art name="ball" size={100} />} />
         <Card
-          onClick={() => go("histoires")}
-          label="Les histoires du soir"
+          onClick={() => go("decouvrir")}
+          label="Les histoires"
           bg={NIGHT.cards[0]}
           shadow="#1B1F45"
           color={NIGHT.text}
           art={<Art name="moon" size={100} />}
-          progress={{ v: STORIES.filter((x) => s.stories.includes(x.id)).length / STORIES.length, t: STORIES.filter((x) => s.stories.includes(x.id)).length }}
+          progress={{ v: storiesDone / storiesTotal, t: storiesDone }}
         />
         <Card
           onClick={() => go("recompenses")}
@@ -183,23 +211,6 @@ function Home({ go, openParent }) {
           art={<Art name="gift" size={100} />}
           progress={{ v: unlocked / STICKERS.length, t: unlocked }}
         />
-        <div className="col-span-2 flex">
-          <Card
-            onClick={() => go("decouvrir")}
-            label="Découvrir : piliers, prophètes, rentrée, Aïd"
-            bg="#FFE9D2"
-            shadow="#efc49a"
-            color="#A8480F"
-            art={
-              <div className="flex gap-2">
-                <Art name="mosque" size={86} />
-                <Art name="kaaba" size={86} />
-                <Art name="sheep" size={86} />
-              </div>
-            }
-            wide
-          />
-        </div>
       </div>
     </div>
   );
@@ -511,11 +522,43 @@ function Shell() {
   );
 }
 
-export default function App() {
+function Inner() {
   const store = useStoreState();
   return (
     <StoreCtx.Provider value={store}>
       <Shell />
     </StoreCtx.Provider>
+  );
+}
+
+export default function App() {
+  const [profiles, setProfiles] = useState(loadProfiles);
+  const [pid, setPid] = useState(() => (profiles.list.length === 1 ? profiles.list[0].id : null));
+
+  const persist = (next) => {
+    setProfiles(next);
+    saveProfiles(next);
+  };
+  const choose = (id) => {
+    stopSound();
+    setPid(id);
+  };
+  const current = profiles.list.find((p) => p.id === pid) || profiles.list[0];
+  const value = { profiles, setProfiles: persist, pid, current, choose };
+
+  if (pid === null) {
+    return (
+      <ProfilesCtx.Provider value={value}>
+        <div className="h-full w-full mx-auto overflow-hidden" style={{ maxWidth: 560 }}>
+          <Picker />
+        </div>
+      </ProfilesCtx.Provider>
+    );
+  }
+  setActiveProfile(pid);
+  return (
+    <ProfilesCtx.Provider value={value}>
+      <Inner key={pid} />
+    </ProfilesCtx.Provider>
   );
 }

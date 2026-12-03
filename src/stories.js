@@ -93,6 +93,7 @@ export const STORIES = [
       },
       {
         emoji: "🐰",
+        art: "rabbit",
         lines: [
           "Plus loin, Doudou le lapin saute dans l'herbe.",
           "« **Salam**, Doudou ! » — « **Wa alaykum salam**, Alifou ! »",
@@ -133,7 +134,7 @@ export const STORIES = [
       },
       {
         emoji: "⚽",
-        art: "ball",
+        art: "cubes",
         lines: [
           "Il prend **un** ballon : pof, dans le coffre !",
           "Il prend **deux** cubes : pof, pof !",
@@ -223,11 +224,12 @@ export const STORIES = [
     id: "pardon",
     title: "Pardon, Doudou",
     emoji: "🧱",
-    cover: "lion",
+    cover: "rabbit",
     retient: "Demander pardon et pardonner.",
     pages: [
       {
         emoji: "🧱",
+        art: "cubes",
         lines: [
           "Doudou le lapin a fait une grande tour de cubes. Elle est très, très haute.",
           "Alifou court… et **boum !** il fait tomber la tour sans le vouloir.",
@@ -236,6 +238,7 @@ export const STORIES = [
       },
       {
         emoji: "🥺",
+        art: "rabbit",
         lines: [
           "« **Pardon**, Doudou, dit Alifou. Je n'ai pas fait exprès. »",
           "Doudou renifle. Puis il sourit : « C'est pardonné. »",
@@ -243,6 +246,7 @@ export const STORIES = [
       },
       {
         emoji: "🏗️",
+        art: "cubes",
         lines: [
           "Alors ils refont la tour **ensemble**, cube après cube. Elle est encore plus haute qu'avant !",
           "« **Alhamdulillah** ! » disent-ils.",
