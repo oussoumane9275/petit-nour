@@ -11,7 +11,8 @@ import Rewards from "./Rewards.jsx";
 import Parent, { Gate } from "./Parent.jsx";
 import Art from "./Art.jsx";
 import Glyph from "./Glyph.jsx";
-import { Badge, Page, Ring } from "./ui.jsx";
+import { Badge, Btn, Page, Ring, Sky, raised, shade } from "./ui.jsx";
+import Icon from "./Icons.jsx";
 import { sfx } from "./sfx.js";
 import { STORIES } from "./stories.js";
 import { THEMES } from "./themes.js";
@@ -27,26 +28,34 @@ function greeting() {
   return "Salam";
 }
 
-function Card({ onClick, label, bg, shadow, color, art, progress, badge, wide }) {
+function Card({ onClick, label, color, ink = "#fff", art, progress, index = 0 }) {
+  const dark = ink === "#fff";
   return (
     <button
       onClick={onClick}
       aria-label={label}
-      className={`pop relative rounded-[30px] flex flex-col items-center justify-end gap-1 px-2 pb-3 ${wide ? "w-full" : ""}`}
-      style={{ background: bg, boxShadow: `0 7px 0 ${shadow}`, color, minHeight: 0 }}
+      className="press pop-in relative overflow-hidden rounded-[30px] flex flex-col items-center justify-end gap-1 px-2 pb-3"
+      style={{ ...raised(color, 8), color: ink, minHeight: 0, animationDelay: `${0.12 + index * 0.07}s` }}
     >
-      <div className="flex-1 flex items-center justify-center" style={{ marginTop: -4, paddingTop: 6 }}>
-        {art}
+      {/* décor : grosses bulles translucides et petits éclats */}
+      <span aria-hidden className="absolute rounded-full" style={{ width: 130, height: 130, left: -42, top: -48, background: "#ffffff26" }} />
+      <span aria-hidden className="absolute rounded-full" style={{ width: 96, height: 96, right: -30, bottom: 30, background: shade(color, -0.12) + "66" }} />
+
+      <div className="relative flex-1 flex items-center justify-center" style={{ paddingTop: 8 }}>
+        {/* halo clair derrière le dessin pour qu'il ressorte */}
+        <span aria-hidden className="absolute rounded-full" style={{ width: 122, height: 122, background: "radial-gradient(circle, #ffffff66 0%, #ffffff00 68%)" }} />
+        <div className="relative">{art}</div>
       </div>
-      <span className="text-base font-black leading-tight text-center">{label}</span>
+      <span className="relative text-lg font-bold leading-tight text-center" style={{ textShadow: dark ? "0 2px 0 #00000026" : "0 1px 0 #ffffff66" }}>
+        {label}
+      </span>
       {progress !== undefined && (
-        <span className="absolute top-2 right-2">
-          <Ring value={progress.v} size={42} color={color} track={color + "33"}>
+        <span className="absolute top-2.5 right-2.5">
+          <Ring value={progress.v} size={42} color={dark ? "#fff" : "#5A3A00"} track={dark ? "#ffffff40" : "#5A3A0026"}>
             {Math.round(progress.v * 100)}%
           </Ring>
         </span>
       )}
-      {badge}
     </button>
   );
 }
@@ -70,16 +79,8 @@ function Home({ go, openParent }) {
   };
 
   return (
-    <div className="flex flex-col h-full relative" style={{ background: "linear-gradient(#9ADBFF 0%, #D6F1FF 38%, #BFE8A5 38%)" }}>
-      {/* ciel */}
-      <div className="absolute inset-x-0 top-0 pointer-events-none" style={{ height: 232 }} aria-hidden>
-        <div className="cloud" style={{ top: 70, left: "58%", width: 70 }} />
-        <div className="cloud" style={{ top: 120, left: "8%", width: 50, opacity: 0.8 }} />
-        <svg viewBox="0 0 400 90" preserveAspectRatio="none" className="absolute inset-x-0" style={{ bottom: 0, height: 96 }}>
-          <path d="M0 50 Q90 0 200 40 T400 30 V90 H0Z" fill="#9BDB8A" />
-          <path d="M0 68 Q120 30 240 62 T400 52 V90 H0Z" fill="#6DBE6B" />
-        </svg>
-      </div>
+    <div className="flex flex-col h-full relative" style={{ background: "linear-gradient(#6FCBF5 0%, #BDEBFF 40%, #8CCF6E 40%)" }}>
+      <Sky />
 
       {/* barre du haut */}
       <div className="relative flex items-center justify-between px-4 gap-2" style={{ paddingTop: "max(14px, env(safe-area-inset-top))" }}>
@@ -87,130 +88,88 @@ function Home({ go, openParent }) {
           <button
             onClick={() => choose(null)}
             aria-label={`${current.name}, changer d'enfant`}
-            className="pop flex items-center gap-2 rounded-full pr-4 min-w-0"
-            style={{ background: "#ffffffcc", boxShadow: "0 4px 0 #0002" }}
+            className="press flex items-center gap-2 rounded-full pr-4 min-w-0"
+            style={{ ...raised("#ffffff", 5), color: "#3b2a1a", height: 52 }}
           >
-            <Avatar name={current.avatar} size={44} />
-            <span className="font-black truncate" style={{ color: "#3b2a1a", maxWidth: 110 }}>
+            <Avatar name={current.avatar} size={46} />
+            <span className="font-bold truncate" style={{ maxWidth: 104 }}>
               {current.name}
             </span>
-            <span aria-hidden style={{ fontSize: 12 }}>
+            <span aria-hidden style={{ fontSize: 11, color: "#8a7a5c" }}>
               ▼
             </span>
           </button>
         ) : (
-          <div className="text-2xl font-black whitespace-nowrap" style={{ color: "#fff", textShadow: "0 2px 0 #0003" }}>
+          <div className="text-[26px] font-bold whitespace-nowrap" style={{ color: "#fff", textShadow: "0 3px 0 #0003" }}>
             Petit Nour
           </div>
         )}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={() => go("recompenses")}
-            className="pop flex items-center gap-1 rounded-full px-3 py-2 text-xl font-black whitespace-nowrap"
-            style={{ background: "#FFF0C2", color: "#B07F00", boxShadow: "0 4px 0 #0002" }}
-            aria-label={`${stars} étoiles, voir mes autocollants`}
-          >
-            ⭐ {stars}
-          </button>
-          <button
-            onClick={openParent}
-            aria-label="Espace parent"
-            className="pop rounded-full flex items-center justify-center"
-            style={{ width: 44, height: 44, background: "#ffffffcc", fontSize: 20, boxShadow: "0 4px 0 #0002" }}
-          >
-            🔒
-          </button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Btn pill size={48} color="#FFD45C" ink="#7A5200" onClick={() => go("recompenses")} label={`${stars} étoiles, voir mes autocollants`}>
+            <Icon name="star" size={24} color="#F59E00" />
+            <span className="text-xl font-bold">{stars}</span>
+          </Btn>
+          <Btn size={48} color="#ffffff" ink="#9a8a6a" onClick={openParent} label="Espace parent">
+            <Icon name="lock" size={22} />
+          </Btn>
         </div>
       </div>
 
       {/* mascotte + bulle */}
-      <div className="relative flex items-end gap-1 px-4 shrink-0" style={{ height: 156 }}>
-        <button onClick={sayHi} aria-label="Dire salam à Alifou" className={`pop relative shrink-0 ${hi ? "wiggle" : ""}`} key={`lion${hi}`} style={{ zIndex: 2 }}>
-          <Art name="lion" size={140} />
+      <div className="relative flex items-end gap-2 px-4 shrink-0" style={{ height: 160 }}>
+        <button onClick={sayHi} aria-label="Dire salam à Alifou" className={`relative shrink-0 ${hi ? "wiggle" : ""}`} key={`lion${hi}`} style={{ zIndex: 2 }}>
+          <span aria-hidden className="absolute rounded-full" style={{ left: 18, right: 14, bottom: 0, height: 16, background: "radial-gradient(ellipse, #00000040, transparent 70%)" }} />
+          <div className="floaty">
+            <Art name="lion" size={142} />
+          </div>
           {left > 0 && (
             <span
-              className="absolute -top-1 right-0 rounded-full flex items-center justify-center text-sm font-black pulse"
-              style={{ width: 28, height: 28, background: "#E2553A", color: "#fff", boxShadow: "0 3px 0 #0003" }}
+              className="absolute -top-1 right-0 rounded-full flex items-center justify-center text-sm font-bold breathe"
+              style={{ width: 30, height: 30, background: "#FF5A3C", color: "#fff", boxShadow: "0 3px 0 #b3361b, inset 0 1px 0 #ffffff66" }}
               aria-label={`${left} habitudes à faire avec Alifou`}
             >
               {left}
             </span>
           )}
         </button>
-        <div
-          className="relative rounded-3xl px-4 py-3 mb-12 font-black"
-          style={{ background: "#fff", color: "#3b2a1a", boxShadow: "0 5px 0 #0002", fontSize: 18, lineHeight: 1.25 }}
-        >
+        <div className="relative rounded-3xl px-4 py-3 mb-12 font-bold" style={{ background: "#fff", color: "#3b2a1a", boxShadow: "0 5px 0 #0002, 0 10px 18px #0001", fontSize: 18, lineHeight: 1.25 }}>
           <span className="block truncate" style={{ maxWidth: 190 }}>
             {greeting()}
             {who} !
           </span>
-          <span className="block" style={{ color: "#E2553A", fontSize: 16 }}>
+          <span className="block" style={{ color: "#FF5A3C", fontSize: 16 }}>
             {left > 0 ? "Viens jouer avec moi !" : "À demain, inch'Allah !"}
           </span>
-          <span
-            aria-hidden
-            style={{ position: "absolute", left: -9, bottom: 14, width: 0, height: 0, borderTop: "9px solid transparent", borderBottom: "9px solid transparent", borderRight: "11px solid #fff" }}
-          />
+          <span aria-hidden style={{ position: "absolute", left: -9, bottom: 14, width: 0, height: 0, borderTop: "9px solid transparent", borderBottom: "9px solid transparent", borderRight: "11px solid #fff" }} />
         </div>
       </div>
 
       {/* feuille de cartes */}
       <div
-        className="relative flex-1 min-h-0 overflow-y-auto grid grid-cols-2 gap-x-4 gap-y-5 px-4 pb-6 pt-8"
-        style={{ gridAutoRows: "minmax(170px, 1fr)" }}
-        style={{ background: "#FFF7E6", borderRadius: "36px 36px 0 0", boxShadow: "0 -5px 0 #0001", gridAutoRows: "minmax(170px, 1fr)" }}
+        className="relative flex-1 min-h-0 overflow-y-auto grid grid-cols-2 gap-x-4 gap-y-5 px-4 pb-6 pt-7"
+        style={{ background: "#FFF6E3", borderRadius: "40px 40px 0 0", boxShadow: "0 -6px 0 #0000000d, 0 -14px 24px #00000014", gridAutoRows: "minmax(170px, 1fr)" }}
       >
         <Card
+          index={0}
           onClick={() => go("alphabet")}
           label="Les lettres"
-          bg="#FFE3DA"
-          shadow="#f3b9a8"
-          color="#D6452B"
+          color="#FF7A5C"
           art={
             <div className="flex gap-1.5" dir="rtl" aria-hidden>
               {["أ", "ب", "ت"].map((l, i) => (
-                <span
-                  key={l}
-                  className="rounded-2xl bg-white flex items-center justify-center"
-                  style={{ width: 44, height: 56, boxShadow: "0 3px 0 #f3b9a8", transform: `rotate(${(i - 1) * 7}deg)` }}
-                >
-                  <Glyph ch={l} size={38} color="#D6452B" />
+                <span key={l} className="rounded-2xl bg-white flex items-center justify-center" style={{ width: 42, height: 54, boxShadow: "0 4px 0 #c9482c, 0 8px 10px #0002", transform: `rotate(${(i - 1) * 8}deg) translateY(${i === 1 ? -4 : 0}px)` }}>
+                  <Glyph ch={l} size={36} color="#E0502F" />
                 </span>
               ))}
             </div>
           }
-          progress={{ v: s.letters.length / LETTERS.length, t: s.letters.length }}
+          progress={{ v: s.letters.length / LETTERS.length }}
         />
-        <Card onClick={() => go("invocations")} label="Les petits mots" bg="#D6F3EE" shadow="#9ad9ce" color="#16806E" art={<Art name="boy-reading" size={100} />} />
-        <Card
-          onClick={() => go("sourates")}
-          label="Les sourates"
-          bg="#E9E0FA"
-          shadow="#c8b6ef"
-          color="#6238B8"
-          art={<Art name="quran" size={100} />}
-          progress={{ v: s.surahs.length / SURAHS.length, t: s.surahs.length }}
-        />
-        <Card onClick={() => go("jeux")} label="Les jeux" bg="#DCEBFF" shadow="#a9c9f5" color="#1F63C4" art={<Art name="ball" size={100} />} />
-        <Card
-          onClick={() => go("decouvrir")}
-          label="Les histoires"
-          bg={NIGHT.cards[0]}
-          shadow="#1B1F45"
-          color={NIGHT.text}
-          art={<Art name="moon" size={100} />}
-          progress={{ v: storiesDone / storiesTotal, t: storiesDone }}
-        />
-        <Card
-          onClick={() => go("recompenses")}
-          label="Mes autocollants"
-          bg="#FFF0C2"
-          shadow="#e6cf86"
-          color="#8F6600"
-          art={<Art name="gift" size={100} />}
-          progress={{ v: unlocked / STICKERS.length, t: unlocked }}
-        />
+        <Card index={1} onClick={() => go("invocations")} label="Les petits mots" color="#27B89C" art={<Art name="boy-reading" size={104} />} />
+        <Card index={2} onClick={() => go("sourates")} label="Les sourates" color="#8D6BEF" art={<Art name="quran" size={104} />} progress={{ v: s.surahs.length / SURAHS.length }} />
+        <Card index={3} onClick={() => go("jeux")} label="Les jeux" color="#3D9BFF" art={<Art name="ball" size={104} />} />
+        <Card index={4} onClick={() => go("decouvrir")} label="Les histoires" color="#4B52C9" art={<Art name="moon" size={104} />} progress={{ v: storiesDone / storiesTotal }} />
+        <Card index={5} onClick={() => go("recompenses")} label="Mes autocollants" color="#FFB82E" ink="#5A3A00" art={<Art name="gift" size={104} />} progress={{ v: unlocked / STICKERS.length }} />
       </div>
     </div>
   );
@@ -255,29 +214,33 @@ function LetterDetail({ index, setIndex, onClose }) {
       style={{ background: c.bg, paddingTop: "max(20px, env(safe-area-inset-top))" }}
     >
       <div className="w-full flex justify-between items-center">
-        <button
+        <Btn
+          color="#ffffff"
+          ink={c.fg}
+          size={60}
           onClick={() => {
             stopSound();
             onClose();
           }}
-          aria-label="Retour aux lettres"
-          className="pop rounded-full flex items-center justify-center"
-          style={{ width: 64, height: 64, background: "#fff", boxShadow: "0 4px 0 #0002", fontSize: 28 }}
+          label="Retour aux lettres"
         >
-          ✖️
-        </button>
-        <button
+          <Icon name="close" size={28} width={3.6} />
+        </Btn>
+        <Btn
+          pill
+          size={56}
+          color={c.fg}
+          ink="#fff"
           onClick={() => {
             stopSound();
             setTracing(true);
           }}
-          aria-label="Écrire la lettre avec le doigt"
-          className="pop rounded-full flex items-center gap-2 px-5 font-black text-lg"
-          style={{ height: 64, background: c.fg, color: "#fff", boxShadow: "0 4px 0 #0003" }}
+          label="Écrire la lettre avec le doigt"
         >
-          ✏️ Écrire
-        </button>
-        <span className="text-xl font-black" style={{ color: c.fg }}>
+          <Icon name="pencil" size={24} width={3} />
+          <span className="text-lg">Écrire</span>
+        </Btn>
+        <span className="text-xl font-bold" style={{ color: c.fg }}>
           {index + 1} / {LETTERS.length}
         </span>
       </div>
@@ -287,10 +250,13 @@ function LetterDetail({ index, setIndex, onClose }) {
         key={item.id}
         onClick={() => playSound({ audio: `audio/lettres/${item.id}.mp3`, text: item.name })}
         aria-label={`Écouter la lettre ${item.name}`}
-        className="pop bounce-in flex-1 w-full rounded-[40px] bg-white flex items-center justify-center"
-        style={{ boxShadow: `0 8px 0 ${c.fg}55`, maxHeight: "38%" }}
+        className="press bounce-in relative flex-1 w-full rounded-[40px] flex items-center justify-center"
+        style={{ ...raised("#ffffff", 8), "--lipc": c.fg + "66", "--glow": c.fg + "33", maxHeight: "38%" }}
       >
         <Glyph ch={item.letter} size={170} color={c.fg} />
+        <span className="absolute top-4 right-5" style={{ color: c.fg, opacity: 0.55 }}>
+          <Icon name="sound" size={28} />
+        </span>
       </button>
 
       <button
@@ -299,36 +265,29 @@ function LetterDetail({ index, setIndex, onClose }) {
           setTick((t) => t + 1);
         }}
         aria-label={`Écouter le mot ${item.fr}`}
-        className={`pop flex-1 w-full rounded-[40px] bg-white flex flex-col items-center justify-center gap-1 ${tick ? "wiggle" : ""}`}
+        className={`press relative flex-1 w-full rounded-[40px] flex flex-col items-center justify-center gap-1 ${tick ? "wiggle" : ""}`}
         key={`w${item.id}${tick}`}
-        style={{ boxShadow: `0 8px 0 ${c.fg}55`, maxHeight: "34%" }}
+        style={{ ...raised("#ffffff", 8), "--lipc": c.fg + "66", "--glow": c.fg + "33", maxHeight: "34%" }}
       >
         <Art name={item.art} emoji={item.emoji} size={150} />
         <span className="ar" style={{ fontSize: 40, color: c.fg }}>
           {item.word}
         </span>
-        <span className="text-sm font-bold" style={{ color: "#8a7a5c" }}>
+        <span className="text-sm font-semibold" style={{ color: "#8a7a5c" }}>
           {item.fr}
+        </span>
+        <span className="absolute top-4 right-5" style={{ color: c.fg, opacity: 0.55 }}>
+          <Icon name="sound" size={26} />
         </span>
       </button>
 
       <div className="w-full flex justify-between">
-        <button
-          onClick={next}
-          aria-label="Lettre suivante"
-          className="pop rounded-full flex items-center justify-center"
-          style={{ width: 84, height: 84, background: c.fg, color: "#fff", fontSize: 44, boxShadow: "0 5px 0 #0003" }}
-        >
-          ⬅️
-        </button>
-        <button
-          onClick={prev}
-          aria-label="Lettre précédente"
-          className="pop rounded-full flex items-center justify-center"
-          style={{ width: 84, height: 84, background: c.fg, color: "#fff", fontSize: 44, boxShadow: "0 5px 0 #0003" }}
-        >
-          ➡️
-        </button>
+        <Btn size={84} color={c.fg} ink="#fff" onClick={next} label="Lettre suivante">
+          <Icon name="back" size={42} width={3.6} />
+        </Btn>
+        <Btn size={84} color={c.fg} ink="#fff" onClick={prev} label="Lettre précédente">
+          <Icon name="next" size={42} width={3.6} />
+        </Btn>
       </div>
     </div>
   );
@@ -420,7 +379,7 @@ function Rest({ openParent }) {
       <div className="text-3xl font-black">C'est l'heure de se reposer</div>
       <div className="text-lg font-bold opacity-80">À demain, inch'Allah !</div>
       <button onClick={openParent} className="pop rounded-full px-6 py-3 font-black" style={{ background: "#ffffff22", color: NIGHT.text }}>
-        🔒 Parent
+        <span className="inline-flex items-center gap-2"><Icon name="lock" size={20} /> Parent</span>
       </button>
     </div>
   );

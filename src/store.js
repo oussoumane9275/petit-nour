@@ -41,10 +41,10 @@ export const starsOf = (s) => s.letters.length + s.stories.length + s.surahs.len
 export const unlockedOf = (s) => Math.min(Math.floor(starsOf(s) / STARS_PER_STICKER), STICKERS.length);
 
 export const HABITS = [
-  { id: "salam", label: "Dire Salam", emoji: "👋", bg: "#FFE3DA", shadow: "#f3b9a8" },
-  { id: "manger", label: "Manger avec Bismillah", emoji: "🍎", bg: "#E9E0FA", shadow: "#c8b6ef" },
-  { id: "partager", label: "Partager avec Piou", emoji: "🤝", bg: "#DCEBFF", shadow: "#a9c9f5" },
-  { id: "dormir", label: "Bonne nuit", emoji: "🌙", bg: "#FFF0C2", shadow: "#e6cf86" },
+  { id: "salam", label: "Dire Salam", emoji: "👋", art: "boy-wave", bg: "#FFE3DA", shadow: "#f3b9a8" },
+  { id: "manger", label: "Manger avec Bismillah", emoji: "🍎", art: "apple", bg: "#E9E0FA", shadow: "#c8b6ef" },
+  { id: "partager", label: "Partager avec Piou", emoji: "🤝", art: "bird", bg: "#DCEBFF", shadow: "#a9c9f5" },
+  { id: "dormir", label: "Bonne nuit", emoji: "🌙", art: "moon", bg: "#FFF0C2", shadow: "#e6cf86" },
 ];
 
 // Défis de la vie réelle, un par jour, à valider par le parent.

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { SURAHS } from "./surahs.js";
 import { PALETTE } from "./data.js";
-import { BackButton, Badge, Page } from "./ui.jsx";
+import { BackButton, Badge, Btn, Page, Tile } from "./ui.jsx";
+import Icon from "./Icons.jsx";
 import { stopSound } from "./sound.js";
 import { useStore } from "./store.js";
 import Art from "./Art.jsx";
@@ -53,14 +54,15 @@ function Reader({ surah, color, onClose }) {
             {surah.fr}
           </span>
         </div>
-        <button
+        <Btn
           onClick={() => (playing === null ? play(0, true) : stop())}
-          aria-label={playing === null ? "Tout écouter" : "Pause"}
-          className="pop rounded-full flex items-center justify-center shrink-0"
-          style={{ width: 64, height: 64, background: color.fg, color: "#fff", fontSize: 28, boxShadow: "0 4px 0 #0003" }}
+          label={playing === null ? "Tout écouter" : "Pause"}
+          color={color.fg}
+          ink="#fff"
+          size={64}
         >
-          {playing === null ? "▶️" : "⏸️"}
-        </button>
+          <Icon name={playing === null ? "play" : "pause"} size={30} color="#fff" />
+        </Btn>
       </div>
 
       <div className="flex flex-col gap-3 overflow-y-auto pb-6">
@@ -98,34 +100,31 @@ export default function Surahs({ goHome }) {
     <div className="relative h-full">
       <Page title="Les sourates" color="#6238B8" onBack={goHome} right={<Badge>{s.surahs.length}/{SURAHS.length}</Badge>}>
         <div className="grid grid-cols-2 gap-4 pb-6">
-          {SURAHS.map((x, i) => {
-            const c = PALETTE[i % PALETTE.length];
-            return (
-              <button
-                key={x.id}
-                onClick={() => {
-                  stopSound();
-                  setOpen(x.id);
-                }}
-                aria-label={x.fr}
-                className="pop rounded-[32px] flex flex-col items-center justify-center gap-1 p-3 relative"
-                style={{ background: c.bg, boxShadow: `0 6px 0 ${c.fg}55`, aspectRatio: "1" }}
-              >
-                {s.surahs.includes(x.id) && (
-                  <span className="absolute top-3 right-3 text-xl" aria-label="Écoutée en entier">
-                    ⭐
+          {SURAHS.map((x, i) => (
+            <Tile
+              key={x.id}
+              index={i}
+              onClick={() => {
+                stopSound();
+                setOpen(x.id);
+              }}
+              ariaLabel={x.fr}
+              color={["#8D6BEF", "#27B89C", "#FF7A5C", "#3D9BFF", "#FFB82E", "#E0508A"][i % 6]}
+              ink={i % 6 === 4 ? "#5A3A00" : "#fff"}
+              art={<Art name={x.art} size={84} />}
+              done={s.surahs.includes(x.id)}
+              label={
+                <span className="flex flex-col items-center">
+                  <span className="ar" style={{ fontSize: 30, lineHeight: 1.15 }}>
+                    {x.ar}
                   </span>
-                )}
-                <Art name={x.art} size={84} />
-                <span className="ar" style={{ fontSize: 32, color: c.fg, lineHeight: 1.2 }}>
-                  {x.ar}
+                  <span className="text-xs font-bold opacity-90">
+                    {x.fr} · {x.verses.length} versets
+                  </span>
                 </span>
-                <span className="text-xs font-bold" style={{ color: "#8a7a5c" }}>
-                  {x.fr} · {x.verses.length} versets
-                </span>
-              </button>
-            );
-          })}
+              }
+            />
+          ))}
         </div>
       </Page>
       {surah && <Reader key={surah.id} surah={surah} color={color} onClose={() => setOpen(null)} />}

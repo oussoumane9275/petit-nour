@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { LETTERS, PALETTE } from "./data.js";
 import { playSound, sayFr, stopSound } from "./sound.js";
 import { sfx } from "./sfx.js";
-import { BackButton, Page, Screen, shuffle } from "./ui.jsx";
+import { BackButton, Page, Screen, Tile, shuffle } from "./ui.jsx";
 import { useStore } from "./store.js";
 import Art from "./Art.jsx";
 import Glyph from "./Glyph.jsx";
+import Icon from "./Icons.jsx";
 
 const ROUNDS = 3;
 const MEMORY_ART = ["lion", "cat", "bird", "bear", "apple", "ball", "elephant", "banana", "panda", "star", "flower", "car"];
@@ -30,7 +31,7 @@ const GAMES = [
       const t = pick(LETTERS);
       return {
         hint: "Écoute et trouve la lettre",
-        prompt: <span style={{ fontSize: 96, lineHeight: 1 }}>🔊</span>,
+        prompt: <span style={{ color: "#3D9BFF" }}><Icon name="sound" size={92} width={2.6} /></span>,
         say: { audio: `audio/lettres/${t.id}.mp3`, text: t.name },
         options: letterOptions(t, LETTERS),
       };
@@ -99,7 +100,7 @@ function Done({ onAgain, onExit, text }) {
           className="pop rounded-full px-6 py-4 text-xl font-black"
           style={{ background: "#2F7BE0", color: "#fff", boxShadow: "0 5px 0 #0003" }}
         >
-          🔁 Rejouer
+          <span className="inline-flex items-center gap-2"><Icon name="repeat" size={22} width={3.2} /> Rejouer</span>
         </button>
         <button
           onClick={onExit}
@@ -330,23 +331,9 @@ export default function Games({ goHome }) {
   return (
     <Page title="Les jeux" color="#1F63C4" onBack={goHome}>
       <div className="grid grid-cols-2 gap-4 pb-6">
-        {tiles.map((t, i) => {
-          const c = PALETTE[(i + 3) % PALETTE.length];
-          return (
-            <button
-              key={t.id}
-              onClick={() => setOpen(t.id)}
-              aria-label={t.title}
-              className="pop rounded-[32px] flex flex-col items-center justify-center gap-2 p-3"
-              style={{ background: c.bg, boxShadow: `0 6px 0 ${c.fg}55`, aspectRatio: "1" }}
-            >
-              <Art name={t.art} size={96} />
-              <span className="text-sm font-black text-center leading-tight" style={{ color: c.fg }}>
-                {t.title}
-              </span>
-            </button>
-          );
-        })}
+        {tiles.map((t, i) => (
+          <Tile key={t.id} index={i} onClick={() => setOpen(t.id)} label={t.title} color={["#3D9BFF", "#8D6BEF", "#FF7A5C", "#27B89C"][i % 4]} art={<Art name={t.art} size={96} />} />
+        ))}
       </div>
     </Page>
   );

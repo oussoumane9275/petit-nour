@@ -4,6 +4,8 @@ import { playSound, sayFr } from "./sound.js";
 import { sfx } from "./sfx.js";
 import { useStore } from "./store.js";
 import Art from "./Art.jsx";
+import { Btn } from "./ui.jsx";
+import Icon from "./Icons.jsx";
 
 const SIZE = 300; // côté du cadre de dessin (px CSS)
 const BRUSH = 18;
@@ -162,27 +164,15 @@ export default function Trace({ item, index, onClose }) {
   return (
     <div className="absolute inset-0 z-20 flex flex-col items-center gap-4 p-4" style={{ background: c.bg, paddingTop: "max(16px, env(safe-area-inset-top))" }}>
       <div className="w-full flex items-center justify-between">
-        <button
-          onClick={onClose}
-          aria-label="Fermer"
-          className="pop rounded-full flex items-center justify-center"
-          style={{ width: 64, height: 64, background: "#fff", boxShadow: "0 4px 0 #0002", fontSize: 28 }}
-        >
-          ✖️
-        </button>
-        <span className="text-xl font-black" style={{ color: c.fg }}>
+        <Btn onClick={onClose} label="Fermer" color="#ffffff" ink={c.fg} size={60}>
+          <Icon name="close" size={28} width={3.6} />
+        </Btn>
+        <span className="text-xl font-bold" style={{ color: c.fg }}>
           Écris avec ton doigt
         </span>
-        <button
-          onClick={() => {
-            reset();
-          }}
-          aria-label="Effacer et recommencer"
-          className="pop rounded-full flex items-center justify-center"
-          style={{ width: 64, height: 64, background: "#fff", boxShadow: "0 4px 0 #0002", fontSize: 28 }}
-        >
-          🧽
-        </button>
+        <Btn onClick={reset} label="Effacer et recommencer" color="#ffffff" ink={c.fg} size={60}>
+          <Icon name="eraser" size={28} width={2.6} />
+        </Btn>
       </div>
 
       <div className="relative rounded-[40px] bg-white" style={{ width: SIZE, height: SIZE, boxShadow: `0 8px 0 ${c.fg}55`, touchAction: "none" }}>

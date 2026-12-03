@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { playSound, sayFr, stopSound } from "./sound.js";
 import { sfx } from "./sfx.js";
 import { CHALLENGES, HABITS, challengeOfDay, streakShown, today, useStore } from "./store.js";
-import { BackButton } from "./ui.jsx";
+import { BackButton, Sky, raised } from "./ui.jsx";
+import Icon from "./Icons.jsx";
 import Art from "./Art.jsx";
 
 const BISMILLAH = "بِسْمِ اللَّه";
@@ -123,7 +124,7 @@ export default function Alifou({ goHome }) {
   const settings = {
     salam: (
       <Big pulse onClick={() => { playSound({ text: SALAM }); finish("salam", "Wa alaykum salam ! Bonne journée !"); }} label="Dire Salam">
-        👋 Salam !
+        <Art name="boy-wave" size={34} /> Salam !
       </Big>
     ),
     manger: (
@@ -150,7 +151,7 @@ export default function Alifou({ goHome }) {
             }}
             label="Dire Bismillah"
           >
-            🍽️ Bismillah
+            <Art name="apple" size={32} /> Bismillah
           </Big>
           {eaten && (
             <Big
@@ -163,7 +164,7 @@ export default function Alifou({ goHome }) {
               }}
               label="Dire Alhamdulillah"
             >
-              😊 Alhamdulillah
+              <Art name="heart" size={30} /> Alhamdulillah
             </Big>
           )}
         </div>
@@ -210,7 +211,7 @@ export default function Alifou({ goHome }) {
           }}
           label="Dire Bismillah"
         >
-          🌙 Bismillah
+          <Art name="moon" size={30} /> Bismillah
         </Big>
         {said && (
           <Big
@@ -229,7 +230,7 @@ export default function Alifou({ goHome }) {
             }}
             label="Mettre Alifou au lit"
           >
-            😴 Dormir
+            <Art name="star-smile" size={30} /> Dormir
           </Big>
         )}
       </div>
@@ -237,20 +238,21 @@ export default function Alifou({ goHome }) {
   };
 
   return (
-    <div className="relative h-full flex flex-col overflow-hidden" style={{ background: "linear-gradient(#9ADBFF 0%, #D6F1FF 45%, #BFE8A5 45%)" }}>
+    <div className="relative h-full flex flex-col overflow-hidden" style={{ background: "linear-gradient(#6FCBF5 0%, #BDEBFF 40%, #8CCF6E 40%)" }}>
+      <Sky height="40%" />
       {/* barre du haut */}
       <div className="flex items-center justify-between px-4 gap-2 shrink-0" style={{ paddingTop: "max(14px, env(safe-area-inset-top))" }}>
         <BackButton onClick={() => (mode === "menu" ? goHome() : (clearTimeout(timer.current), setMode("menu"), setMsg(null)))} label="Retour" icon={mode === "menu" ? "🏠" : "⬅️"} />
         <div className="flex items-center gap-2">
           {streak > 0 && (
             <span className="rounded-full px-3 py-2 text-lg font-black" style={{ background: "#FFF0C2", color: "#B07F00", boxShadow: "0 4px 0 #0002" }} aria-label={`${streak} jours de suite`}>
-              🔥 {streak}
+              <span className="inline-flex items-center gap-1"><Icon name="fire" size={20} color="#F2740A" /> {streak}</span>
             </span>
           )}
-          <span className="flex gap-1 rounded-full px-3 py-2" style={{ background: "#ffffffcc", boxShadow: "0 4px 0 #0002" }} aria-label={`${count} habitudes sur ${HABITS.length}`}>
+          <span className="flex gap-1 rounded-full px-3 py-2" style={{ background: "#ffffff", boxShadow: "0 4px 0 #0002" }} aria-label={`${count} habitudes sur ${HABITS.length}`}>
             {HABITS.map((h) => (
-              <span key={h.id} style={{ fontSize: 20, opacity: done.includes(h.id) ? 1 : 0.28 }}>
-                {done.includes(h.id) ? "💛" : "🤍"}
+              <span key={h.id} style={{ opacity: done.includes(h.id) ? 1 : 0.9, filter: done.includes(h.id) ? "none" : "drop-shadow(0 1px 0 #0003)" }}>
+                <Icon name="heart" size={22} color={done.includes(h.id) ? "#FF5A7A" : "#D3DDE8"} />
               </span>
             ))}
           </span>
@@ -284,13 +286,11 @@ export default function Alifou({ goHome }) {
                     key={h.id}
                     onClick={() => open(h.id)}
                     aria-label={h.label}
-                    className="pop rounded-3xl flex items-center gap-3 px-4 py-3 text-left relative"
-                    style={{ background: ok ? "#D6F3EE" : h.bg, boxShadow: `0 5px 0 ${ok ? "#9ad9ce" : h.shadow}`, color: "#3b2a1a" }}
+                    className="press rounded-3xl flex items-center gap-3 px-3 py-3 text-left relative"
+                    style={{ ...raised(ok ? "#BFEBDD" : h.bg, 5), color: "#3b2a1a" }}
                   >
-                    <span style={{ fontSize: 34 }} aria-hidden>
-                      {h.emoji}
-                    </span>
-                    <span className="font-black leading-tight">{h.label}</span>
+                    <Art name={h.art} size={46} />
+                    <span className="font-bold leading-tight">{h.label}</span>
                     {ok && (
                       <span className="absolute top-1.5 right-2 text-sm" aria-label="Fait">
                         ✅

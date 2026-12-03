@@ -17,7 +17,7 @@ body,
 body {
   background: var(--cream);
   color: var(--ink);
-  font-family: ui-rounded, "Nunito", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-family: "Fredoka", ui-rounded, "Nunito", "Segoe UI Variable", system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
@@ -95,3 +95,53 @@ body {
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; outline: 5px solid #FFC93C; } }
 
 input { user-select: text; -webkit-user-select: text; }
+
+/* ================= Système de design v2 ================= */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bouton en relief : tranche colorée dessous, reflet dessus, s'enfonce au toucher */
+.press {
+  position: relative;
+  box-shadow:
+    0 var(--lip, 6px) 0 var(--lipc, #0003),
+    0 calc(var(--lip, 6px) + 6px) 16px var(--glow, #0002),
+    inset 0 2px 0 #ffffff88,
+    inset 0 -3px 0 #00000012;
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.press:active {
+  transform: translateY(calc(var(--lip, 6px) - 2px));
+  box-shadow:
+    0 2px 0 var(--lipc, #0003),
+    0 4px 8px var(--glow, #0002),
+    inset 0 2px 0 #ffffff66,
+    inset 0 -3px 0 #00000012;
+}
+
+/* Apparition en cascade des cartes */
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(18px) scale(0.86); }
+  65% { opacity: 1; transform: translateY(-3px) scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+.pop-in { animation: popIn 0.5s var(--ease-spring) both; }
+
+/* Vie dans la scène */
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1.2deg); } }
+.floaty { animation: floaty 3.6s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes drift { from { transform: translateX(-120px); } to { transform: translateX(520px); } }
+.drift { animation: drift 48s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin 60s linear infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
+.twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, 0.975); } }
+.breathe { animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-in, .floaty, .drift, .spin-slow, .twinkle, .breathe { animation: none; opacity: 1; }
+}

@@ -1,19 +1,70 @@
 import React from "react";
 import { stopSound } from "./sound.js";
+import Icon, { WithStars } from "./Icons.jsx";
 
-export function BackButton({ onClick, label = "Retour", icon = "🏠" }) {
+// ---------- couleurs : teinte plus claire / plus foncée d'une couleur de base ----------
+export function shade(hex, amt) {
+  const n = parseInt(hex.replace("#", "").slice(0, 6), 16);
+  let r = (n >> 16) & 255,
+    g = (n >> 8) & 255,
+    b = n & 255;
+  const t = amt < 0 ? 0 : 255;
+  const p = Math.abs(amt);
+  r = Math.round((t - r) * p + r);
+  g = Math.round((t - g) * p + g);
+  b = Math.round((t - b) * p + b);
+  return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+}
+
+// Matière « bouton en relief » : dégradé, tranche colorée dessous, reflet dessus. Enfoncé au toucher (classe .press).
+export const raised = (color, lip = 6) => ({
+  background: `linear-gradient(180deg, ${shade(color, 0.22)} 0%, ${color} 55%, ${shade(color, color.toLowerCase() === "#ffffff" ? -0.025 : -0.06)} 100%)`,
+  "--lip": `${lip}px`,
+  "--lipc": shade(color, -0.3),
+  "--glow": shade(color, -0.55) + "44",
+});
+
+// Bouton rond ou pilule avec une icône ou un texte.
+export function Btn({ color = "#FFC93C", ink = "#3b2a1a", size = 64, onClick, label, children, className = "", style, pill }) {
   return (
     <button
+      onClick={onClick}
+      aria-label={label}
+      className={`press inline-flex items-center justify-center shrink-0 ${className}`}
+      style={{
+        ...raised(color, size > 70 ? 7 : 5),
+        color: ink,
+        width: pill ? undefined : size,
+        height: size,
+        borderRadius: pill ? size / 2 : "50%",
+        padding: pill ? "0 22px" : 0,
+        gap: 8,
+        fontWeight: 700,
+        ...style,
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+const ICON_OF = { "🏠": "home", "✖️": "close", "⬅️": "back", "➡️": "next" };
+
+export function BackButton({ onClick, label = "Retour", icon = "🏠" }) {
+  const name = ICON_OF[icon];
+  return (
+    <Btn
       onClick={() => {
         stopSound();
         onClick();
       }}
-      aria-label={label}
-      className="pop flex items-center justify-center rounded-full shrink-0"
-      style={{ width: 64, height: 64, background: "#fff", boxShadow: "0 4px 0 #e8d9b8", fontSize: 32 }}
+      label={label}
+      color="#ffffff"
+      ink="#C2561E"
+      size={60}
     >
-      {icon}
-    </button>
+      {name ? <Icon name={name} size={30} width={3.4} /> : <span style={{ fontSize: 28 }}>{icon}</span>}
+    </Btn>
   );
 }
 
@@ -49,7 +100,7 @@ export function Ring({ value, size = 40, color = "#fff", track = "#ffffff55", ch
           style={{ transition: "stroke-dashoffset .6s ease" }}
         />
       </svg>
-      <span className="relative text-[10px] font-black" style={{ color }}>
+      <span className="relative text-[10px] font-bold" style={{ color }}>
         {children}
       </span>
     </span>
@@ -57,23 +108,32 @@ export function Ring({ value, size = 40, color = "#fff", track = "#ffffff55", ch
 }
 
 // Page avec grand bandeau coloré : bouton retour, titre, petit badge à droite.
-export function Page({ title, color, ink = "#fff", onBack, right, children, bg = "#FFF7E6", scroll = true }) {
+export function Page({ title, color, ink = "#fff", onBack, right, children, bg = "#FFF6E3", scroll = true }) {
   return (
     <div className="flex flex-col h-full" style={{ background: bg }}>
       <div
-        className="flex items-center gap-3 px-4 pb-5 shrink-0"
+        className="relative flex items-center gap-3 px-4 pb-5 shrink-0 overflow-hidden"
         style={{
-          background: color,
-          borderRadius: "0 0 36px 36px",
+          background: `linear-gradient(180deg, ${shade(color, 0.14)} 0%, ${color} 70%)`,
+          borderRadius: "0 0 40px 40px",
           paddingTop: "max(14px, env(safe-area-inset-top))",
-          boxShadow: "0 6px 0 #0002",
+          boxShadow: `0 7px 0 ${shade(color, -0.3)}, 0 14px 20px ${shade(color, -0.5)}33`,
         }}
       >
+        {/* motif de petits ronds, très léger */}
+        <span
+          aria-hidden
+          className="absolute inset-0 pointer-events-none"
+          style={{ backgroundImage: "radial-gradient(circle at 20% 30%, #ffffff22 0 22px, transparent 23px), radial-gradient(circle at 88% 70%, #ffffff1c 0 34px, transparent 35px), radial-gradient(circle at 62% 12%, #ffffff18 0 14px, transparent 15px)" }}
+        />
         <BackButton onClick={onBack} />
-        <div className={`flex-1 text-center font-black leading-tight ${title.length > 14 ? "text-xl" : "text-2xl"}`} style={{ color: ink }}>
+        <div
+          className={`relative flex-1 text-center font-bold leading-tight ${title.length > 14 ? "text-xl" : "text-2xl"}`}
+          style={{ color: ink, textShadow: ink === "#fff" ? "0 2px 0 #00000026" : "none" }}
+        >
           {title}
         </div>
-        <div className="shrink-0 flex justify-end" style={{ minWidth: 64 }}>
+        <div className="relative shrink-0 flex justify-end" style={{ minWidth: 60 }}>
           {right}
         </div>
       </div>
@@ -84,9 +144,63 @@ export function Page({ title, color, ink = "#fff", onBack, right, children, bg =
 
 export function Badge({ children, bg = "#ffffff33", color = "#fff" }) {
   return (
-    <span className="rounded-full px-3 py-1.5 text-base font-black whitespace-nowrap" style={{ background: bg, color }}>
-      {children}
+    <span className="rounded-full px-3 py-1.5 text-base font-bold whitespace-nowrap" style={{ background: bg, color, boxShadow: "inset 0 1px 0 #ffffff55" }}>
+      <WithStars color={color === "#fff" ? "#FFE27A" : "#F2A900"}>{children}</WithStars>
     </span>
+  );
+}
+
+// Ciel vivant : soleil qui tourne, nuages qui dérivent, collines. Posé en haut d'un conteneur relatif.
+export function Sky({ height = 236 }) {
+  return (
+    <div className="absolute inset-x-0 top-0 pointer-events-none overflow-hidden" style={{ height }} aria-hidden>
+      <div className="absolute" style={{ right: -60, top: 86, width: 150, height: 150 }}>
+        <div className="spin-slow absolute inset-0" style={{ background: "repeating-conic-gradient(#FFF3A8aa 0deg 9deg, transparent 9deg 22deg)", borderRadius: "50%", maskImage: "radial-gradient(circle, #000 35%, transparent 70%)", WebkitMaskImage: "radial-gradient(circle, #000 35%, transparent 70%)" }} />
+        <div className="absolute rounded-full" style={{ inset: 38, background: "radial-gradient(circle at 35% 35%, #FFF7B8, #FFD84A)", boxShadow: "0 0 40px #FFE46A" }} />
+      </div>
+      <div className="cloud drift" style={{ top: 78, left: 0, width: 74 }} />
+      <div className="cloud drift" style={{ top: 128, left: 0, width: 52, opacity: 0.85, animationDelay: "-22s", animationDuration: "64s" }} />
+      <svg viewBox="0 0 400 90" preserveAspectRatio="none" className="absolute inset-x-0" style={{ bottom: 0, height: 100 }}>
+        <path d="M0 46 Q90 0 200 38 T400 26 V90 H0Z" fill="#A5DE8E" />
+        <path d="M0 64 Q120 26 240 58 T400 48 V90 H0Z" fill="#6DBE6B" />
+      </svg>
+    </div>
+  );
+}
+
+// Tuile illustrée en relief, identique sur tous les écrans.
+export function Tile({ onClick, label, ariaLabel, color, ink = "#fff", art, progress, done, index = 0, className = "", children }) {
+  const dark = ink === "#fff" || ink === "#FFE9B8";
+  return (
+    <button
+      onClick={onClick}
+      aria-label={ariaLabel || (typeof label === "string" ? label : undefined)}
+      className={`press pop-in relative overflow-hidden rounded-[30px] flex flex-col items-center justify-end gap-1 px-2 pb-3 ${className}`}
+      style={{ ...raised(color, 8), color: ink, minHeight: 0, aspectRatio: "1", animationDelay: `${0.05 + index * 0.06}s` }}
+    >
+      <span aria-hidden className="absolute rounded-full" style={{ width: 130, height: 130, left: -42, top: -48, background: "#ffffff26" }} />
+      <span aria-hidden className="absolute rounded-full" style={{ width: 96, height: 96, right: -30, bottom: 30, background: shade(color, -0.12) + "66" }} />
+      <div className="relative flex-1 flex items-center justify-center" style={{ paddingTop: 8 }}>
+        <span aria-hidden className="absolute rounded-full" style={{ width: 122, height: 122, background: "radial-gradient(circle, #ffffff66 0%, #ffffff00 68%)" }} />
+        <div className="relative">{art}</div>
+      </div>
+      <span className="relative text-base font-bold leading-tight text-center" style={{ textShadow: dark ? "0 2px 0 #00000026" : "0 1px 0 #ffffff66" }}>
+        {label}
+      </span>
+      {children}
+      {progress !== undefined && (
+        <span className="absolute top-2.5 right-2.5">
+          <Ring value={progress.v} size={42} color={dark ? "#fff" : "#5A3A00"} track={dark ? "#ffffff40" : "#5A3A0026"}>
+            {Math.round(progress.v * 100)}%
+          </Ring>
+        </span>
+      )}
+      {done && (
+        <span className="absolute top-2.5 right-2.5 rounded-full flex items-center justify-center" style={{ width: 30, height: 30, background: "#3DBE6B", boxShadow: "0 3px 0 #1f8a45, inset 0 1px 0 #ffffff77" }} aria-label="Fait">
+          <Icon name="check" size={18} color="#fff" width={4} />
+        </span>
+      )}
+    </button>
   );
 }
 

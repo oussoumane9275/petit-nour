@@ -3,7 +3,8 @@ import { STORIES } from "./stories.js";
 import { audioAvailable, stopSound } from "./sound.js";
 import Art from "./Art.jsx";
 import { useStore } from "./store.js";
-import { Badge, Page } from "./ui.jsx";
+import { Badge, Btn, Page, Tile } from "./ui.jsx";
+import Icon from "./Icons.jsx";
 
 const PASTELS = [
   ["#FFE3DA", "#f3b9a8"],
@@ -30,8 +31,10 @@ export const NIGHT = {
   soft: "#ffffff1a",
 };
 
+const typo = (t) => t.replace(/« /g, "«\u00A0").replace(/ »/g, "\u00A0»").replace(/ ([!?:;])/g, "\u00A0$1");
+
 function Rich({ text, accent }) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+  return typo(text).split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith("**") ? (
       <b key={i} style={{ color: accent }}>
         {part.slice(2, -2)}
@@ -42,16 +45,14 @@ function Rich({ text, accent }) {
   );
 }
 
+const ROUND_ICON = { "✖️": "close", "⬅️": "back", "➡️": "next", "🌙": "moon", "⏸️": "pause", "🔊": "sound" };
+
 function RoundButton({ onClick, label, children, size = 64, btn = NIGHT.btn }) {
+  const name = ROUND_ICON[children];
   return (
-    <button
-      onClick={onClick}
-      aria-label={label}
-      className="pop rounded-full flex items-center justify-center"
-      style={{ width: size, height: size, background: btn, boxShadow: "0 4px 0 #0003", fontSize: size * 0.46 }}
-    >
-      {children}
-    </button>
+    <Btn onClick={onClick} label={label} color={btn} ink="#5A3A00" size={size}>
+      {name ? <Icon name={name} size={size * 0.46} width={3.6} /> : children}
+    </Btn>
   );
 }
 
@@ -105,7 +106,14 @@ function Reader({ story, onClose, theme }) {
       className="absolute inset-0 flex flex-col p-5 gap-4"
       style={{ background: theme.bg, color: theme.text, paddingTop: "max(20px, env(safe-area-inset-top))" }}
     >
-      <div className="flex items-center justify-between">
+      {theme === NIGHT && (
+        <div aria-hidden className="absolute inset-0 pointer-events-none overflow-hidden">
+          {[[12, 14, 6], [78, 10, 8], [90, 34, 5], [8, 46, 5], [66, 22, 4], [30, 6, 4], [52, 60, 3], [92, 72, 5], [6, 80, 4]].map(([x, y, sz], i) => (
+            <span key={i} className="absolute twinkle" style={{ left: x + "%", top: y + "%", width: sz, height: sz, borderRadius: "50%", background: "#FFE9B8", animationDelay: i * 0.37 + "s" }} />
+          ))}
+        </div>
+      )}
+      <div className="relative flex items-center justify-between">
         <RoundButton onClick={onClose} label="Retour aux histoires" btn={theme.btn}>
           ✖️
         </RoundButton>
@@ -121,9 +129,14 @@ function Reader({ story, onClose, theme }) {
         <Listen src={`audio/histoires/${story.id}.mp3`} btn={theme.btn} />
       </div>
 
-      <div key={`${story.id}-${page}`} className="bounce-in flex-1 flex flex-col items-center justify-center gap-5 text-center overflow-y-auto">
-        <Art name={p.art} emoji={p.emoji} size={200} />
-        <div className="flex flex-col gap-3 px-1" style={{ fontSize: 24, lineHeight: 1.4, fontWeight: 700 }}>
+      <div key={`${story.id}-${page}`} className="bounce-in relative flex-1 flex flex-col items-center justify-center gap-5 text-center overflow-y-auto">
+        <div className="relative flex items-center justify-center" style={{ width: 230, height: 230 }}>
+          <span aria-hidden className="absolute rounded-full" style={{ inset: 0, background: `radial-gradient(circle, ${theme.accent}40 0%, ${theme.accent}00 68%)` }} />
+          <div className="relative floaty">
+            <Art name={p.art} emoji={p.emoji} size={200} />
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 px-1" style={{ fontSize: 24, lineHeight: 1.4, fontWeight: 600, textWrap: "pretty" }}>
           {p.lines.map((line, i) => (
             <p key={i} style={{ margin: 0 }}>
               <Rich text={line} accent={theme.accent} />
@@ -182,26 +195,17 @@ export default function Stories({ goHome, items = STORIES, title = "Les histoire
         )}
         <div className="grid grid-cols-2 gap-4 pb-6">
           {items.map((s, i) => (
-            <button
+            <Tile
               key={s.id}
+              index={i}
               onClick={() => setOpen(s.id)}
-              aria-label={s.title}
-              className="pop relative rounded-[32px] flex flex-col items-center justify-center gap-2 p-3"
-              style={{
-                background: night ? NIGHT.cards[i % NIGHT.cards.length] : PASTELS[i % PASTELS.length][0],
-                boxShadow: night ? "0 6px 0 #0005" : `0 6px 0 ${PASTELS[i % PASTELS.length][1]}`,
-                aspectRatio: "1",
-                color: theme.text,
-              }}
-            >
-              {store.s.stories.includes(s.id) && (
-                <span className="absolute top-3 right-3 text-xl" aria-label="Déjà lue">
-                  ⭐
-                </span>
-              )}
-              <Art name={s.cover} emoji={s.emoji} size={110} />
-              <span className="text-sm font-black text-center leading-tight">{s.title}</span>
-            </button>
+              ariaLabel={s.title}
+              label={s.title}
+              color={night ? NIGHT.cards[i % NIGHT.cards.length] : ["#FF7A5C", "#27B89C", "#FFB82E", "#3D9BFF", "#8D6BEF"][i % 5]}
+              ink={night ? NIGHT.text : i % 5 === 2 ? "#5A3A00" : "#fff"}
+              art={<Art name={s.cover} emoji={s.emoji} size={96} />}
+              done={store.s.stories.includes(s.id)}
+            />
           ))}
         </div>
       </Page>
