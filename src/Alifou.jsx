@@ -263,9 +263,13 @@ export default function Alifou({ goHome }) {
       <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3 px-4">
         <Bubble>{msg || mood}</Bubble>
         <div className="relative">
-          <div key={bounce} className={bounce ? "bounce-in" : ""}>
-            <Art name="lion" size={mode === "menu" ? 220 : 170} />
-          </div>
+          <Art
+            name="lion"
+            size={mode === "menu" ? 220 : 170}
+            cheer={bounce}
+            eyes={sleeping || (mode === "dormir" && said) ? "closed" : "auto"}
+            mood={mode === "manger" && eaten ? "chew" : mode === "menu" && count >= 4 ? "happy" : undefined}
+          />
           {streak >= 3 && (
             <span aria-hidden className="absolute left-1/2 -translate-x-1/2" style={{ top: -22, fontSize: 44 }}>
               👑

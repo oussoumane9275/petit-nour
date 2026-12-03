@@ -145,3 +145,71 @@ input { user-select: text; -webkit-user-select: text; }
 @media (prefers-reduced-motion: reduce) {
   .pop-in, .floaty, .drift, .spin-slow, .twinkle, .breathe { animation: none; opacity: 1; }
 }
+
+/* ================= Animation des personnages ================= */
+.art-body { display: inline-block; transform-origin: 50% 92%; will-change: transform; }
+
+/* respiration lente (animaux assis, personnages) */
+@keyframes idleBreathe {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  45% { transform: scale(1.025, 0.972) rotate(-0.6deg); }
+  75% { transform: scale(0.992, 1.012) rotate(0.5deg); }
+}
+.idle-breathe { animation: idleBreathe calc(3.6s / var(--k, 1)) ease-in-out infinite; }
+
+/* petits sauts (oiseaux, lapin, grenouille) : accroupi, bond, réception */
+@keyframes idleHop {
+  0%, 62%, 100% { transform: translateY(0) scale(1, 1); }
+  70% { transform: translateY(0) scale(1.07, 0.9); }
+  80% { transform: translateY(-16%) scale(0.95, 1.08); }
+  90% { transform: translateY(0) scale(1.06, 0.93); }
+  95% { transform: translateY(-2%) scale(0.99, 1.02); }
+}
+.idle-hop { animation: idleHop calc(3.8s / var(--k, 1)) ease-in-out infinite; }
+
+/* balancement (fleurs, baleine, fruits) */
+@keyframes idleSway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.idle-sway { animation: idleSway calc(3.2s / var(--k, 1)) ease-in-out infinite; transform-origin: 50% 96%; }
+
+/* flottement (abeille, fusée, arc-en-ciel) */
+@keyframes idleBob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-7%) rotate(1.8deg); } }
+.idle-bob { animation: idleBob calc(2.8s / var(--k, 1)) ease-in-out infinite; transform-origin: 50% 60%; }
+
+/* pulsation (étoile, cœur, lune, cadeau) */
+@keyframes idlePulse { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.07) rotate(-2deg); } }
+.idle-pulse { animation: idlePulse calc(2.4s / var(--k, 1)) ease-in-out infinite; transform-origin: 50% 55%; }
+
+/* réaction au toucher : écrasement, saut, réception */
+@keyframes artBoing {
+  0% { transform: scale(1, 1) translateY(0); }
+  18% { transform: scale(1.14, 0.84) translateY(0); }
+  45% { transform: scale(0.93, 1.12) translateY(-16%); }
+  72% { transform: scale(1.07, 0.93) translateY(0); }
+  88% { transform: scale(0.98, 1.03) translateY(-2%); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
+.art-boing { animation: artBoing 0.7s var(--ease-out) both !important; }
+
+/* mâcher */
+@keyframes moodChew { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.05, 0.93) rotate(-1deg); } }
+.mood-chew { animation: moodChew 0.38s ease-in-out infinite !important; }
+/* content : petits sauts rapides */
+@keyframes moodHappy { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-9%) scale(0.97, 1.05); } 70% { transform: translateY(0) scale(1.04, 0.96); } }
+.mood-happy { animation: moodHappy 0.7s ease-in-out infinite !important; }
+
+/* clignement : la paupière apparaît très brièvement */
+@keyframes artBlink { 0%, 93%, 100% { opacity: 0; } 94.5%, 97% { opacity: 1; } }
+.art-blink { animation: artBlink 4.6s linear infinite; opacity: 0; }
+
+/* éclats de joie */
+@keyframes artSpark {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(200deg); }
+}
+.art-spark { position: absolute; left: 50%; top: 40%; margin: -10px 0 0 -10px; pointer-events: none; animation: artSpark 0.85s var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .art-body, .art-boing, .mood-chew, .mood-happy, .art-blink { animation: none !important; }
+  .art-blink { opacity: 0; }
+}

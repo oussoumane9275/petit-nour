@@ -192,7 +192,7 @@ export default function Trace({ item, index, onClose }) {
       <div className="flex-1 flex flex-col items-center justify-center gap-3 text-center">
         {won ? (
           <div className="bounce-in flex flex-col items-center gap-2">
-            <Art name="lion" size={130} />
+            <Art name="lion" size={130} mood="happy" />
             <div className="text-3xl font-black" style={{ color: c.fg }}>
               Bravo !
             </div>

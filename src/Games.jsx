@@ -65,7 +65,7 @@ const GAMES = [
         prompt: (
           <div className="flex flex-wrap justify-center gap-1" style={{ maxWidth: 300 }}>
             {Array.from({ length: n }, (_, i) => (
-              <Art key={i} name={art} size={n > 3 ? 84 : 100} />
+              <Art key={i} name={art} size={n > 3 ? 84 : 100} still />
             ))}
           </div>
         ),
@@ -297,7 +297,7 @@ function Memory({ onExit }) {
                   outline: found.includes(c.id) ? "5px solid #3DBE6B" : "none",
                 }}
               >
-                {shown ? <Art name={c.art} size={100} /> : <span style={{ fontSize: 56, color: "#fff" }}>?</span>}
+                {shown ? <Art name={c.art} size={100} still /> : <span style={{ fontSize: 56, color: "#fff" }}>?</span>}
               </button>
             );
           })}

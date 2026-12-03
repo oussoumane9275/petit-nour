@@ -132,7 +132,7 @@ function Reader({ story, onClose, theme }) {
       <div key={`${story.id}-${page}`} className="bounce-in relative flex-1 flex flex-col items-center justify-center gap-5 text-center overflow-y-auto">
         <div className="relative flex items-center justify-center" style={{ width: 230, height: 230 }}>
           <span aria-hidden className="absolute rounded-full" style={{ inset: 0, background: `radial-gradient(circle, ${theme.accent}40 0%, ${theme.accent}00 68%)` }} />
-          <div className="relative floaty">
+          <div className="relative">
             <Art name={p.art} emoji={p.emoji} size={200} />
           </div>
         </div>

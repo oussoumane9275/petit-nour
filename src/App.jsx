@@ -119,9 +119,7 @@ function Home({ go, openParent }) {
       <div className="relative flex items-end gap-2 px-4 shrink-0" style={{ height: 160 }}>
         <button onClick={sayHi} aria-label="Dire salam à Alifou" className={`relative shrink-0 ${hi ? "wiggle" : ""}`} key={`lion${hi}`} style={{ zIndex: 2 }}>
           <span aria-hidden className="absolute rounded-full" style={{ left: 18, right: 14, bottom: 0, height: 16, background: "radial-gradient(ellipse, #00000040, transparent 70%)" }} />
-          <div className="floaty">
-            <Art name="lion" size={142} />
-          </div>
+          <Art name="lion" size={142} />
           {left > 0 && (
             <span
               className="absolute -top-1 right-0 rounded-full flex items-center justify-center text-sm font-bold breathe"

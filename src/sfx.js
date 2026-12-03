@@ -63,3 +63,11 @@ export const sfx = {
       [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5].forEach((f, i) => note(f, i * 0.11, 0.3, { type: "triangle", gain: 0.17 }));
     }),
 };
+
+// petit « boing » quand on touche un personnage
+sfx.pop = () =>
+  sfxEnabled() &&
+  (() => {
+    note(420, 0, 0.09, { type: "sine", gain: 0.12 });
+    note(640, 0.05, 0.12, { type: "triangle", gain: 0.1 });
+  })();
