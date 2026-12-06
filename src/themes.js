@@ -167,7 +167,7 @@ export const THEMES = [
         title: "3. Partager",
         cover: "gift",
         emoji: "🎁",
-        retient: "La zakat, c'est donner une part de ce qu'on a à ceux qui en ont besoin.",
+        retient: "La zakat, c'est une part des biens que les grands donnent chaque année à ceux qui en ont besoin. Et on peut toujours faire une sadaqa, un petit don.",
         pages: [
           {
             art: "lion",
@@ -188,15 +188,15 @@ export const THEMES = [
             art: "gift",
             lines: [
               "« Mais nous, nous avons de quoi manger ! dit Alifou. Pourquoi lui n'en a pas ? »",
-              "« Allah donne plus à certains, et moins à d'autres, expliqua Maman. Et ceux qui ont reçu plus doivent partager avec ceux qui ont moins. C'est un des cinq piliers de l'islam. On l'appelle la zakat. »",
+              "« Allah donne plus à certains, et moins à d'autres, expliqua Maman. Et ceux qui ont reçu plus doivent partager avec ceux qui ont moins. Pour les grands, il y a un don obligatoire chaque année : c'est un des cinq piliers de l'islam. On l'appelle la zakat. »",
               "Alifou répéta, un peu ébloui : « La zakat… »",
             ],
           },
           {
             art: "apple",
             lines: [
-              "« Chaque année, expliqua Maman, on met de côté une petite partie de ce qu'on possède, et on la donne à ceux qui en ont besoin. Ce n'est pas vraiment à nous : c'est Allah qui nous l'a confié. »",
-              "« Et il y a aussi la sadaqa, ajouta-t-elle, qui est un cadeau qu'on fait quand on veut, même un petit sourire ou un bon mot. »",
+              "« Chaque année, expliqua Maman, les grands qui ont assez de biens donnent une part précise à ceux qui en ont besoin. C'est ça, la zakat. Les enfants ne la paient pas, mais ils peuvent apprendre à partager. »",
+              "« Et il y a aussi la sadaqa, ajouta-t-elle : un petit don qu'on fait quand on veut, même un sourire ou un bon mot. Toi, tu peux faire une sadaqa. »",
             ],
           },
           {
@@ -204,7 +204,7 @@ export const THEMES = [
             lines: [
               "Alifou réfléchit. Dans sa poche, il avait quelques pièces qu'il gardait pour s'acheter une glace. Il les sortit et les regarda.",
               "C'était difficile ! La glace lui faisait tellement envie. Mais il pensa au vieux monsieur tout triste.",
-              "Alors il courut vers le mouton, et mit ses pièces dans le petit chapeau. « Tiens, c'est pour toi, dit-il. **Bismillah**. »",
+              "Alors il courut vers le mouton, et mit ses pièces dans le petit chapeau. « Tiens, c'est pour toi, dit-il. »",
             ],
           },
           {
@@ -219,7 +219,7 @@ export const THEMES = [
             art: "orange",
             emoji: "🍞",
             lines: [
-              "Maman sourit. « Voilà ce que veut dire la zakat. Quand on donne, on n'appauvrit pas : Allah met de la bénédiction dans ce qu'on garde. »",
+              "Maman sourit. « Ce que tu as fait, c'est une sadaqa. Quand on donne avec le cœur, Allah est content, et la joie grandit. »",
               "Puis Maman acheta du pain et des fruits, et Alifou les apporta lui-même au vieux monsieur, avec un grand sourire.",
               "« **Alhamdulillah**, dit le mouton. Allah ne m'a pas oublié aujourd'hui. »",
             ],
@@ -227,7 +227,7 @@ export const THEMES = [
           {
             art: "moon",
             lines: [
-              "Le soir, Alifou s'endormit en pensant à cette belle journée. Il avait compris le troisième pilier : partager avec ceux qui ont moins, parce que tout ce qu'on a vient d'Allah.",
+              "Le soir, Alifou s'endormit en pensant à cette belle journée. Il avait compris que le troisième pilier, la zakat, apprend à partager avec ceux qui ont moins. Et que lui aussi pouvait déjà donner, en petit.",
               "« Demain, murmura-t-il, je penserai à qui je peux aider. »",
               "Et il s'endormit avec le cœur léger. Bonne nuit, Alifou.",
             ],
@@ -261,7 +261,7 @@ export const THEMES = [
           {
             art: "star",
             lines: [
-              "« Pas même de l'eau, confirma Maman. Mais les petits comme toi ne sont pas obligés de jeûner. Quand on est grand, on apprend petit à petit. »",
+              "« Pas même de l'eau, confirma Maman. Mais les petits comme toi ne jeûnent pas : c'est pour les grands. Toi, tu peux apprendre la patience, par exemple en attendant ton goûter sans te plaindre. »",
               "« Moi, je peux aider quand même ! dit Alifou. »",
               "Et le lendemain matin, avant l'aube, toute la famille mangea un petit repas tranquille, le souhour, pour avoir de la force pendant la journée.",
             ],
@@ -1090,7 +1090,7 @@ export const THEMES = [
             art: "star",
             lines: [
               "Un jour, Ibrahim fit un rêve très spécial. Dans ce rêve, Allah lui demandait de sacrifier son fils. Les rêves des prophètes sont des ordres d'Allah.",
-              "Ibrahim fut bouleversé. Mais il aimait Allah plus que tout. Il se dit qu'il fallait obéir, avec confiance.",
+              "Ibrahim fut bouleversé. Mais il aimait Allah plus que tout. Il se dit qu'il fallait obéir, avec confiance en Allah.",
               "Il alla trouver son fils pour lui en parler.",
             ],
           },
@@ -1113,15 +1113,15 @@ export const THEMES = [
           {
             art: "dua-hands",
             lines: [
-              "Quand ils furent arrivés, Ibrahim allongea son fils, et leva la main. Tous deux étaient prêts à obéir à Allah jusqu'au bout, le cœur plein de confiance.",
+              "Quand ils furent arrivés, tous deux étaient prêts à obéir à Allah jusqu'au bout, le cœur plein de confiance.",
               "Alors Allah appela : « Ô Ibrahim ! Tu as confirmé ton rêve ! Nous récompensons ainsi les bienfaisants. »",
-              "Allah n'avait pas voulu qu'Ismaïl soit blessé. Il voulait seulement voir si Ibrahim Lui obéirait vraiment.",
+              "Allah n'avait pas voulu qu'Ismaïl soit blessé. Il voulait seulement voir si Ibrahim Lui faisait confiance. C'était une épreuve, et Ibrahim l'a réussie.",
             ],
           },
           {
             art: "sheep",
             lines: [
-              "Et Allah envoya un grand mouton pour le remplacer. Ibrahim le sacrifia à la place de son fils. Quel soulagement ! Quelle joie ! Père et fils pleurèrent, les yeux brillants.",
+              "Et Allah envoya un grand mouton pour le remplacer. Ismaïl était sain et sauf, et Ibrahim offrit ce mouton à Allah. Quel soulagement ! Quelle joie ! Père et fils pleurèrent, les yeux brillants.",
               "« **Alhamdulillah** ! dit Ibrahim. Allah est vraiment bon et miséricordieux. »",
               "Depuis, chaque année, les musulmans fêtent cet événement lors de l'Aïd al-Adha.",
             ],
@@ -1138,7 +1138,7 @@ export const THEMES = [
             art: "moon",
             lines: [
               "Le soir, assis avec sa famille, Alifou dit : « Papa, je crois que j'ai compris. L'Aïd, c'est quand on obéit à Allah et qu'on partage ce qu'on a. »",
-              "« C'est exactement ça, mon fils, dit Papa. Ibrahim a tout donné pour Allah, et Allah lui a tout rendu. »",
+              "« C'est exactement ça, mon fils, dit Papa. Ibrahim a fait confiance à Allah, et Allah a pris soin de lui et de son fils. »",
               "« **Alhamdulillah**, murmura Alifou. Aïd moubarak à tout le monde ! » Bonne nuit, Alifou.",
             ],
           },

@@ -34,15 +34,15 @@ export const STORIES = [
         lines: [
           "Alifou réfléchit un petit moment. Puis il se souvint, et il dit très fort :",
           "« **Bismillah !** »",
-          "Cela veut dire : « Au nom d'Allah ». C'est une façon de dire merci à Allah avant même de commencer. Maman lui donna la datte, et Alifou la prit dans ses deux pattes.",
+          "Cela veut dire : « Au nom d'Allah ». On prononce le nom d'Allah avant de commencer à manger. Maman lui donna la datte, et Alifou la prit dans ses deux pattes.",
         ],
       },
       {
         emoji: "🐦",
         art: "bird",
         lines: [
-          "Alifou s'assit sous un grand arbre pour savourer sa datte. Mais tout à coup, il entendit un tout petit bruit : « Pip… pip… pip… »",
-          "Sur une branche, il y avait Piou, le petit oiseau bleu. Il avait la tête baissée et les ailes qui tombaient.",
+          "Alifou s'assit sous un grand arbre pour manger sa datte. Mais tout à coup, il entendit un tout petit bruit : « Pip… pip… pip… »",
+          "Sur une branche, il y avait Piou, le petit oiseau bleu. Il avait la tête baissée et les ailes qui pendaient.",
           "« Bonjour, Piou, pourquoi es-tu triste ? demanda Alifou. »",
           "« Je n'ai rien trouvé à manger ce matin, répondit Piou d'une toute petite voix. Mon ventre fait gruuuu, comme le tien. »",
         ],
@@ -52,8 +52,8 @@ export const STORIES = [
         art: "lion",
         lines: [
           "Alifou regarda sa datte. Elle était si belle ! Il avait tellement envie de la manger en entier.",
-          "Il y avait comme deux petites voix dans sa tête. L'une disait : « Garde-la pour toi ! » Et l'autre disait : « Piou a faim aussi. »",
-          "Alors Alifou se rappela ce que Maman disait toujours : « Quand on partage, le cœur devient plus grand. »",
+          "Alifou avait très envie de la garder pour lui. Mais il voyait Piou, tout triste, qui avait faim aussi.",
+          "Alors Alifou se rappela ce que Maman disait toujours : « Quand on partage, tout le monde est content. »",
         ],
       },
       {
@@ -61,7 +61,7 @@ export const STORIES = [
         art: "bird",
         pose: "happy",
         lines: [
-          "Alifou prit une grande respiration, et il coupa sa datte en deux, bien proprement. Un morceau pour lui. Un morceau pour Piou.",
+          "Alifou prit une grande respiration, et il partagea sa datte en deux. Un morceau pour lui. Un morceau pour Piou.",
           "« Tiens, Piou, dit-il, c'est pour toi ! »",
           "Piou ouvrit grand les yeux. Il battit des ailes de joie. « Merci, Alifou ! Tu es le meilleur ami du monde ! »",
           "Et ensemble, ils dirent : « **Bismillah !** »",
@@ -71,8 +71,8 @@ export const STORIES = [
         emoji: "🌱",
         art: "tree",
         lines: [
-          "Ils mangèrent doucement, tout doucement, pour sentir le bon goût sucré. Et quand ils eurent fini, il restait un tout petit noyau dur.",
-          "« On ne le jette pas, dit Piou. Si on le plante dans la terre, un jour il deviendra un grand palmier, et il donnera des centaines de dattes ! »",
+          "Ils mangèrent doucement, tout doucement, pour sentir le bon goût sucré. Quand ils eurent fini, Alifou dit : « **Alhamdulillah !** Merci Allah pour cette bonne datte. » Il restait un tout petit noyau dur.",
+          "« On ne le jette pas, dit Piou. Si on le plante dans la terre, un jour il pourra devenir un grand palmier, avec beaucoup de dattes, si Allah le veut ! »",
           "Alors Alifou fit un trou avec sa patte, Piou posa le noyau dedans, et ils le recouvrirent de terre. Alifou versa un peu d'eau dessus. « Grandis bien, petit noyau ! »",
         ],
       },
@@ -82,7 +82,7 @@ export const STORIES = [
         pose: "sleep",
         lines: [
           "Le soir, Alifou raconta tout à Maman : la datte, Piou, le noyau planté dans la terre.",
-          "Maman le serra très fort dans ses bras. « Je suis fière de toi, mon petit lion. Allah aime ceux qui partagent. »",
+          "Maman le serra très fort dans ses bras. « Je suis fière de toi, mon petit lion. Quand on partage, on fait plaisir à Allah. »",
           "Alifou posa sa tête sur son oreiller. « **Alhamdulillah !** Merci Allah pour la datte, pour Piou, et pour Maman. »",
           "Il ferma les yeux et rêva d'un immense palmier plein de dattes. Bonne nuit, Alifou.",
         ],
@@ -102,9 +102,9 @@ export const STORIES = [
         art: "sun",
         lines: [
           "Un matin, Alifou ouvrit un œil, puis l'autre. Un joli rayon de soleil entrait par la fenêtre et lui chatouillait le nez.",
-          "« Oh ! dit Alifou. Le soleil est déjà là pour moi ! »",
-          "Maman passa la tête dans la chambre. « Alifou, qu'est-ce qu'on dit quand on se réveille et que tout va bien ? »",
-          "« **Alhamdulillah !** répondit Alifou. Merci Allah ! »",
+          "« Oh ! dit Alifou. Le soleil est déjà levé ! »",
+          "Maman passa la tête dans la chambre. « Alifou, on peut dire merci à Allah pour cette belle journée. »",
+          "« **Alhamdulillah !** répondit Alifou. Cela veut dire : merci Allah, et louange à Lui ! »",
         ],
       },
       {
@@ -112,7 +112,7 @@ export const STORIES = [
         art: "faucet",
         lines: [
           "Alifou alla se laver le visage. Il tourna le robinet et l'eau fraîche coula, plic, ploc, sur ses joues.",
-          "« Quelle bonne eau ! Elle est claire et elle est fraîche. Beaucoup d'enfants n'en ont pas autant. »",
+          "« Quelle bonne eau ! Elle est claire et elle est fraîche. »",
           "Alifou fit un grand sourire. « **Alhamdulillah**, merci Allah pour l'eau ! »",
         ],
       },
@@ -142,7 +142,7 @@ export const STORIES = [
           "« Un : le soleil ! **Alhamdulillah**. Deux : l'eau ! **Alhamdulillah**. Trois : Papa et Maman ! **Alhamdulillah**. »",
           "Il regarda ses pattes. « Quatre : mes pattes qui courent vite ! **Alhamdulillah**. »",
           "Il toucha ses yeux. « Cinq : mes yeux qui voient les belles couleurs ! **Alhamdulillah**. »",
-          "Il écouta le chant des oiseaux. « Six : mes oreilles qui entendent la musique ! **Alhamdulillah**. »",
+          "Il écouta le chant des oiseaux. « Six : mes oreilles qui entendent les oiseaux chanter ! **Alhamdulillah**. »",
         ],
       },
       {
@@ -170,7 +170,7 @@ export const STORIES = [
         lines: [
           "Le soir, dans son lit, Alifou voulut compter encore. Mais il y avait tellement de choses qu'il n'arrivait pas à tout compter !",
           "Alors il sourit et il dit tout doucement : « Merci Allah. Pour tout. »",
-          "Son cœur était rempli de lumière, comme une petite lanterne. Et il s'endormit avec un grand sourire. Bonne nuit, Alifou.",
+          "Il soupira de bonheur. Et il s'endormit avec un grand sourire. Bonne nuit, Alifou.",
         ],
       },
     ],
@@ -188,7 +188,7 @@ export const STORIES = [
         art: "lion",
         lines: [
           "Il était une fois un petit lion qui adorait se promener dans la forêt. Il s'appelait Alifou.",
-          "Ce jour-là, Papa lui avait appris un mot magique. « Quand tu rencontres quelqu'un, Alifou, dis-lui : **Assalamu alaykum**. »",
+          "Ce jour-là, Papa lui avait appris une belle salutation. « Quand tu retrouves tes amis, Alifou, tu peux leur dire : **Assalamu alaykum**. »",
           "« Qu'est-ce que ça veut dire ? demanda Alifou. »",
           "« Que la paix soit sur toi, répondit Papa. C'est un très beau vœu. »",
         ],
@@ -210,7 +210,7 @@ export const STORIES = [
           "Plus loin, dans l'herbe, un petit lapin blanc grignotait une carotte. C'était Doudou.",
           "« **Assalamu alaykum**, Doudou ! dit Alifou. »",
           "Doudou leva ses grandes oreilles. « **Wa alaykum assalam**, Alifou ! Quelle jolie façon de dire bonjour ! »",
-          "Et Doudou voulut apprendre lui aussi. Alifou lui répéta le mot magique, trois fois, jusqu'à ce que Doudou le sache par cœur.",
+          "Et Doudou voulut apprendre lui aussi. Alifou lui répéta la salutation, trois fois, jusqu'à ce que Doudou le sache par cœur.",
         ],
       },
       {
@@ -219,14 +219,14 @@ export const STORIES = [
         lines: [
           "Au bord de la rivière, il y avait une vieille tortue qui avançait très lentement. Elle portait une lourde carapace.",
           "Alifou ne voulait pas passer sans la saluer. « **Assalamu alaykum**, grand-mère Tortue ! »",
-          "La tortue sourit de toute sa vieille figure. « **Wa alaykum assalam**, mon petit. Tu es poli, et c'est très bien. Dire salam aux plus grands, c'est leur montrer du respect. »",
+          "La tortue lui sourit. « **Wa alaykum assalam**, mon petit. Tu es poli, et c'est très bien. Saluer les plus grands, c'est leur montrer du respect. »",
         ],
       },
       {
         emoji: "🐸",
         art: "frog",
         lines: [
-          "Un peu plus loin, Alifou vit une grenouille verte, assise sur une feuille, avec une mine toute boudeuse.",
+          "Un peu plus loin, Alifou vit une grenouille verte, assise sur une feuille, qui ne souriait pas.",
           "« **Assalamu alaykum**, Grenouille ! dit Alifou. »",
           "Mais la grenouille ne répondit pas. Elle tourna la tête et regarda ailleurs.",
           "Alifou fut un peu triste. Mais il se dit : « Peut-être qu'elle a eu une mauvaise journée. Moi, j'ai fait ce qu'il fallait. »",
@@ -238,7 +238,7 @@ export const STORIES = [
         lines: [
           "Soudain, Minou le chaton arriva en courant. « Alifou ! Alifou ! La grenouille pleure : elle a perdu sa petite pierre brillante ! »",
           "Alors Alifou, Piou, Doudou et Minou se mirent à chercher. Ils cherchèrent sous les feuilles, sous les cailloux, dans l'herbe haute.",
-          "C'est Piou qui la vit du haut du ciel, tout au fond d'un trou. Alifou la sortit avec sa grande patte.",
+          "C'est Piou qui la vit du haut du ciel, sous une grande feuille, au bord du chemin. Alifou la ramassa avec sa grande patte.",
         ],
       },
       {
@@ -257,9 +257,9 @@ export const STORIES = [
         art: "moon",
         lines: [
           "Le soir, Alifou rentra à la maison, fatigué et heureux. Il raconta sa journée à Papa.",
-          "« Tu sais, Papa, un salam, c'est un tout petit mot, mais il rend tout le monde content. »",
+          "« Tu sais, Papa, un salam, c'est un tout petit mot, mais il fait très plaisir. »",
           "« Oui, dit Papa. C'est un cadeau qui ne coûte rien et qui vaut beaucoup. »",
-          "Alifou dit « salam » à la lune par la fenêtre. Puis il ferma les yeux. Bonne nuit, Alifou.",
+          "Alifou dit « bonne nuit » à la lune par la fenêtre. Puis il ferma les yeux. Bonne nuit, Alifou.",
         ],
       },
     ],
@@ -276,7 +276,7 @@ export const STORIES = [
         emoji: "🧸",
         art: "bear",
         lines: [
-          "Il y avait une fois une chambre où vivait un petit lion nommé Alifou. Et dans cette chambre, il y avait… des jouets, des jouets, des jouets, partout !",
+          "Il était une fois une chambre où vivait un petit lion nommé Alifou. Et dans cette chambre, il y avait… des jouets, des jouets, des jouets, partout !",
           "Un ballon sous le lit. Des cubes sur le tapis. Un nounours sur la chaise. Une petite voiture dans la corbeille à linge.",
           "« Oh là là ! dit Maman en ouvrant la porte. Mais où est le sol ? »",
         ],
@@ -285,10 +285,9 @@ export const STORIES = [
         emoji: "🧺",
         art: "cubes",
         lines: [
-          "« Alifou, on range ? proposa Maman. Tu sais, quand on range, c'est comme si on remerciait Allah pour les jouets qu'on a. »",
+          "« Alifou, on range ? proposa Maman. Quand on range, on prend soin de ses jouets. »",
           "Alifou n'avait pas très envie. Il voulait continuer à jouer. Mais il vit le coffre à jouets, grand ouvert, qui attendait.",
-          "« D'accord, dit-il, mais on le fait en jouant ! Bismillah ! »",
-          "« **Bismillah !** » répéta Maman.",
+          "« D'accord, dit-il, mais on le fait en jouant ! »",
         ],
       },
       {
@@ -306,7 +305,7 @@ export const STORIES = [
         art: "car",
         lines: [
           "« QUATRE voitures ! » dit Alifou, en les faisant rouler jusqu'au coffre : vroum, vroum, vroum, vroum !",
-          "« CINQ crayons ! » Il les rangea un par un dans la boîte, bien alignés, comme des petits soldats.",
+          "« CINQ crayons ! » Il les rangea un par un dans la boîte, bien alignés.",
           "« Et voilà ! Mais il manque quelque chose… Mon petit train ! Où est-il passé ? »",
         ],
       },
@@ -328,7 +327,7 @@ export const STORIES = [
           "Soudain, on frappa à la porte. Toc, toc, toc ! C'était Doudou le lapin, avec son petit train dans les pattes.",
           "« Je l'ai trouvé dans le jardin, dit Doudou. Tu l'avais oublié hier. »",
           "« Merci, Doudou ! dit Alifou. **Alhamdulillah**, Allah m'a aidé ! »",
-          "Et il regarda son ami, qui n'avait presque pas de jouets chez lui.",
+          "Et il regarda son ami avec un grand sourire.",
         ],
       },
       {
@@ -346,10 +345,10 @@ export const STORIES = [
         art: "lion",
         pose: "sleep",
         lines: [
-          "Quand Doudou rentra chez lui, la chambre d'Alifou était toute propre, et tout était bien rangé dans le coffre.",
+          "Avant que Doudou rentre chez lui, ils rangèrent les jouets ensemble. La chambre était toute propre.",
           "« Bravo, mon grand, dit Maman. Tu as rangé, tu as partagé, et tu as dit Bismillah. »",
-          "« **Alhamdulillah !** dit Alifou. J'ai les plus beaux jouets du monde, et un bon ami. »",
-          "Il se glissa dans son lit tout bien rangé, et il s'endormit en rêvant de trains et de ballons. Bonne nuit, Alifou.",
+          "« **Alhamdulillah !** dit Alifou. J'ai des jouets, et un bon ami. »",
+          "Il se glissa dans son lit, et il s'endormit en rêvant de trains et de ballons. Bonne nuit, Alifou.",
         ],
       },
     ],
@@ -374,9 +373,9 @@ export const STORIES = [
         emoji: "🐱",
         art: "cat",
         lines: [
-          "C'était Minou le chaton, couché dans l'herbe, la langue sortie. Il avait chaud, il était essoufflé, et son poil tout orange était plein de poussière.",
+          "C'était Minou le chaton, couché dans l'herbe, la langue sortie. Il avait chaud, et son poil tout orange était plein de poussière.",
           "« Minou, qu'est-ce que tu as ? demanda Alifou en s'approchant. »",
-          "« J'ai soif… murmura Minou. J'ai tellement soif. Je n'ai rien bu depuis ce matin. »",
+          "« J'ai très soif… dit Minou. »",
         ],
       },
       {
@@ -394,7 +393,7 @@ export const STORIES = [
         pose: "drink",
         lines: [
           "Alifou revint en marchant très doucement, pour ne pas renverser une seule goutte. C'était difficile !",
-          "Il posa le bol devant Minou. « **Bismillah** », dit-il. « Tiens, bois, Minou ! »",
+          "Il posa le bol devant Minou. « Tiens, bois, Minou ! » dit-il.",
           "Minou plongea son museau dans l'eau. Il but, but, but, à petites gorgées. Slurp, slurp, slurp !",
         ],
       },
@@ -403,7 +402,7 @@ export const STORIES = [
         art: "cat",
         lines: [
           "Quand il eut fini, Minou leva la tête. Ses yeux brillaient. Il sautillait de joie.",
-          "« Miaou ! Merci, Alifou ! Tu m'as sauvé ! »",
+          "« Miaou ! Merci, Alifou ! Ça va mieux ! »",
           "« **Alhamdulillah**, dit Alifou, tout fier. C'est Allah qui a mis de l'eau dans le monde pour nous tous, les petits comme les grands. »",
         ],
       },
@@ -412,7 +411,7 @@ export const STORIES = [
         art: "heart",
         lines: [
           "Maman avait tout vu depuis la fenêtre. Elle sortit et prit Alifou dans ses bras.",
-          "« Tu sais, mon cœur, dit-elle, on raconte qu'autrefois un homme a vu un chien qui mourait de soif. Il lui a donné de l'eau. Et Allah a été content de lui, et lui a pardonné. »",
+          "« Tu sais, mon cœur, dit-elle, on raconte qu'autrefois un homme a vu un chien qui avait très soif. Il lui a donné de l'eau. Et Allah a été content de lui, et lui a pardonné. »",
           "« Même un petit geste, comme donner de l'eau, a beaucoup de valeur auprès d'Allah. »",
         ],
       },
@@ -430,8 +429,8 @@ export const STORIES = [
         art: "cat",
         pose: "sleep",
         lines: [
-          "Le soir venu, la chaleur était tombée. Minou, tout propre et tout content, vint se rouler en boule contre Alifou.",
-          "Ronron, ronron, ronron… « Bonne nuit, Alifou, ronronna-t-il. »",
+          "Le soir venu, l'air était devenu plus frais. Minou, tout propre et tout content, vint se rouler en boule contre Alifou.",
+          "Ronron, ronron, ronron… « Bonne nuit, Alifou », miaula-t-il doucement.",
           "« Bonne nuit, Minou. **Alhamdulillah** pour cette belle journée. »",
           "Et les deux amis s'endormirent, côte à côte, dans la douce fraîcheur de la nuit.",
         ],
@@ -461,7 +460,7 @@ export const STORIES = [
         lines: [
           "D'abord, Alifou prit son bain. Plic, ploc ! Il fit des bulles et des bulles qui montaient jusqu'au plafond.",
           "Il se frotta bien les pattes, derrière les oreilles, et même le bout de la queue !",
-          "« **Bismillah** », dit-il en entrant dans l'eau. C'était si bon et si chaud.",
+          "Il sourit en entrant dans l'eau. C'était si bon et si chaud.",
         ],
       },
       {
@@ -469,7 +468,7 @@ export const STORIES = [
         art: "star",
         lines: [
           "Puis il mit son pyjama bleu, celui avec des petites étoiles. Il se brossa les dents, en haut, en bas, devant, derrière.",
-          "« Brosse, brosse, brosse ! Les petits microbes sont tous partis ! »",
+          "« Brosse, brosse, brosse ! Les dents sont toutes propres ! »",
           "« C'est très bien, dit Maman. Prendre soin de son corps, c'est une manière de remercier Allah de nous l'avoir donné. »",
         ],
       },
@@ -487,8 +486,8 @@ export const STORIES = [
         emoji: "🤲",
         art: "dua-hands",
         lines: [
-          "Alifou ouvrit ses deux pattes, comme pour recevoir un cadeau. Maman lui apprit à souffler doucement dedans, puis à les passer sur son visage et sur son ventre.",
-          "Avant, on récite des petites sourates qu'on connaît déjà : Al-Ikhlas, Al-Falaq et An-Nas, pour demander la protection d'Allah.",
+          "Maman lui montra comment faire. On réunit ses deux mains, et on récite Al-Ikhlas, Al-Falaq et An-Nas.",
+          "Puis on souffle doucement dans ses mains, et on les passe sur son corps, en commençant par la tête et le visage. On le fait trois fois.",
           "C'est ce que le Prophète Muhammad (paix sur lui) faisait chaque soir avant de dormir.",
         ],
       },
@@ -496,18 +495,18 @@ export const STORIES = [
         emoji: "🌙",
         art: "moon",
         lines: [
-          "« Maintenant, on dit la petite prière du coucher, dit Maman. Répète après moi : »",
+          "« Maintenant, on dit l'invocation du coucher, dit Maman. Répète après moi : »",
           "« **Bismika Allahumma amutu wa ahya.** »",
           "Cela veut dire : « C'est avec ton nom, ô Allah, que je m'endors et que je me réveille. »",
-          "Alifou la répéta lentement, mot après mot. Il se sentait déjà en sécurité, comme enveloppé dans une grosse couverture de lumière.",
+          "Alifou la répéta lentement, mot après mot. Il se sentait déjà rassuré, avec Maman tout près de lui.",
         ],
       },
       {
         emoji: "⭐",
         art: "star-smile",
         lines: [
-          "Maman l'aida à se coucher sur le côté droit, comme le Prophète le faisait. Elle posa un baiser sur son front.",
-          "« Regarde par la fenêtre, dit-elle tout bas. La lune brille et les étoiles te font coucou. Allah les a mises là-haut pour que tu n'aies pas peur du noir. »",
+          "Maman l'aida à se coucher sur le côté droit, comme le Prophète aimait le faire. Elle posa un baiser sur son front.",
+          "« Regarde par la fenêtre, dit-elle tout bas. La lune brille et les étoiles te font coucou. Elles éclairent le ciel. Tu n'as rien à craindre : Maman est là. »",
           "Alifou regarda le ciel. Il y avait des centaines de petites lumières, qui scintillaient doucement.",
         ],
       },
@@ -545,7 +544,7 @@ export const STORIES = [
         art: "cubes",
         lines: [
           "« Alifou, viens voir ! cria Doudou. J'ai construit la plus grande tour du monde ! »",
-          "Alifou arriva en courant, très excité. Il regardait la tour avec des yeux brillants. Il courait si vite qu'il ne regardait pas où il mettait ses pattes.",
+          "Alifou arriva en courant, tout impatient de voir. Il regardait la tour avec des yeux brillants. Il courait si vite qu'il ne regardait pas où il mettait ses pattes.",
           "Et là… BOUM !",
         ],
       },
@@ -555,8 +554,8 @@ export const STORIES = [
         pose: "surprised",
         lines: [
           "Sa grosse queue toucha la tour. Les cubes tombèrent de partout : bim, bam, boum, patatras !",
-          "Il y avait des cubes sous la table, des cubes sous le lit, des cubes dans les chaussures.",
-          "Doudou resta sans voix. Ses yeux devinrent tout rouges, et deux grosses larmes roulèrent sur ses joues.",
+          "Il y avait des cubes partout par terre.",
+          "Doudou resta sans voix. Il avait les larmes aux yeux.",
         ],
       },
       {
@@ -565,7 +564,7 @@ export const STORIES = [
         pose: "sad",
         lines: [
           "Alifou eut très peur. Son cœur battait fort : poum, poum, poum. Il pensa : « Je vais dire que ce n'est pas moi. Comme ça, personne ne se fâchera. »",
-          "Il ouvrit la bouche… mais il ne put rien dire. Quelque chose le serrait dans le ventre. C'était comme un petit caillou très lourd.",
+          "Il ouvrit la bouche… mais il ne put rien dire. Son ventre était tout serré.",
           "Il savait au fond de lui que ce n'était pas bien de cacher la vérité.",
         ],
       },
@@ -585,8 +584,8 @@ export const STORIES = [
         lines: [
           "« C'est moi. J'ai fait tomber la tour en courant. Je n'ai pas fait exprès. »",
           "Puis il se tourna vers Doudou : « **Pardon**, Doudou. Je suis vraiment désolé. »",
-          "Le petit caillou dans son ventre devint tout léger, comme une plume.",
-          "Doudou renifla, essuya ses larmes, regarda son ami droit dans les yeux. Puis il sourit un tout petit peu : « C'est pardonné, Alifou. Tu as dit la vérité, et ça compte beaucoup pour moi. »",
+          "Son ventre se desserra.",
+          "Doudou renifla, essuya ses larmes, regarda son ami droit dans les yeux. Puis il dit : « J'étais triste, mais on peut recommencer. Merci d'avoir dit la vérité. »",
         ],
       },
       {
@@ -604,7 +603,7 @@ export const STORIES = [
         pose: "sleep",
         lines: [
           "Le soir, avant de dormir, Alifou dit à Maman : « J'avais très peur de dire la vérité. Mais maintenant je me sens tout léger. »",
-          "« Allah pardonne beaucoup à ceux qui reconnaissent leurs erreurs, dit Maman. Et il aime aussi ceux qui pardonnent. »",
+          "« Allah aime ceux qui regrettent leurs erreurs et qui essaient de les réparer, dit Maman. Et il aime ceux qui pardonnent. »",
           "« **Alhamdulillah** », murmura Alifou. Et il s'endormit, le cœur plein de paix. Bonne nuit, Alifou.",
         ],
       },
