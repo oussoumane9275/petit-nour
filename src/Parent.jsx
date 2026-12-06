@@ -10,6 +10,7 @@ import { deleteVoice, getVoice, listVoices, saveVoice, startRecording } from "./
 import Icon from "./Icons.jsx";
 import Art from "./Art.jsx";
 import { BackButton, Screen, shuffle } from "./ui.jsx";
+import Fiches from "./Fiches.jsx";
 import { sfxEnabled, setSfxEnabled } from "./sfx.js";
 
 const LIMITS = [0, 10, 15, 20, 30, 45, 60];
@@ -279,6 +280,10 @@ export default function Parent({ onClose, usage, addTime, locked }) {
         </Card>
 
         <VoiceCard />
+
+        <Card title="À faire ensemble (fiches parent)">
+          <Fiches />
+        </Card>
 
         <Card title="Défi du jour (Alifou)">
           <div className="text-sm font-bold" style={{ color: "#3b2a1a" }}>
