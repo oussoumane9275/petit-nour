@@ -96,6 +96,7 @@ function Reader({ story, onClose, theme }) {
   const [page, setPage] = useState(0);
   const last = story.pages.length - 1;
   const p = story.pages[page];
+  const wordsOnPage = p.lines.join(" ").split(" ").filter(Boolean).length;
   const { award } = useStore();
   useEffect(() => {
     if (page === last) award("stories", story.id);
@@ -129,14 +130,14 @@ function Reader({ story, onClose, theme }) {
         <Listen src={`audio/histoires/${story.id}.mp3`} btn={theme.btn} />
       </div>
 
-      <div key={`${story.id}-${page}`} className="bounce-in relative flex-1 flex flex-col items-center justify-center gap-5 text-center overflow-y-auto">
-        <div className="relative flex items-center justify-center" style={{ width: 230, height: 230 }}>
+      <div key={`${story.id}-${page}`} className="bounce-in relative flex-1 flex flex-col items-center text-center overflow-y-auto"><div className="m-auto flex flex-col items-center gap-5 py-2">
+        <div className="relative flex items-center justify-center" style={{ width: wordsOnPage > 55 ? 150 : 230, height: wordsOnPage > 55 ? 150 : 230 }}>
           <span aria-hidden className="absolute rounded-full" style={{ inset: 0, background: `radial-gradient(circle, ${theme.accent}40 0%, ${theme.accent}00 68%)` }} />
           <div className="relative">
-            <Art name={p.art} emoji={p.emoji} size={200} />
+            <Art name={p.art} emoji={p.emoji} size={wordsOnPage > 55 ? 130 : 200} />
           </div>
         </div>
-        <div className="flex flex-col gap-3 px-1" style={{ fontSize: 24, lineHeight: 1.4, fontWeight: 600, textWrap: "pretty" }}>
+        <div className="flex flex-col gap-3 px-1" style={{ fontSize: wordsOnPage > 80 ? 19 : wordsOnPage > 55 ? 21 : 24, lineHeight: 1.4, fontWeight: 600, textWrap: "pretty" }}>
           {p.lines.map((line, i) => (
             <p key={i} style={{ margin: 0 }}>
               <Rich text={line} accent={theme.accent} />
@@ -148,6 +149,7 @@ function Reader({ story, onClose, theme }) {
             🌟 {story.retient}
           </div>
         )}
+        </div>
       </div>
 
       <div className="flex justify-between items-center">
