@@ -107,6 +107,12 @@ function Reader({ story, onClose, theme }) {
       className="absolute inset-0 flex flex-col p-5 gap-4"
       style={{ background: theme.bg, color: theme.text, paddingTop: "max(20px, env(safe-area-inset-top))" }}
     >
+      {story.scene && (
+        <>
+          <div aria-hidden className="absolute inset-0" style={{ backgroundImage: `url(art/scenes/${story.scene}.jpg)`, backgroundSize: "cover", backgroundPosition: "center bottom" }} />
+          <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(${theme.bg}00 0%, ${theme.bg}66 28%, ${theme.bg}ee 52%, ${theme.bg} 100%)` }} />
+        </>
+      )}
       {theme === NIGHT && (
         <div aria-hidden className="absolute inset-0 pointer-events-none overflow-hidden">
           {[[12, 14, 6], [78, 10, 8], [90, 34, 5], [8, 46, 5], [66, 22, 4], [30, 6, 4], [52, 60, 3], [92, 72, 5], [6, 80, 4]].map(([x, y, sz], i) => (
@@ -118,7 +124,7 @@ function Reader({ story, onClose, theme }) {
         <RoundButton onClick={onClose} label="Retour aux histoires" btn={theme.btn}>
           ✖️
         </RoundButton>
-        <div className="flex gap-2" aria-label={`Page ${page + 1} sur ${story.pages.length}`}>
+        <div className="flex gap-2 rounded-full px-3 py-2" style={{ background: story.scene ? "#0000004d" : "transparent" }} aria-label={`Page ${page + 1} sur ${story.pages.length}`}>
           {story.pages.map((_, i) => (
             <span
               key={i}
@@ -134,7 +140,7 @@ function Reader({ story, onClose, theme }) {
         <div className="relative flex items-center justify-center" style={{ width: wordsOnPage > 55 ? 150 : 230, height: wordsOnPage > 55 ? 150 : 230 }}>
           <span aria-hidden className="absolute rounded-full" style={{ inset: 0, background: `radial-gradient(circle, ${theme.accent}40 0%, ${theme.accent}00 68%)` }} />
           <div className="relative">
-            <Art name={p.art} emoji={p.emoji} size={wordsOnPage > 55 ? 130 : 200} />
+            <Art name={p.art} emoji={p.emoji} pose={p.pose} size={wordsOnPage > 55 ? 130 : 200} />
           </div>
         </div>
         <div className="flex flex-col gap-3 px-1" style={{ fontSize: wordsOnPage > 80 ? 19 : wordsOnPage > 55 ? 21 : 24, lineHeight: 1.4, fontWeight: 600, textWrap: "pretty" }}>

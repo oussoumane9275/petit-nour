@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { EYES } from "./eyes.js";
 import { sfx } from "./sfx.js";
+import Sprite from "./Sprite.jsx";
+
+// Ces dessins existent en vraies poses animées : on les affiche vivants (cligne des yeux, petites vies) dès que la taille le permet.
+const WHO = { lion: "lion", bird: "piou", cat: "minou", rabbit: "doudou" };
 
 // Un seul langage de mouvement pour toute la troupe : chaque dessin reçoit une « attitude » selon sa nature.
 const GROUPS = {
@@ -17,7 +21,7 @@ const SPARKS = [
   [-52, -40], [48, -46], [-60, -4], [58, -8], [-24, -62], [26, -66],
 ];
 
-export default function Art({ name, emoji, size = 170, still, eyes = "auto", cheer = 0, mood }) {
+export default function Art({ name, emoji, size = 170, still, eyes = "auto", cheer = 0, mood, pose }) {
   const [burst, setBurst] = useState(0);
   const bodyRef = useRef(null);
   const timer = useRef(null);
@@ -69,6 +73,8 @@ export default function Art({ name, emoji, size = 170, still, eyes = "auto", che
     );
   }
 
+  const who = WHO[name];
+  const useSprite = !!who && alive;
   const att = ATTITUDE[name] || "bob";
   const closed = eyes === "closed";
   const dur = (base) => `${(base / rnd.speed).toFixed(2)}s`;
@@ -77,11 +83,15 @@ export default function Art({ name, emoji, size = 170, still, eyes = "auto", che
     <span className="art relative inline-block" style={{ width: size, height: size }} onPointerDown={alive ? react : undefined}>
       <span
         ref={bodyRef}
-        className={`art-body ${alive ? `idle-${att}` : ""} ${mood ? `mood-${mood}` : ""}`}
+        className={`art-body ${alive && !useSprite ? `idle-${att}` : ""} ${mood ? `mood-${mood}` : ""}`}
         style={{ animationDelay: `${rnd.delay}s`, "--k": rnd.speed, width: size, height: size }}
       >
-        <img src={`art/${name}.png`} alt="" aria-hidden draggable={false} style={{ width: size, height: size, objectFit: "contain", filter: "drop-shadow(0 6px 6px #0004)" }} />
-        {eyeData && (alive || closed) && (
+        {useSprite ? (
+          <Sprite who={who} size={size} pose={pose || "idle"} fidgets={size >= 120 && !pose} />
+        ) : (
+          <img src={`art/${name}.png`} alt="" aria-hidden draggable={false} style={{ width: size, height: size, objectFit: "contain", filter: "drop-shadow(0 6px 6px #0004)" }} />
+        )}
+        {eyeData && !useSprite && (alive || closed) && (
           <svg className="absolute inset-0" viewBox={`0 0 ${eyeData.w} ${eyeData.h}`} width={size} height={size} preserveAspectRatio="xMidYMid meet" aria-hidden style={{ pointerEvents: "none" }}>
             <g className={closed ? "" : "art-blink"} style={closed ? undefined : { animationDelay: `${rnd.delay}s`, animationDuration: dur(4.6) }}>
               {eyeData.eyes.map((e, i) => {

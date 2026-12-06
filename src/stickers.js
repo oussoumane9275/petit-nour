@@ -58,4 +58,7 @@ export const STICKERS = [
   ["mosque-green", "La belle mosquée"],
   ["heart", "Le cœur"],
   ["star-smile", "L'étoile souriante"],
+  ["fox", "Le renard"], ["dog", "Le chien"], ["fish", "Le poisson"], ["falcon", "Le faucon"], ["sun", "Le soleil"], ["lemon", "Le citron"],
+  ["bread", "Le pain"], ["envelope", "L'enveloppe"], ["dates", "Les dattes"], ["bowl-water", "Le bol d'eau"], ["crayons", "Les crayons"],
+  ["cloud", "Le nuage"], ["pomegranate", "La grenade"], ["backpack", "Le cartable"],
 ].map(([art, label]) => ({ art, label }));

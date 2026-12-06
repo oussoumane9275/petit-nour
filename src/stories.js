@@ -4,6 +4,7 @@
 export const STORIES = [
   {
     id: "datte",
+    scene: "forest",
     title: "Le petit lion et la datte",
     emoji: "🦁",
     cover: "lion",
@@ -20,7 +21,7 @@ export const STORIES = [
       },
       {
         emoji: "🌴",
-        art: "apple",
+        art: "dates",
         lines: [
           "Maman Lionne sortit de la maison avec quelque chose dans la patte. C'était une belle datte, toute brillante et toute sucrée.",
           "Les yeux d'Alifou devinrent grands comme des soleils. Il tendit vite sa patte pour la prendre.",
@@ -58,6 +59,7 @@ export const STORIES = [
       {
         emoji: "💛",
         art: "bird",
+        pose: "happy",
         lines: [
           "Alifou prit une grande respiration, et il coupa sa datte en deux, bien proprement. Un morceau pour lui. Un morceau pour Piou.",
           "« Tiens, Piou, dit-il, c'est pour toi ! »",
@@ -76,7 +78,8 @@ export const STORIES = [
       },
       {
         emoji: "🌙",
-        art: "moon",
+        art: "lion",
+        pose: "sleep",
         lines: [
           "Le soir, Alifou raconta tout à Maman : la datte, Piou, le noyau planté dans la terre.",
           "Maman le serra très fort dans ses bras. « Je suis fière de toi, mon petit lion. Allah aime ceux qui partagent. »",
@@ -88,6 +91,7 @@ export const STORIES = [
   },
   {
     id: "merci",
+    scene: "garden",
     title: "Alifou dit merci",
     emoji: "☀️",
     cover: "star",
@@ -95,7 +99,7 @@ export const STORIES = [
     pages: [
       {
         emoji: "☀️",
-        art: "star-smile",
+        art: "sun",
         lines: [
           "Un matin, Alifou ouvrit un œil, puis l'autre. Un joli rayon de soleil entrait par la fenêtre et lui chatouillait le nez.",
           "« Oh ! dit Alifou. Le soleil est déjà là pour moi ! »",
@@ -161,7 +165,8 @@ export const STORIES = [
       },
       {
         emoji: "🌙",
-        art: "moon",
+        art: "lion",
+        pose: "sleep",
         lines: [
           "Le soir, dans son lit, Alifou voulut compter encore. Mais il y avait tellement de choses qu'il n'arrivait pas à tout compter !",
           "Alors il sourit et il dit tout doucement : « Merci Allah. Pour tout. »",
@@ -172,6 +177,7 @@ export const STORIES = [
   },
   {
     id: "salam",
+    scene: "forest",
     title: "Salam, Piou !",
     emoji: "🐦",
     cover: "bird",
@@ -190,6 +196,7 @@ export const STORIES = [
       {
         emoji: "🐦",
         art: "bird",
+        pose: "happy",
         lines: [
           "Alifou marcha dans la forêt, sous les grands arbres. Et au bout d'un moment, il vit son ami Piou, perché sur une branche.",
           "Il leva la tête et dit, avec un grand sourire : « **Assalamu alaykum**, Piou ! »",
@@ -237,6 +244,7 @@ export const STORIES = [
       {
         emoji: "😊",
         art: "frog",
+        pose: "idle",
         lines: [
           "Quand la grenouille retrouva sa pierre, elle se mit à rire de bonheur. « Merci, merci ! Et pardon de ne pas t'avoir répondu tout à l'heure. »",
           "« Ce n'est rien, dit Alifou. **Assalamu alaykum**, Grenouille ! »",
@@ -258,6 +266,7 @@ export const STORIES = [
   },
   {
     id: "jouets",
+    scene: "garden",
     title: "Le coffre à jouets",
     emoji: "🧸",
     cover: "bear",
@@ -314,6 +323,7 @@ export const STORIES = [
       {
         emoji: "🐰",
         art: "rabbit",
+        pose: "jump",
         lines: [
           "Soudain, on frappa à la porte. Toc, toc, toc ! C'était Doudou le lapin, avec son petit train dans les pattes.",
           "« Je l'ai trouvé dans le jardin, dit Doudou. Tu l'avais oublié hier. »",
@@ -333,7 +343,8 @@ export const STORIES = [
       },
       {
         emoji: "😴",
-        art: "moon",
+        art: "lion",
+        pose: "sleep",
         lines: [
           "Quand Doudou rentra chez lui, la chambre d'Alifou était toute propre, et tout était bien rangé dans le coffre.",
           "« Bravo, mon grand, dit Maman. Tu as rangé, tu as partagé, et tu as dit Bismillah. »",
@@ -345,6 +356,7 @@ export const STORIES = [
   },
   {
     id: "minou",
+    scene: "river",
     title: "Minou a soif",
     emoji: "🐱",
     cover: "cat",
@@ -378,7 +390,8 @@ export const STORIES = [
       },
       {
         emoji: "🫗",
-        art: "milk",
+        art: "cat",
+        pose: "drink",
         lines: [
           "Alifou revint en marchant très doucement, pour ne pas renverser une seule goutte. C'était difficile !",
           "Il posa le bol devant Minou. « **Bismillah** », dit-il. « Tiens, bois, Minou ! »",
@@ -414,7 +427,8 @@ export const STORIES = [
       },
       {
         emoji: "😴",
-        art: "moon",
+        art: "cat",
+        pose: "sleep",
         lines: [
           "Le soir venu, la chaleur était tombée. Minou, tout propre et tout content, vint se rouler en boule contre Alifou.",
           "Ronron, ronron, ronron… « Bonne nuit, Alifou, ronronna-t-il. »",
@@ -426,6 +440,7 @@ export const STORIES = [
   },
   {
     id: "bonne-nuit",
+    scene: "bedroom-night",
     title: "Bonne nuit, Alifou",
     emoji: "🌙",
     cover: "moon",
@@ -499,6 +514,7 @@ export const STORIES = [
       {
         emoji: "😴",
         art: "lion",
+        pose: "sleep",
         lines: [
           "« Merci pour cette belle journée, Maman. **Alhamdulillah**. »",
           "« Bonne nuit, mon petit lion. Qu'Allah te protège, et que tu fasses de beaux rêves. »",
@@ -510,6 +526,7 @@ export const STORIES = [
   },
   {
     id: "pardon",
+    scene: "garden",
     title: "Pardon, Doudou",
     emoji: "🧱",
     cover: "rabbit",
@@ -535,6 +552,7 @@ export const STORIES = [
       {
         emoji: "💥",
         art: "lion",
+        pose: "surprised",
         lines: [
           "Sa grosse queue toucha la tour. Les cubes tombèrent de partout : bim, bam, boum, patatras !",
           "Il y avait des cubes sous la table, des cubes sous le lit, des cubes dans les chaussures.",
@@ -544,6 +562,7 @@ export const STORIES = [
       {
         emoji: "😨",
         art: "lion",
+        pose: "sad",
         lines: [
           "Alifou eut très peur. Son cœur battait fort : poum, poum, poum. Il pensa : « Je vais dire que ce n'est pas moi. Comme ça, personne ne se fâchera. »",
           "Il ouvrit la bouche… mais il ne put rien dire. Quelque chose le serrait dans le ventre. C'était comme un petit caillou très lourd.",
@@ -562,6 +581,7 @@ export const STORIES = [
       {
         emoji: "🥺",
         art: "rabbit",
+        pose: "sad",
         lines: [
           "« C'est moi. J'ai fait tomber la tour en courant. Je n'ai pas fait exprès. »",
           "Puis il se tourna vers Doudou : « **Pardon**, Doudou. Je suis vraiment désolé. »",
@@ -580,7 +600,8 @@ export const STORIES = [
       },
       {
         emoji: "🌙",
-        art: "moon",
+        art: "lion",
+        pose: "sleep",
         lines: [
           "Le soir, avant de dormir, Alifou dit à Maman : « J'avais très peur de dire la vérité. Mais maintenant je me sens tout léger. »",
           "« Allah pardonne beaucoup à ceux qui reconnaissent leurs erreurs, dit Maman. Et il aime aussi ceux qui pardonnent. »",

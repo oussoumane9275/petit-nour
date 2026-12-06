@@ -4,6 +4,7 @@ import { sfx } from "./sfx.js";
 import { CHALLENGES, HABITS, challengeOfDay, streakShown, today, useStore } from "./store.js";
 import { BackButton, Sky, raised } from "./ui.jsx";
 import Icon from "./Icons.jsx";
+import LionSprite from "./LionSprite.jsx";
 import Art from "./Art.jsx";
 
 const BISMILLAH = "بِسْمِ اللَّه";
@@ -52,8 +53,17 @@ export default function Alifou({ goHome }) {
   const [gave, setGave] = useState(false);
   const [sleeping, setSleeping] = useState(false);
   const timer = useRef(null);
+  // pose temporaire (réaction), puis retour à la pose du moment
+  const [react, setReact] = useState(null);
+  const reactTimer = useRef(null);
+  const pulse = (p, ms = 1500) => {
+    setReact(p);
+    clearTimeout(reactTimer.current);
+    reactTimer.current = setTimeout(() => setReact(null), ms);
+  };
 
   useEffect(() => () => {
+    clearTimeout(reactTimer.current);
     clearTimeout(timer.current);
     stopSound();
   }, []);
@@ -72,6 +82,7 @@ export default function Alifou({ goHome }) {
 
   const finish = (id, text) => {
     sfx.good();
+    pulse(count === 3 ? "jump" : "laugh", 1500);
     setBounce((n) => n + 1);
     setMsg(text);
     update((p) => {
@@ -104,12 +115,17 @@ export default function Alifou({ goHome }) {
     if (id === "dormir") say("Je suis fatigué… on dit Bismillah et on dort ?");
   };
 
+  const pose =
+    react ||
+    (sleeping ? "sleep" : mode === "dormir" && said ? "blink" : mode === "manger" && eaten ? "eat" : mode === "salam" ? "wave" : mode === "menu" && count >= 4 ? "clap" : "idle");
+
   const mood = count >= 4 ? "Je suis super content !" : count >= 2 ? "Je me sens bien !" : "Viens, on s'occupe de moi ?";
 
   // ---------- étapes de chaque habitude ----------
   const eat = (food) => {
     if (!said) {
       sfx.bad();
+      pulse("surprised", 1600);
       say("Attends ! D'abord on dit Bismillah.");
       return;
     }
@@ -173,7 +189,7 @@ export default function Alifou({ goHome }) {
     partager: (
       <div className="flex items-center justify-center gap-6">
         {!split ? (
-          <button onClick={() => { sfx.good(); setSplit(true); say("On coupe en deux : un morceau pour moi, un pour Piou !"); }} aria-label="Couper la pomme en deux" className="pop rounded-3xl bg-white p-3 pulse" style={{ boxShadow: "0 5px 0 #0002" }}>
+          <button onClick={() => { sfx.good(); setSplit(true); pulse("clap", 1600); say("On coupe en deux : un morceau pour moi, un pour Piou !"); }} aria-label="Couper la pomme en deux" className="pop rounded-3xl bg-white p-3 pulse" style={{ boxShadow: "0 5px 0 #0002" }}>
             <Art name="apple" size={100} />
           </button>
         ) : (
@@ -263,13 +279,7 @@ export default function Alifou({ goHome }) {
       <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3 px-4">
         <Bubble>{msg || mood}</Bubble>
         <div className="relative">
-          <Art
-            name="lion"
-            size={mode === "menu" ? 220 : 170}
-            cheer={bounce}
-            eyes={sleeping || (mode === "dormir" && said) ? "closed" : "auto"}
-            mood={mode === "manger" && eaten ? "chew" : mode === "menu" && count >= 4 ? "happy" : undefined}
-          />
+          <LionSprite pose={pose} size={mode === "menu" ? 220 : 170} />
           {streak >= 3 && (
             <span aria-hidden className="absolute left-1/2 -translate-x-1/2" style={{ top: -22, fontSize: 44 }}>
               👑

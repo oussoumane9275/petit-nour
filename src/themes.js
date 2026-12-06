@@ -13,6 +13,7 @@ export const THEMES = [
     items: [
       {
         id: "pilier-chahada",
+    scene: "desert-night",
         title: "1. Je témoigne",
         cover: "star",
         emoji: "☝️",
@@ -87,6 +88,7 @@ export const THEMES = [
       },
       {
         id: "pilier-priere",
+    scene: "mosque-sunset",
         title: "2. La prière",
         cover: "dua-hands",
         emoji: "🕌",
@@ -161,6 +163,7 @@ export const THEMES = [
       },
       {
         id: "pilier-zakat",
+    scene: "garden",
         title: "3. Partager",
         cover: "gift",
         emoji: "🎁",
@@ -233,6 +236,7 @@ export const THEMES = [
       },
       {
         id: "pilier-ramadan",
+    scene: "mosque-sunset",
         title: "4. Le Ramadan",
         cover: "lantern",
         emoji: "🌙",
@@ -306,6 +310,7 @@ export const THEMES = [
       },
       {
         id: "pilier-hajj",
+    scene: "desert-night",
         title: "5. Le grand voyage",
         cover: "kaaba",
         emoji: "🕋",
@@ -386,6 +391,7 @@ export const THEMES = [
     items: [
       {
         id: "prophete-nuh",
+    scene: "river",
         title: "Nouh et le grand bateau",
         cover: undefined,
         emoji: "🚢",
@@ -458,6 +464,7 @@ export const THEMES = [
       },
       {
         id: "prophete-ibrahim",
+    scene: "desert-night",
         title: "Ibrahim et la Kaaba",
         cover: "kaaba",
         emoji: "🕋",
@@ -531,6 +538,7 @@ export const THEMES = [
       },
       {
         id: "prophete-yunus",
+    scene: "river",
         title: "Yunus et la baleine",
         cover: "whale",
         emoji: "🐋",
@@ -603,6 +611,7 @@ export const THEMES = [
       },
       {
         id: "prophete-yusuf",
+    scene: "desert-night",
         title: "Yusuf, patient et gentil",
         cover: "star",
         emoji: "⭐",
@@ -674,6 +683,7 @@ export const THEMES = [
       },
       {
         id: "prophete-musa",
+    scene: "river",
         title: "Musa et le panier sur le fleuve",
         cover: undefined,
         emoji: "🧺",
@@ -756,6 +766,7 @@ export const THEMES = [
     items: [
       {
         id: "rentree-cartable",
+    scene: "classroom",
         title: "Le cartable d'Alifou",
         cover: "school-bus",
         emoji: "🎒",
@@ -770,7 +781,7 @@ export const THEMES = [
             ],
           },
           {
-            art: "bookshelf",
+            art: "backpack",
             lines: [
               "Il avait préparé son cartable la veille, avec beaucoup de soin. Un cahier avec des étoiles sur la couverture. Une trousse pleine de crayons de couleur. Une gomme en forme de petit lion.",
               "Papa l'avait aidé à écrire son prénom dessus, en lettres bien droites : A-L-I-F-O-U.",
@@ -830,6 +841,7 @@ export const THEMES = [
       },
       {
         id: "rentree-ami",
+    scene: "classroom",
         title: "Un nouvel ami",
         cover: "rabbit",
         emoji: "🤝",
@@ -903,6 +915,7 @@ export const THEMES = [
       },
       {
         id: "rentree-science",
+    scene: "classroom",
         title: "Rabbi zidni ilma",
         cover: "chalkboard",
         emoji: "📚",
@@ -987,6 +1000,7 @@ export const THEMES = [
     items: [
       {
         id: "aid-fitr",
+    scene: "mosque-sunset",
         title: "L'Aïd après le Ramadan",
         cover: "moon",
         emoji: "🌙",
@@ -1059,6 +1073,7 @@ export const THEMES = [
       },
       {
         id: "aid-adha",
+    scene: "mosque-sunset",
         title: "L'Aïd du mouton",
         cover: "sheep",
         emoji: "🐑",

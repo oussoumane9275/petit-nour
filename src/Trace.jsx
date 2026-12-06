@@ -6,6 +6,7 @@ import { useStore } from "./store.js";
 import Art from "./Art.jsx";
 import { Btn } from "./ui.jsx";
 import Icon from "./Icons.jsx";
+import LionSprite from "./LionSprite.jsx";
 
 const SIZE = 300; // côté du cadre de dessin (px CSS)
 const BRUSH = 18;
@@ -192,7 +193,7 @@ export default function Trace({ item, index, onClose }) {
       <div className="flex-1 flex flex-col items-center justify-center gap-3 text-center">
         {won ? (
           <div className="bounce-in flex flex-col items-center gap-2">
-            <Art name="lion" size={130} mood="happy" />
+            <LionSprite size={130} pose="jump" />
             <div className="text-3xl font-black" style={{ color: c.fg }}>
               Bravo !
             </div>

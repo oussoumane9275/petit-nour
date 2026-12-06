@@ -7,6 +7,7 @@ import Games from "./Games.jsx";
 import Themes from "./Themes.jsx";
 import Trace from "./Trace.jsx";
 import Alifou from "./Alifou.jsx";
+import LionSprite from "./LionSprite.jsx";
 import Rewards from "./Rewards.jsx";
 import Parent, { Gate } from "./Parent.jsx";
 import Art from "./Art.jsx";
@@ -66,6 +67,7 @@ function Home({ go, openParent }) {
   const who = current.name && current.name !== "Mon enfant" ? " " + current.name : "";
   const stars = starsOf(s);
   const [hi, setHi] = useState(0);
+  const [laugh, setLaugh] = useState(false);
   const unlocked = unlockedOf(s);
 
   const left = 4 - s.alifou.done.length;
@@ -74,6 +76,7 @@ function Home({ go, openParent }) {
   const storiesDone = everyStory.filter((x) => s.stories.includes(x.id)).length;
   const sayHi = () => {
     setHi((n) => n + 1);
+    setLaugh(true);
     playSound({ text: "السَّلَامُ عَلَيْكُم" });
     setTimeout(() => go("alifou"), 450);
   };
@@ -119,7 +122,7 @@ function Home({ go, openParent }) {
       <div className="relative flex items-end gap-2 px-4 shrink-0" style={{ height: 160 }}>
         <button onClick={sayHi} aria-label="Dire salam à Alifou" className={`relative shrink-0 ${hi ? "wiggle" : ""}`} key={`lion${hi}`} style={{ zIndex: 2 }}>
           <span aria-hidden className="absolute rounded-full" style={{ left: 18, right: 14, bottom: 0, height: 16, background: "radial-gradient(ellipse, #00000040, transparent 70%)" }} />
-          <Art name="lion" size={142} />
+          <LionSprite size={142} fidgets pose={laugh ? "laugh" : "idle"} />
           {left > 0 && (
             <span
               className="absolute -top-1 right-0 rounded-full flex items-center justify-center text-sm font-bold breathe"
