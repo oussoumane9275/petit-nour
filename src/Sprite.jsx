@@ -2,11 +2,14 @@ import React, { useEffect, useRef, useState } from "react";
 
 // Personnages animés image par image : de vraies poses dessinées (art/<qui>/<pose>.png), toutes alignées sur le même repère.
 export const CAST = {
-  lion: { poses: ["idle", "blink", "laugh", "jump", "wave", "eat", "sad", "sleep", "surprised", "clap", "think", "run"], fidgets: ["wave", "think", "clap"] },
-  piou: { poses: ["idle", "blink", "happy", "sleep"], fidgets: ["happy"] },
-  minou: { poses: ["idle", "blink", "drink", "sleep"], fidgets: ["drink"] },
-  doudou: { poses: ["idle", "blink", "jump", "sad"], fidgets: ["jump"] },
+  lion: { hd: true, poses: ["idle", "blink", "laugh", "jump", "wave", "eat", "sad", "sleep", "surprised", "clap", "think", "run"], fidgets: ["wave", "think", "clap"] },
+  piou: { hd: true, poses: ["idle", "blink", "happy", "sleep"], fidgets: ["happy"] },
+  minou: { hd: true, poses: ["idle", "blink", "drink", "sleep"], fidgets: ["drink"] },
+  doudou: { hd: true, poses: ["idle", "blink", "jump", "sad"], fidgets: ["jump"] },
 };
+
+// Les personnages "hd" ont leurs poses en WebP haute définition dans art/<qui>-hd/.
+export const poseSrc = (who, pose) => (CAST[who].hd ? `art/${who}-hd/${pose}.webp` : `art/${who}/${pose}.png`);
 
 const preloaded = new Set();
 function preload(who) {
@@ -14,7 +17,7 @@ function preload(who) {
   preloaded.add(who);
   CAST[who].poses.forEach((p) => {
     const i = new Image();
-    i.src = `art/${who}/${p}.png`;
+    i.src = poseSrc(who, p);
   });
 }
 
@@ -93,7 +96,7 @@ export default function Sprite({ who = "lion", pose = "idle", size = 220, fidget
     <span className="relative inline-block" style={{ width: size, height: size }} aria-hidden>
       <span ref={ref} className={`art-body ${resting ? "idle-breathe" : ""}`} style={{ position: "absolute", inset: 0 }}>
         <img
-          src={`art/${who}/${shown}.png`}
+          src={poseSrc(who, shown)}
           alt=""
           draggable={false}
           style={{ position: "absolute", left: "50%", bottom: 0, width: size * 1.12, height: size * 1.12, transform: "translateX(-50%)", maxWidth: "none" }}
