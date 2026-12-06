@@ -19,3 +19,8 @@ document.addEventListener(
 );
 
 createRoot(document.getElementById("root")).render(<App />);
+
+// Appli web installable (iPhone, ordinateur) : mode hors ligne. Pas dans l'appli Android/iOS native.
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}

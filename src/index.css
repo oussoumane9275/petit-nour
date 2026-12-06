@@ -213,3 +213,6 @@ input { user-select: text; -webkit-user-select: text; }
   .art-body, .art-boing, .mood-chew, .mood-happy, .art-blink { animation: none !important; }
   .art-blink { opacity: 0; }
 }
+
+/* iPhone : on laisse la place de la barre d'accueil en bas */
+#root { box-sizing: border-box; padding-bottom: env(safe-area-inset-bottom); }
