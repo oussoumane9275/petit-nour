@@ -6,6 +6,8 @@ import { THEMES } from "./themes.js";
 import { SURAHS } from "./surahs.js";
 import { AVATARS, challengeOfDay, deleteProfileData, starsOf, today, unlockedOf, useProfiles, useStore } from "./store.js";
 import { Avatar } from "./Profiles.jsx";
+import { deleteVoice, getVoice, listVoices, saveVoice, startRecording } from "./voices.js";
+import Icon from "./Icons.jsx";
 import Art from "./Art.jsx";
 import { BackButton, Screen, shuffle } from "./ui.jsx";
 import { sfxEnabled, setSfxEnabled } from "./sfx.js";
@@ -81,6 +83,118 @@ function Row({ label, value, total }) {
         {value}/{total}
       </span>
     </div>
+  );
+}
+
+function VoiceCard() {
+  const items = [
+    ...STORIES.map((s) => ({ ...s, group: "Histoires du soir" })),
+    ...THEMES.flatMap((t) => t.items.map((s) => ({ ...s, group: t.title }))),
+  ];
+  const [have, setHave] = useState([]);
+  const [rec, setRec] = useState(null); // { id, ctl, t }
+  const [err, setErr] = useState("");
+  const [open, setOpen] = useState(false);
+  const player = React.useRef(null);
+  const tick = React.useRef(null);
+
+  React.useEffect(() => {
+    listVoices().then(setHave);
+    return () => {
+      clearInterval(tick.current);
+      player.current?.pause();
+    };
+  }, []);
+
+  const start = async (id) => {
+    setErr("");
+    try {
+      const ctl = await startRecording();
+      setRec({ id, ctl, t: 0 });
+      clearInterval(tick.current);
+      tick.current = setInterval(() => setRec((r) => (r ? { ...r, t: r.t + 1 } : r)), 1000);
+    } catch {
+      setErr("Le micro est refusé. Autorise-le dans les réglages de l'appareil, puis réessaie.");
+    }
+  };
+  const stop = async () => {
+    clearInterval(tick.current);
+    const { id, ctl } = rec;
+    const blob = await ctl.stop();
+    setRec(null);
+    if (blob.size > 800) {
+      await saveVoice(id, blob);
+      setHave(await listVoices());
+    }
+  };
+  const play = async (id) => {
+    const v = await getVoice(id);
+    if (!v) return;
+    player.current?.pause();
+    player.current = new Audio(URL.createObjectURL(v.blob));
+    player.current.play().catch(() => {});
+  };
+  const remove = async (id) => {
+    await deleteVoice(id);
+    setHave(await listVoices());
+  };
+  const mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+
+  return (
+    <Card title="Voix de Papa et Maman">
+      <div className="text-sm font-bold" style={{ color: "#3b2a1a" }}>
+        Lis une histoire à voix haute : l'enfant l'entendra avec ta voix, même quand tu n'es pas là. Rien n'est envoyé, l'enregistrement reste sur cet appareil.
+      </div>
+      <button onClick={() => setOpen(!open)} className="pop rounded-full px-4 py-3 font-black self-start" style={{ background: "#FFE3DA", color: "#C2461F" }}>
+        {open ? "Masquer la liste" : `Enregistrer (${have.filter((k) => items.some((i) => i.id === k)).length}/${items.length} faites)`}
+      </button>
+      {err && (
+        <div className="text-sm font-bold" style={{ color: "#C2461F" }}>
+          {err}
+        </div>
+      )}
+      {open && (
+        <div className="flex flex-col gap-2">
+          {items.map((it) => {
+            const done = have.includes(it.id);
+            const mine = rec && rec.id === it.id;
+            return (
+              <div key={it.id} className="rounded-2xl p-3 flex items-center gap-2" style={{ background: done ? "#EEF9F2" : "#FFF7E6" }}>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-sm font-black truncate" style={{ color: "#3b2a1a" }}>
+                    {it.title}
+                  </span>
+                  <span className="block text-xs font-bold" style={{ color: "#8a7a5c" }}>
+                    {mine ? `● Enregistrement ${mmss(rec.t)}` : done ? "Voix enregistrée" : it.group}
+                  </span>
+                </span>
+                {mine ? (
+                  <button onClick={stop} aria-label="Arrêter l'enregistrement" className="pop rounded-full flex items-center justify-center" style={{ width: 44, height: 44, background: "#E2553A", color: "#fff" }}>
+                    <Icon name="stop" size={22} color="#fff" />
+                  </button>
+                ) : (
+                  <>
+                    {done && (
+                      <>
+                        <button onClick={() => play(it.id)} aria-label={`Écouter ${it.title}`} className="pop rounded-full flex items-center justify-center" style={{ width: 40, height: 40, background: "#D6F3EE", color: "#1E9C87" }}>
+                          <Icon name="play" size={20} />
+                        </button>
+                        <button onClick={() => remove(it.id)} aria-label={`Supprimer la voix de ${it.title}`} className="pop rounded-full flex items-center justify-center" style={{ width: 40, height: 40, background: "#f1e6cd", color: "#8a7a5c" }}>
+                          <Icon name="trash" size={20} width={2.6} />
+                        </button>
+                      </>
+                    )}
+                    <button disabled={!!rec} onClick={() => start(it.id)} aria-label={`${done ? "Réenregistrer" : "Enregistrer"} ${it.title}`} className="pop rounded-full flex items-center justify-center" style={{ width: 44, height: 44, background: "#FF7A5C", color: "#fff", opacity: rec ? 0.4 : 1 }}>
+                      <Icon name="mic" size={22} color="#fff" />
+                    </button>
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </Card>
   );
 }
 
@@ -163,6 +277,8 @@ export default function Parent({ onClose, usage, addTime, locked }) {
             + Ajouter un enfant
           </button>
         </Card>
+
+        <VoiceCard />
 
         <Card title="Défi du jour (Alifou)">
           <div className="text-sm font-bold" style={{ color: "#3b2a1a" }}>

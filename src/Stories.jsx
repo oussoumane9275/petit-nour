@@ -3,6 +3,7 @@ import { STORIES } from "./stories.js";
 import { audioAvailable, stopSound } from "./sound.js";
 import Art from "./Art.jsx";
 import { useStore } from "./store.js";
+import { getVoice } from "./voices.js";
 import { Badge, Btn, Page, Tile } from "./ui.jsx";
 import Icon from "./Icons.jsx";
 
@@ -56,25 +57,37 @@ function RoundButton({ onClick, label, children, size = 64, btn = NIGHT.btn }) {
   );
 }
 
-function Listen({ src, btn }) {
-  const [ok, setOk] = useState(false);
+function Listen({ src, id, btn }) {
+  const [url, setUrl] = useState(null);
   const [playing, setPlaying] = useState(false);
   const audio = useRef(null);
 
   useEffect(() => {
     let alive = true;
-    audioAvailable(src).then((v) => alive && setOk(v));
+    let obj = null;
+    setUrl(null);
+    getVoice(id).then(async (v) => {
+      if (!alive) return;
+      if (v && v.blob) {
+        obj = URL.createObjectURL(v.blob);
+        setUrl(obj);
+      } else if (await audioAvailable(src)) {
+        alive && setUrl(src);
+      }
+    });
     return () => {
       alive = false;
       audio.current?.pause();
+      audio.current = null;
+      if (obj) URL.revokeObjectURL(obj);
     };
-  }, [src]);
+  }, [src, id]);
 
-  if (!ok) return <div style={{ width: 64 }} />;
+  if (!url) return <div style={{ width: 64 }} />;
 
   const toggle = () => {
     if (!audio.current) {
-      audio.current = new Audio(src);
+      audio.current = new Audio(url);
       audio.current.onended = () => setPlaying(false);
     }
     if (playing) {
@@ -133,7 +146,7 @@ function Reader({ story, onClose, theme }) {
             />
           ))}
         </div>
-        <Listen src={`audio/histoires/${story.id}.mp3`} btn={theme.btn} />
+        <Listen src={`audio/histoires/${story.id}.mp3`} id={story.id} btn={theme.btn} />
       </div>
 
       <div key={`${story.id}-${page}`} className="bounce-in relative flex-1 flex flex-col items-center text-center overflow-y-auto"><div className="m-auto flex flex-col items-center gap-5 py-2">
