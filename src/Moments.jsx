@@ -32,8 +32,8 @@ export const MOMENTS = [
       },
     ],
     parent: [
-      "Avant de manger : « Bismillah » (au nom d'Allah). Référence : Al-Bukhari 5376.",
-      "Après avoir mangé : « Alhamdulillah » (louange à Allah). C'est une version courte : la formule complète existe aussi et peut s'apprendre plus tard. Référence : Muslim 2734a.",
+      "Avant de manger : « Bismillah » (« Au nom d'Allah », ce n'est pas « merci Allah »). Référence : Al-Bukhari 5376.",
+      "Après avoir mangé : « Alhamdulillah » (« Louange à Allah » ; « merci Allah » est une explication pour les petits, pas la traduction littérale). C'est une version courte : la formule complète existe aussi et peut s'apprendre plus tard. Référence : Muslim 2734a.",
     ],
   },
   {
@@ -51,8 +51,8 @@ export const MOMENTS = [
       },
     ],
     parent: [
-      "Invocation du coucher : « Bismika Allahumma amutu wa ahya » (« C'est en Ton nom, ô Allah, que je meurs et que je vis »). Référence : Al-Bukhari 6324.",
-      "On peut y ajouter les sourates Al-Ikhlas, Al-Falaq et An-Nas, puis souffler dans ses mains et les passer sur son corps : à présenter comme une découverte, jamais comme une obligation pour un enfant de cet âge.",
+      "Invocation du coucher : « Bismika Allahumma amutu wa ahya » (« En Ton nom, ô Allah, je meurs et je vis »). Pour l'enfant, on peut dire : « je m'endors et je me réveille », comme explication et non comme traduction mot à mot. Références : Al-Bukhari 6324, Coran 39:42.",
+      "Les sourates Al-Ikhlas, Al-Falaq et An-Nas : on réunit les paumes, on souffle légèrement dedans et on récite, puis on passe les mains sur le corps en commençant par la tête, le visage et l'avant du corps, trois fois (Al-Bukhari 5017). À présenter comme une découverte, jamais comme une obligation pour un enfant de cet âge.",
     ],
   },
   {
@@ -62,15 +62,15 @@ export const MOMENTS = [
     art: "backpack",
     steps: [
       {
-        ar: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
-        say: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        ar: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        say: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
         child: "Quand on sort de la maison, on demande à Allah de nous guider et de nous protéger.",
         fr: "Bismillah, tawakkaltu 'ala Allah, wa la hawla wa la quwwata illa billah",
         gesture: "Mets tes chaussures. Avant de passer la porte, dis la phrase avec Papa ou Maman. Tu peux répéter le début : Bismillah.",
       },
     ],
     parent: [
-      "En sortant : « Bismillah, tawakkaltu 'ala Allah, wa la hawla wa la quwwata illa billah » (« Au nom d'Allah, je m'en remets à Allah ; il n'y a de force ni de puissance qu'avec l'aide d'Allah »). Référence : Abou Dawoud 5095.",
+      "En sortant : « Bismillah, tawakkaltu 'ala Allah, wa la hawla wa la quwwata illa billah » (« Au nom d'Allah. Je m'en remets à Allah. Il n'y a ni moyen d'agir ni force, si ce n'est par Allah »). Pour l'enfant : « Je fais confiance à Allah et je Lui demande de m'aider ». Référence : Abou Dawoud 5095.",
       "La phrase est longue pour un tout-petit : on peut ne faire répéter que « Bismillah » au début, en précisant que c'est un extrait.",
     ],
   },

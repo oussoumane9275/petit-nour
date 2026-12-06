@@ -5,17 +5,17 @@ import { STORIES } from "./stories.js";
 // La source est séparée de ce que propose Petit Nour. À faire relire par un imam ou un enseignant avant diffusion.
 const FICHES = {
   datte: {
-    source: "Dire Bismillah avant de manger : Al-Bukhari 5376. Dire Alhamdulillah après avoir mangé : Muslim 2734a. Le partage : « Ne méprise aucune bonne action », Muslim 2626.",
-    child: "On dit le nom d'Allah avant de manger, on Le remercie après, et on peut partager avec quelqu'un qui a faim.",
+    source: "Dire Bismillah avant de manger : Al-Bukhari 5376. Dire Alhamdulillah après avoir mangé : Muslim 2734a. « Ne méprise aucune bonne action, même accueillir ton frère avec un visage souriant », Muslim 2626.",
+    child: "On dit « Au nom d'Allah » avant de manger, « Louange à Allah » après, et on peut partager avec quelqu'un qui a faim. Même un petit geste gentil compte.",
     activity: "Avant le repas, dites Bismillah ensemble. Après, dites Alhamdulillah. Demandez : « Qu'est-ce que tu aimerais partager ? »",
   },
   merci: {
-    source: "Alhamdulillah signifie « louange à Allah ». Remercier pour les bienfaits : Coran 14:7.",
-    child: "Alhamdulillah, c'est merci Allah. On peut dire merci pour les choses qu'on aime : l'eau, le soleil, la famille.",
+    source: "Alhamdulillah signifie « louange à Allah ». Remercier pour les bienfaits : Coran 14:7 (Allah promet d'augmenter ceux qui sont reconnaissants : ne pas en faire une promesse de cadeaux ou de jouets).",
+    child: "Alhamdulillah veut dire « louange à Allah » ; pour les petits, on explique : merci Allah. On peut dire merci pour les choses qu'on aime : l'eau, le soleil, la famille.",
     activity: "Le soir, chacun cite trois choses pour lesquelles il dit Alhamdulillah.",
   },
   salam: {
-    source: "Le salut et sa réponse : Coran 4:86. Le sourire comme aumône : At-Tirmidhi 1956.",
+    source: "Le salut et sa réponse, par une salutation meilleure ou équivalente : Coran 4:86. Le sourire comme aumône : At-Tirmidhi 1956 (hasan gharîb).",
     child: "On dit « Assalamu alaykum » pour saluer, et on répond « Wa alaykum assalam ». Un sourire fait aussi plaisir. Personne n'est obligé de répondre : on reste gentil.",
     activity: "Au prochain rendez-vous (voisin, ami, famille), laissez l'enfant choisir : dire salam ou faire un sourire.",
   },
@@ -25,12 +25,12 @@ const FICHES = {
     activity: "Rangez ensemble cinq jouets en chantant. Proposez à l'enfant de choisir un jouet à prêter à un ami.",
   },
   minou: {
-    source: "Faire du bien à un animal assoiffé : Al-Bukhari 2363 (l'homme qui a donné de l'eau à un chien).",
+    source: "Faire du bien à un animal assoiffé : Al-Bukhari 2363 (l'homme qui a donné de l'eau à un chien ; Allah lui a pardonné). Garder la leçon sur la bonté envers les animaux, sans promettre un pardon automatique.",
     child: "Quand quelqu'un a soif, on peut l'aider. Quand on ne peut pas aider seul, on appelle un adulte.",
     activity: "Remplissez ensemble un bol d'eau pour un animal, ou une plante. Dites : « On prend soin de ce qu'Allah a créé. »",
   },
   "bonne-nuit": {
-    source: "Invocation du coucher « Bismika Allahumma amutu wa ahya » : Al-Bukhari 6324. Les trois sourates Al-Ikhlas, Al-Falaq et An-Nas : Al-Bukhari 5017. L'explication pour les petits est une aide, pas une traduction littérale.",
+    source: "Invocation du coucher « Bismika Allahumma amutu wa ahya » (« En Ton nom, ô Allah, je meurs et je vis ») : Al-Bukhari 6324, Coran 39:42. Les trois sourates Al-Ikhlas, Al-Falaq et An-Nas, avec les mains soufflées puis passées sur le corps (tête, visage, avant du corps), trois fois : Al-Bukhari 5017. L'explication pour les petits est une aide, pas une traduction littérale.",
     child: "Avant de dormir, on dit une invocation à Allah. Les dents propres et un câlin font partie du rituel.",
     activity: "Faites le rituel dans le même ordre pendant une semaine : dents, invocation, câlin. Sans pression : si l'enfant ne veut pas, on s'arrête.",
   },
