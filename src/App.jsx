@@ -7,6 +7,7 @@ import Games from "./Games.jsx";
 import Themes from "./Themes.jsx";
 import Trace from "./Trace.jsx";
 import Alifou from "./Alifou.jsx";
+import Moments from "./Moments.jsx";
 import LionSprite from "./LionSprite.jsx";
 import Rewards from "./Rewards.jsx";
 import Parent, { Gate } from "./Parent.jsx";
@@ -166,7 +167,7 @@ function Home({ go, openParent }) {
           }
           progress={{ v: s.letters.length / LETTERS.length }}
         />
-        <Card index={1} onClick={() => go("invocations")} label="Les petits mots" color="#27B89C" art={<Art name="boy-reading" size={104} />} />
+        <Card index={1} onClick={() => go("moments")} label="Les petits moments" color="#27B89C" art={<Art name="boy-reading" size={104} />} />
         <Card index={2} onClick={() => go("sourates")} label="Les sourates" color="#8D6BEF" art={<Art name="quran" size={104} />} progress={{ v: s.surahs.length / SURAHS.length }} />
         <Card index={3} onClick={() => go("jeux")} label="Les jeux" color="#3D9BFF" art={<Art name="ball" size={104} />} />
         <Card index={4} onClick={() => go("decouvrir")} label="Les histoires" color="#4B52C9" art={<Art name="moon" size={104} />} progress={{ v: storiesDone / storiesTotal }} />
@@ -459,6 +460,7 @@ function Shell() {
       {screen === "home" && <Home go={setScreen} openParent={openParent} />}
       {screen === "alphabet" && <Alphabet goHome={goHome} />}
       {screen === "invocations" && <Invocations goHome={goHome} />}
+      {screen === "moments" && <Moments goHome={goHome} go={setScreen} />}
       {screen === "histoires" && <Stories goHome={goHome} />}
       {screen === "sourates" && <Surahs goHome={goHome} />}
       {screen === "jeux" && <Games goHome={goHome} />}
