@@ -179,29 +179,37 @@ function Home({ go, openParent }) {
   );
 }
 
+const LFACE = [
+  { face: "#ffcf79", edge: "#d68b51", ink: "#582c2e" },
+  { face: "#a9ebad", edge: "#57a77c", ink: "#184639" },
+  { face: "#b5d8ff", edge: "#6f9ad1", ink: "#213b6d" },
+  { face: "#dac1ff", edge: "#a280d3", ink: "#523280" },
+];
+
 function LetterCard({ item, index, seen, onOpen }) {
-  const c = PALETTE[index % PALETTE.length];
+  const c = LFACE[index % 4];
   const found = seen.has(item.id);
   return (
     <button
       onClick={() => onOpen(index)}
       aria-label={item.name}
-      className="pop relative aspect-square rounded-3xl flex items-center justify-center"
-      style={{ background: c.bg, boxShadow: `0 5px 0 ${c.fg}44` }}
+      className="press relative flex items-center justify-center"
+      style={{ background: c.face, color: c.ink, height: "clamp(70px,19vw,108px)", borderRadius: 22, boxShadow: `0 6px 0 ${c.edge}, 0 8px 0 #543c4c0c` }}
     >
+      <span aria-hidden className="absolute pointer-events-none" style={{ inset: "3px 4px", border: "2px solid #ffffff72", borderBottomColor: "transparent", borderRadius: 19 }} />
       {found && (
         <span className="absolute top-1 left-1.5 text-xs" aria-label="Déjà découverte">
           ⭐
         </span>
       )}
-      <Glyph ch={item.letter} size={52} color={c.fg} />
+      <Glyph ch={item.letter} size={52} color={c.ink} />
     </button>
   );
 }
 
 function LetterDetail({ index, setIndex, onClose }) {
   const item = LETTERS[index];
-  const c = PALETTE[index % PALETTE.length];
+  const c = LFACE[index % 4];
   const [tick, setTick] = useState(0);
   const [tracing, setTracing] = useState(false);
 
@@ -211,30 +219,58 @@ function LetterDetail({ index, setIndex, onClose }) {
 
   const prev = () => setIndex((index - 1 + LETTERS.length) % LETTERS.length);
   const next = () => setIndex((index + 1) % LETTERS.length);
+  const hear = () => playSound({ audio: `audio/lettres/${item.id}.mp3`, text: item.name });
+  const night = (() => {
+    try {
+      return localStorage.getItem("petit-nour-accueil-jour-nuit") === "nuit";
+    } catch {
+      return false;
+    }
+  })();
 
   return (
-    <div
-      className="absolute inset-0 flex flex-col items-center p-5 gap-4"
-      style={{ background: c.bg, paddingTop: "max(20px, env(safe-area-inset-top))" }}
-    >
+    <div className="absolute inset-0 flex flex-col gap-3 p-4 overflow-y-auto" style={{ background: night ? "#1a1e45" : "#fff5da", paddingTop: "max(14px, env(safe-area-inset-top))", zIndex: 20 }}>
       <div className="w-full flex justify-between items-center">
         <Btn
-          color="#ffffff"
-          ink={c.fg}
-          size={60}
+          color="#fffdf6"
+          ink="#252d4d"
+          size={52}
           onClick={() => {
             stopSound();
             onClose();
           }}
           label="Retour aux lettres"
         >
-          <Icon name="close" size={28} width={3.6} />
+          <Icon name="back" size={26} width={3.4} />
+        </Btn>
+        <span className="text-lg font-bold" style={{ color: night ? "#fffaec" : "#252d4d" }}>
+          {index + 1} / {LETTERS.length}
+        </span>
+        <span style={{ width: 52 }} />
+      </div>
+      {tracing && <Trace item={item} index={index} onClose={() => setTracing(false)} />}
+
+      {/* la lettre-jouet, sur un petit ciel */}
+      <div className="relative overflow-hidden shrink-0" style={{ borderRadius: 32, border: "4px solid #fff9", boxShadow: "0 6px 0 #e4d7b4", background: night ? "#393e76" : "#ffd993", minHeight: "clamp(165px,43vw,230px)" }}>
+        <button key={item.id} onClick={hear} aria-label={`Écouter la lettre ${item.name}`} className="bounce-in w-full flex items-center justify-center" style={{ minHeight: "clamp(165px,43vw,230px)" }}>
+          <span className="grid place-items-center" style={{ width: "clamp(110px,34vw,170px)", height: "clamp(110px,34vw,170px)", background: "#ffca76", border: "4px solid #fff3c3", borderRadius: "24%", boxShadow: "0 9px 0 #bb7257, 0 13px 15px #8c4f4c38", transform: "rotate(-7deg)" }}>
+            <Glyph ch={item.letter} size={120} color="#563351" />
+          </span>
+        </button>
+        <span aria-hidden className="absolute" style={{ top: "14%", left: "17%", color: "#fff", fontSize: 28, textShadow: "0 2px #c79a72" }}>✦</span>
+        <span aria-hidden className="absolute" style={{ bottom: "18%", right: "14%", color: "#fff", fontSize: 22, textShadow: "0 2px #c79a72" }}>✦</span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 shrink-0">
+        <Btn pill size={60} color="#254fb7" ink="#fff" onClick={hear} label={`Écouter la lettre ${item.name}`}>
+          <Icon name="sound" size={26} />
+          <span className="text-lg">Écouter</span>
         </Btn>
         <Btn
           pill
-          size={56}
-          color={c.fg}
-          ink="#fff"
+          size={60}
+          color="#fffdf6"
+          ink="#252d4d"
           onClick={() => {
             stopSound();
             setTracing(true);
@@ -242,55 +278,35 @@ function LetterDetail({ index, setIndex, onClose }) {
           label="Écrire la lettre avec le doigt"
         >
           <Icon name="pencil" size={24} width={3} />
-          <span className="text-lg">Écrire</span>
+          <span className="text-lg">Tracer</span>
         </Btn>
-        <span className="text-xl font-bold" style={{ color: c.fg }}>
-          {index + 1} / {LETTERS.length}
-        </span>
       </div>
-      {tracing && <Trace item={item} index={index} onClose={() => setTracing(false)} />}
 
-      <button
-        key={item.id}
-        onClick={() => playSound({ audio: `audio/lettres/${item.id}.mp3`, text: item.name })}
-        aria-label={`Écouter la lettre ${item.name}`}
-        className="press bounce-in relative flex-1 w-full rounded-[40px] flex items-center justify-center"
-        style={{ ...raised("#ffffff", 8), "--lipc": c.fg + "66", "--glow": c.fg + "33", maxHeight: "38%" }}
-      >
-        <Glyph ch={item.letter} size={170} color={c.fg} />
-        <span className="absolute top-4 right-5" style={{ color: c.fg, opacity: 0.55 }}>
-          <Icon name="sound" size={28} />
-        </span>
-      </button>
-
+      {/* le mot de la lettre */}
       <button
         onClick={() => {
           playSound({ audio: `audio/mots/${item.id}.mp3`, text: item.word });
           setTick((t) => t + 1);
         }}
         aria-label={`Écouter le mot ${item.fr}`}
-        className={`press relative flex-1 w-full rounded-[40px] flex flex-col items-center justify-center gap-1 ${tick ? "wiggle" : ""}`}
+        className={`press relative flex items-center gap-3 px-4 py-3 shrink-0 ${tick ? "wiggle" : ""}`}
         key={`w${item.id}${tick}`}
-        style={{ ...raised("#ffffff", 8), "--lipc": c.fg + "66", "--glow": c.fg + "33", maxHeight: "34%" }}
+        style={{ background: night ? "#272e5a" : "#fffdf6", borderRadius: 24, boxShadow: `0 5px 0 ${night ? "#090f36" : "#e4d7b4"}`, color: night ? "#fffaec" : "#252d4d" }}
       >
-        <Art name={item.art} emoji={item.emoji} size={150} />
-        <span className="ar" style={{ fontSize: 40, color: c.fg }}>
-          {item.word}
+        <Art name={item.art} emoji={item.emoji} size={84} />
+        <span className="flex-1 flex flex-col items-center">
+          <span className="ar" style={{ fontSize: 38, color: night ? "#ffd86f" : c.ink }}>{item.word}</span>
+          <span className="text-sm font-semibold" style={{ opacity: 0.8 }}>{item.fr}</span>
         </span>
-        <span className="text-sm font-semibold" style={{ color: "#8a7a5c" }}>
-          {item.fr}
-        </span>
-        <span className="absolute top-4 right-5" style={{ color: c.fg, opacity: 0.55 }}>
-          <Icon name="sound" size={26} />
-        </span>
+        <Icon name="sound" size={26} />
       </button>
 
-      <div className="w-full flex justify-between">
-        <Btn size={84} color={c.fg} ink="#fff" onClick={next} label="Lettre suivante">
-          <Icon name="back" size={42} width={3.6} />
+      <div className="w-full flex justify-between mt-auto pb-2">
+        <Btn size={68} color={c.face} ink={c.ink} onClick={next} label="Lettre suivante">
+          <Icon name="back" size={34} width={3.6} />
         </Btn>
-        <Btn size={84} color={c.fg} ink="#fff" onClick={prev} label="Lettre précédente">
-          <Icon name="next" size={42} width={3.6} />
+        <Btn size={68} color={c.face} ink={c.ink} onClick={prev} label="Lettre précédente">
+          <Icon name="next" size={34} width={3.6} />
         </Btn>
       </div>
     </div>

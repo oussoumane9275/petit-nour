@@ -1,4 +1,5 @@
 import "./rubrique.css";
+import Scene, { WORLDS } from "./Scene.jsx";
 import React from "react";
 import { stopSound } from "./sound.js";
 import Icon, { WithStars } from "./Icons.jsx";
@@ -143,8 +144,18 @@ export function Page({ title, color, ink = "#fff", onBack, right, children, bg, 
       </div>
     );
   }
+  const [night, setNight] = React.useState(nightMode);
+  const toggle = () => {
+    const n = !night;
+    setNight(n);
+    try {
+      localStorage.setItem("petit-nour-accueil-jour-nuit", n ? "nuit" : "jour");
+    } catch {}
+  };
+  const accent = ACCENT_OF[title] || "lettres";
+  const world = { lettres: "lettres", moments: "moments", sourates: "sourates", jeux: "jeux", histoires: "histoires", autocollants: "autocollants" }[accent];
   return (
-    <section className="pn-rubrique" data-theme={nightMode() ? "nuit" : "jour"} data-accent={ACCENT_OF[title] || "lettres"}>
+    <section className="pn-rubrique" data-theme={night ? "nuit" : "jour"} data-accent={accent}>
       <header className="pn-rubrique__bar">
         <button
           className="pn-rubrique__back"
@@ -160,11 +171,25 @@ export function Page({ title, color, ink = "#fff", onBack, right, children, bg, 
           </svg>
         </button>
         <div className="pn-rubrique__heading">
-          <h1>{title}</h1>
+          <span className="pn-brand">Petit Nour</span>
         </div>
-        {right ? <div className="pn-rubrique__side">{right}</div> : null}
+        <div className="pn-rubrique__side">
+          {right}
+          <button className="pn-rubrique__mode" type="button" onClick={toggle} aria-pressed={night} aria-label={night ? "Passer en mode jour" : "Passer en mode nuit"}>
+            {night ? "☀" : "☾"}
+          </button>
+        </div>
       </header>
-      <div className={`pn-rubrique__body ${scroll ? "" : "pn-noscroll"}`}>{children}</div>
+      <div className={`pn-rubrique__body ${scroll ? "" : "pn-noscroll"}`}>
+        <div className="pn-hero" style={{ background: night ? "#292d67" : WORLDS[world].sky }}>
+          <Scene world={world} night={night} />
+          <div className="pn-hero__copy">
+            <h1 className={title.length > 14 ? "long" : ""}>{title}</h1>
+            <p>{WORLDS[world].copy}</p>
+          </div>
+        </div>
+        {children}
+      </div>
     </section>
   );
 }
@@ -197,27 +222,27 @@ export function Sky({ height = 236 }) {
 
 // Tuile illustrée en relief, identique sur tous les écrans.
 export function Tile({ onClick, label, ariaLabel, color, ink = "#fff", art, progress, done, index = 0, className = "", children }) {
-  const dark = ink === "#fff" || ink === "#FFE9B8";
+  const face = shade(color, 0.62);
+  const edge = shade(color, -0.1);
+  const text = ink === "#fff" || ink === "#FFE9B8" ? shade(color, -0.55) : ink;
   return (
     <button
       onClick={onClick}
       aria-label={ariaLabel || (typeof label === "string" ? label : undefined)}
-      className={`press pop-in relative overflow-hidden rounded-[30px] flex flex-col items-center justify-end gap-1 px-2 pb-3 ${className}`}
-      style={{ ...raised(color, 8), color: ink, minHeight: 0, aspectRatio: "1", animationDelay: `${0.05 + index * 0.06}s` }}
+      className={`press pop-in relative overflow-hidden flex flex-col items-center justify-end gap-1 px-2 pb-3 ${className}`}
+      style={{ background: face, color: text, borderRadius: 23, boxShadow: `0 6px 0 ${edge}, 0 8px 0 #543c4c0c`, minHeight: 0, aspectRatio: "1", animationDelay: `${0.05 + index * 0.06}s` }}
     >
-      <span aria-hidden className="absolute rounded-full" style={{ width: 130, height: 130, left: -42, top: -48, background: "#ffffff26" }} />
-      <span aria-hidden className="absolute rounded-full" style={{ width: 96, height: 96, right: -30, bottom: 30, background: shade(color, -0.12) + "66" }} />
+      <span aria-hidden className="absolute pointer-events-none" style={{ inset: "3px 4px", border: "2px solid #ffffff72", borderBottomColor: "transparent", borderRadius: 20 }} />
       <div className="relative flex-1 flex items-center justify-center" style={{ paddingTop: 8 }}>
-        <span aria-hidden className="absolute rounded-full" style={{ width: 122, height: 122, background: "radial-gradient(circle, #ffffff66 0%, #ffffff00 68%)" }} />
         <div className="relative">{art}</div>
       </div>
-      <span className="relative text-base font-bold leading-tight text-center" style={{ textShadow: dark ? "0 2px 0 #00000026" : "0 1px 0 #ffffff66" }}>
+      <span className="relative text-base font-bold leading-tight text-center" style={{ fontWeight: 900 }}>
         {label}
       </span>
       {children}
       {progress !== undefined && (
         <span className="absolute top-2.5 right-2.5">
-          <Ring value={progress.v} size={42} color={dark ? "#fff" : "#5A3A00"} track={dark ? "#ffffff40" : "#5A3A0026"}>
+          <Ring value={progress.v} size={42} color={text} track={text + "26"}>
             {Math.round(progress.v * 100)}%
           </Ring>
         </span>

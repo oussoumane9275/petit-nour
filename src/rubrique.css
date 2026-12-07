@@ -36,3 +36,24 @@
 .pn-rubrique__side{display:flex;justify-content:flex-end}
 .pn-rubrique__bar{position:relative;z-index:2}
 .pn-rubrique__side>span{background:var(--pn-accent-bg)!important;color:var(--pn-accent)!important;box-shadow:none!important;border:1px solid var(--pn-border)}
+/* Le monde d'Alifou : bandeau, barre, fond */
+.pn-rubrique{background:#fff5da}
+.pn-rubrique[data-theme="nuit"]{background:#1a1e45}
+.pn-rubrique__bar{background:transparent;border-bottom:0;grid-template-columns:48px minmax(0,1fr) auto}
+.pn-rubrique[data-theme="nuit"] .pn-rubrique__bar{background:#1a1e45}
+.pn-rubrique__back,.pn-rubrique__mode{border-radius:16px;box-shadow:0 4px 0 #e4d7b4;background:#fffdf6;color:#252d4d}
+.pn-rubrique[data-theme="nuit"] .pn-rubrique__back,.pn-rubrique[data-theme="nuit"] .pn-rubrique__mode{background:#272e5a;color:#ffd86f;box-shadow:0 4px 0 #090f36}
+.pn-rubrique__mode{width:48px;height:48px;border:0;font-size:1.3rem;cursor:pointer}
+.pn-rubrique__side{display:flex;align-items:center;gap:8px}
+.pn-brand{font-weight:1000;letter-spacing:-.05em;font-size:1.05rem;color:#252d4d}
+.pn-rubrique[data-theme="nuit"] .pn-brand{color:#fffaec}
+.pn-rubrique__body{background-color:#fff5da;background-image:radial-gradient(circle,#e6a84824 1.3px,transparent 1.4px);background-size:25px 25px;padding-top:6px}
+.pn-rubrique[data-theme="nuit"] .pn-rubrique__body{background-color:#fff5da}
+.pn-hero{position:relative;overflow:hidden;isolation:isolate;height:clamp(146px,38vw,200px);border:4px solid #fff9;border-radius:28px;box-shadow:0 6px 0 #e4d7b4;margin:0 0 16px;flex:none}
+.pn-rubrique[data-theme="nuit"] .pn-hero{border-color:#49527e;box-shadow:0 6px 0 #090f36}
+.pn-hero__copy{position:relative;z-index:1;display:grid;align-content:center;justify-items:start;width:66%;height:100%;padding:0 5%;color:#182d56}
+.pn-rubrique[data-theme="nuit"] .pn-hero__copy{color:#fff4d4}
+.pn-hero__copy h1{margin:0;font-size:clamp(1.7rem,7.3vw,2.7rem);line-height:1.02;font-weight:1000;letter-spacing:-.055em;text-wrap:balance;text-shadow:0 2px #fff3}
+.pn-hero__copy h1.long{font-size:clamp(1.3rem,5.4vw,2.2rem)}
+.pn-hero__copy p{margin:6px 0 0;font-size:clamp(.8rem,3vw,1.02rem);font-weight:770;line-height:1.22}
+.pn-rubrique__body.pn-noscroll .pn-hero{display:none}
