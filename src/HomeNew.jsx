@@ -198,7 +198,7 @@ export default function HomeNew({ go, openParent }) {
   return (
     <div ref={rootRef} className="hn" data-theme={night ? "nuit" : "jour"} data-motion={motionOn ? "on" : "off"} style={{ height: "100%", overflowY: "auto" }}>
       <section className="hero" aria-label="Bienvenue dans Petit Nour">
-        <img className="scene" src={night ? (portrait ? "home/nuit-mobile.svg" : "home/nuit.svg") : "home/garden.svg"} alt="" />
+        <img className="scene" src={night ? (portrait ? "home/nuit-mobile-portrait.svg" : "home/nuit.svg") : "home/garden.svg"} alt="" />
         <div className="ambience" aria-hidden="true">
           <svg className="fx-cloud fx-day" viewBox="0 0 96 41"><path d="M1 27c0-11 13-16 25-14C28 4 40 0 49 1c15 1 19 9 23 14 12-1 22 4 23 12 1 9-11 13-23 13H25C10 40 1 36 1 27Z" fill="currentColor" /></svg>
           <svg className="fx-cloud fx-day b" viewBox="0 0 96 41"><path d="M1 27c0-11 13-16 25-14C28 4 40 0 49 1c15 1 19 9 23 14 12-1 22 4 23 12 1 9-11 13-23 13H25C10 40 1 36 1 27Z" fill="currentColor" /></svg>

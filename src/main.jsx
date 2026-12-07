@@ -9,6 +9,7 @@ import "./index.css";
 import App from "./App.jsx";
 
 import { sfx } from "./sfx.js";
+import "./mobile.css";
 
 document.addEventListener(
   "click",

@@ -1,0 +1,90 @@
+/* Petit Nour : adaptation du site réel, sans changer les routes ni les fonctions. */
+#root {
+  height: 100dvh; /* height:100% de la feuille existante reste le repli */
+}
+#root .hn {
+  overflow-y: hidden !important; /* HomeNew porte encore overflowY:auto en ligne */
+}
+#root .hn .top .profile {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#root .hn .top .profile img { flex: 0 0 auto; }
+#root .hn .top .tools { min-width: 0; flex: 0 0 auto; }
+
+/* Les rubriques défilent en hauteur, jamais latéralement. Le retour reste fixe. */
+.pn-rubrique .pn-rubrique__body:not(.pn-noscroll) {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+}
+.pn-rubrique .pn-hero.pn-hero3d .scene-3d {
+  height: clamp(120px, 35vw, 174px);
+}
+.pn-rubrique .pn-hero3d .pn-hero__copy {
+  padding: 8px 13px 10px;
+}
+.pn-rubrique .pn-hero.pn-hero3d { margin-bottom: 12px; }
+.pn-rubrique .pn-rubrique__side { min-width: 0; }
+
+/* Téléphone vertical : les six tuiles restent en dessous sans défiler. */
+@media (max-width:680px) and (orientation:portrait) {
+  #root .hn[data-theme=nuit] .hero > .scene {
+    object-fit: fill; /* vrai cadrage portrait fourni dans nuit-mobile.svg */
+    object-position: center bottom;
+  }
+  #root .hn .hero .welcome { top: max(57px, calc(env(safe-area-inset-top, 0px) + 52px)); }
+  #root .hn .hero .top .pill { min-height: 44px; }
+  #root .hn .hero .top .star { min-width: 44px; padding-inline: 5px; }
+  #root .hn .hero .welcome h1 { font-size: clamp(37px, 12.4vw, 61px); }
+  #root .hn .hero .welcome .sub { font-size: clamp(13px, 3.9vw, 19px); }
+  #root .hn[data-theme=nuit] .hero .welcome .sub { text-shadow: 0 1px 5px #101a36, 0 1px 2px #101a36; }
+}
+@media (max-width:360px) {
+  .pn-rubrique .pn-rubrique__bar { gap: 7px; padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px)); }
+  .pn-rubrique .pn-brand { font-size: .99rem; white-space: nowrap; }
+  #root .hn .hero .top { gap: 6px; padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px)); }
+  #root .hn .hero .top .tools { gap: 4px; }
+  #root .hn .hero .top .pill { padding-inline: 7px; font-size: 12px; gap: 4px; }
+  #root .hn .hero .top .profile img { width: 25px; height: 25px; }
+  #root .hn .hero .top .star img { width: 18px; height: 18px; }
+}
+@media (max-width:680px) and (max-height:600px) and (orientation:portrait) {
+  #root .hn .hero .fellowship { top: max(150px, calc(env(safe-area-inset-top, 0px) + 134px)); bottom: 60px; }
+  #root .hn .activities .thumb { height: clamp(44px, 8vh, 60px); }
+  #root .hn .activities .tiles { row-gap: 5px; }
+}
+
+/* Tablette et grand format : lever la limite de 560 px du seul écran principal.
+   Le sélecteur vise le conteneur de Shell, pas les dialogues parent/profils. */
+@media (min-width:721px) {
+  #root > div:has(.screen-in),
+  #root div:has(> .screen-in) { max-width: 1080px !important; }
+  #root .hn .activities-inner { padding-inline: clamp(18px, 3.5vw, 37px); }
+  #root .hn .activities .thumb { height: clamp(50px, 10.5dvh, 116px); }
+  .pn-rubrique .pn-rubrique__body:not(.pn-noscroll) { padding-inline: clamp(21px, 3vw, 36px); }
+  .pn-rubrique .pn-hero.pn-hero3d .scene-3d { height: clamp(146px, 20dvh, 190px); }
+}
+@media (min-width:721px) and (min-height:580px) {
+  .pn-rubrique[data-accent=lettres] .pn-rubrique__body > [dir=rtl].grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+@media (min-width:721px) and (orientation:portrait) {
+  #root .hn .activities .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
+  #root .hn .activities .thumb { height: clamp(66px, 9.5dvh, 106px); }
+  #root .hn .activities .tile strong { font-size: clamp(15px, 2.2vw, 20px); }
+  #root .hn .hero .welcome { top: clamp(76px, 21%, 114px); }
+}
+/* Téléphone horizontal et fenêtres basses : montrer le premier contenu sans balayage. */
+@media (orientation:landscape) and (max-height:530px) {
+  .pn-rubrique .pn-rubrique__bar {
+    padding-top: max(5px, env(safe-area-inset-top, 0px));
+    padding-bottom: 5px;
+  }
+  .pn-rubrique .pn-hero.pn-hero3d .scene-3d { height: clamp(107px, 30dvh, 135px); }
+  .pn-rubrique .pn-hero3d .pn-hero__copy h1 { font-size: clamp(20px, 4.7dvh, 28px); }
+  .pn-rubrique .pn-hero3d .pn-hero__copy { padding-block: 6px 7px; }
+  #root .hn .activities .thumb { height: clamp(39px, 12.5dvh, 62px); }
+}
