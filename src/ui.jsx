@@ -181,8 +181,8 @@ export function Page({ title, color, ink = "#fff", onBack, right, children, bg, 
         </div>
       </header>
       <div className={`pn-rubrique__body ${scroll ? "" : "pn-noscroll"}`}>
-        <div className="pn-hero" style={{ background: night ? "#292d67" : WORLDS[world].sky }}>
-          <Scene world={world} night={night} />
+        <div className="pn-hero pn-hero3d">
+          <Scene world={world} />
           <div className="pn-hero__copy">
             <h1 className={title.length > 14 ? "long" : ""}>{title}</h1>
             <p>{WORLDS[world].copy}</p>

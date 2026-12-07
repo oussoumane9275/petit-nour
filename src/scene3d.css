@@ -1,0 +1,77 @@
+/* Un petit théâtre : les personnages restent dans des cases sans se chevaucher. */
+.scene-3d{
+  flex:none;position:relative;width:100%;height:clamp(158px,47vw,236px);
+  isolation:isolate;overflow:hidden;--night-light:#fbd88c;
+}
+.scene-3d .sky-paint{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.scene-3d .night{visibility:hidden}.scene-3d .day{visibility:visible}
+body .pn-rubrique[data-theme=nuit] .scene-3d .night{visibility:visible}body .pn-rubrique[data-theme=nuit] .scene-3d .day{visibility:hidden}
+.scene-3d .landmark,.scene-3d .animal-spot,.scene-3d .flight-zone{position:absolute;display:grid;place-items:end center}
+.scene-3d .landmark{pointer-events:none}
+.scene-3d .landmark>img,.scene-3d .animal-spot>img{
+ position:absolute;bottom:0;left:0;max-height:none;object-fit:contain;object-position:center bottom;width:100%;height:100%;
+}
+.scene-3d .tree-spot{left:1%;width:26%;top:23%;bottom:4%}
+.scene-3d .tree-spot img{filter:drop-shadow(3px 4px 2px #12263770)}
+body .pn-rubrique[data-theme=nuit] .scene-3d .tree-spot img{filter:brightness(.85) saturate(.87) drop-shadow(3px 4px 2px #091c3e9c)}
+.scene-3d .moon-spot{left:32%;width:13%;top:12%;bottom:61%}
+.scene-3d .moon-spot img{filter:drop-shadow(0 0 7px #ffd48388)}
+.scene-3d .mosque-spot{left:46%;width:25%;top:23%;bottom:38%}
+.scene-3d .mosque-spot img{filter:drop-shadow(1px 3px 3px #151b4e80)}
+.scene-3d .lion-spot{left:73%;width:26%;top:29%;bottom:6%}
+.scene-3d .lion-spot img{filter:drop-shadow(1px 5px 3px #12263b6e)}
+.scene-3d .minou-spot{left:27%;width:17%;top:55%;bottom:2%}
+.scene-3d .doudou-spot{left:47%;width:18%;top:60%;bottom:2%}
+.scene-3d .flight-zone{left:46%;width:48%;top:0;bottom:71%;pointer-events:none}
+.scene-3d .scene-action{appearance:none;display:block;position:absolute;inset:0;background:none;min-height:0;border:0;padding:0;overflow:visible;border-radius:20px;touch-action:manipulation;pointer-events:auto}
+.scene-3d .scene-action:focus-visible{outline:2px solid #fff2aa;outline-offset:-3px}
+.scene-3d .scene-action img{max-height:none;pointer-events:none;position:absolute;inset:auto 0 0;width:100%;height:calc(100% - 9px);object-fit:contain;object-position:center bottom;filter:none}
+.scene-3d .minou img,.scene-3d .doudou img{max-width:80%;margin:auto;left:10%;right:auto;filter:drop-shadow(1px 3px 2px #132f4666)}
+.scene-3d .scene-action .pose{opacity:0}
+.scene-3d .piou{width:clamp(48px,12vw,67px);height:100%;left:auto;right:4%;bottom:0;top:auto;transform-origin:50% 70%;aspect-ratio:1.35}
+.scene-3d .piou img{inset:0;object-position:center center;height:100%}
+.scene-3d .piou .wing-l{transform-origin:28% 58%}.scene-3d .piou .wing-r{transform-origin:61% 64%}
+.scene-3d[data-quiet=true] .scene-action{pointer-events:none;visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .scene-3d .minou.acting img{animation:cat-steps 1.36s ease-in-out both}
+ .scene-3d .minou.acting .pose{animation:cat-blink 1.36s steps(1,end) both,cat-steps 1.36s ease-in-out both}
+ .scene-3d .doudou.acting .idle{animation:rabbit-idle 1.05s steps(1,end) both}
+ .scene-3d .doudou.acting .pose{animation:rabbit-jump 1.05s ease-in-out both}
+ .scene-3d .piou.acting{animation:piou-vol 3.2s ease-in-out both}
+ .scene-3d .piou.acting .wing-l{animation:piou-gauche .24s ease-in-out 13}
+ .scene-3d .piou.acting .wing-r{animation:piou-droite .24s ease-in-out 13}
+}
+@keyframes cat-steps{
+ 0%,100%{transform:translate(0,0) rotate(0)}12%{transform:translate(-5%,-3px) rotate(-5deg)}
+ 25%{transform:translate(-9%,0) rotate(2deg)}39%{transform:translate(-2%,-3px) rotate(-2deg)}
+ 54%{transform:translate(6%,0) rotate(2deg)}69%{transform:translate(11%,-3px) rotate(6deg)}
+ 81%{transform:translate(8%,0) rotate(-2deg)}
+}
+@keyframes cat-blink{0%,55%,100%{opacity:0}45%{opacity:1}}
+@keyframes rabbit-jump{
+ 0%{opacity:0;transform:translateY(0)}16%{opacity:1;transform:translateY(0) scaleY(.91)}
+ 43%{opacity:1;transform:translateY(-13px) rotate(-5deg) scale(1.04)}
+ 76%{opacity:1;transform:translateY(0) scaleY(.94)}85%,100%{opacity:0}
+}
+@keyframes rabbit-idle{0%,84%,100%{opacity:1}16%{opacity:0}}
+@keyframes piou-vol{
+ 0%,100%{right:4%;transform:translateY(0) rotate(0)}
+ 12%{right:14%;transform:translateY(-4px) rotate(-8deg)}
+ 30%{right:35%;transform:translateY(1px) rotate(5deg)}
+ 49%{right:56%;transform:translateY(-5px) rotate(-6deg)}
+ 60%{right:56%;transform:translateY(0) rotate(0)}
+ 79%{right:34%;transform:translateY(-4px) rotate(7deg)}
+}
+@keyframes piou-gauche{0%,100%{transform:rotate(0)}50%{transform:rotate(-30deg) translateX(1px) scaleY(.83)}}
+@keyframes piou-droite{0%,100%{transform:rotate(0)}50%{transform:rotate(30deg) translateX(-1px) scaleY(.83)}}
+@media(max-width:360px){.scene-3d .mosque-spot{width:26%}}
+.scene-3d .mosque-spot{top:30%;bottom:41%}
+.scene-3d .doudou-spot{top:63%;bottom:0}
+
+/* cadre du bandeau : décor en haut, titre dessous */
+.pn-hero.pn-hero3d{display:flex;flex-direction:column;height:auto;background:#fffdf6;color:#252d4d;border:0}
+.pn-rubrique[data-theme="nuit"] .pn-hero.pn-hero3d{background:#272e5a;color:#fffaec}
+.pn-hero3d .pn-hero__copy{display:block;width:100%;height:auto;padding:11px 15px 13px;color:inherit}
+.pn-hero3d .pn-hero__copy h1{text-shadow:none;font-size:clamp(1.59rem,6.35vw,2.4rem)}
+.pn-hero3d .pn-hero__copy h1.long{font-size:clamp(1.34rem,5.1vw,1.97rem)}
+.pn-hero3d .pn-hero__copy p{font-size:.84rem;margin-top:3px}
