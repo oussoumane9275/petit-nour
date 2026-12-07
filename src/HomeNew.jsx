@@ -50,6 +50,7 @@ export default function HomeNew({ go, openParent }) {
   const left = 4 - s.alifou.done.length;
   const [night, setNight] = useState(() => read(MODE_KEY) === "nuit");
   const [quiet, setQuiet] = useState(() => read(MOTION_KEY) === "off");
+  const [portrait, setPortrait] = useState(() => (typeof matchMedia === "function" ? matchMedia("(max-width:680px) and (orientation:portrait)").matches : false));
   const [reduced, setReduced] = useState(() => (typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)").matches : false));
   const [live, setLive] = useState("");
   const el = { lion: useRef(null), lionBtn: useRef(null), piou: useRef(null), minou: useRef(null), doudou: useRef(null) };
@@ -57,15 +58,20 @@ export default function HomeNew({ go, openParent }) {
   useEffect(() => {
     if (typeof matchMedia !== "function") return;
     const m = matchMedia("(prefers-reduced-motion: reduce)");
+    const p = matchMedia("(max-width:680px) and (orientation:portrait)");
     const f = () => setReduced(m.matches);
+    const g = () => setPortrait(p.matches);
     m.addEventListener?.("change", f);
-    return () => m.removeEventListener?.("change", f);
+    p.addEventListener?.("change", g);
+    return () => { m.removeEventListener?.("change", f); p.removeEventListener?.("change", g); };
   }, []);
 
   const motionOn = !quiet && !reduced;
 
   // Boucle d'animation : poses réelles + petits mouvements décalés ; tout s'arrête avec la pause.
   const busy = useRef(0);
+  const rootRef = useRef(null);
+  const replayRef = useRef(null);
   useEffect(() => {
     Object.entries(POSES).forEach(([who, list]) => list.forEach((p) => { const i = new Image(); i.src = pose(who, p); }));
   }, []);
@@ -96,21 +102,53 @@ export default function HomeNew({ go, openParent }) {
       setPose(who, "blink");
       after(() => { if (who !== "lion" || performance.now() >= busy.current) setPose(who, "idle"); }, 150);
     };
-    // entrée : Alifou arrive en courant, saute, salue
-    busy.current = performance.now() + 2020;
-    setPose("lion", "run");
-    const short = window.innerWidth < 620;
-    animate(el.lion.current, [
-      { transform: `translateX(${short ? -72 : -135}px) scale(.91)`, opacity: 0.35 },
-      { offset: 0.37, transform: "translateX(-20px) translateY(-9px) scale(1)", opacity: 1 },
-      { offset: 0.58, transform: "translateY(-42px) scale(1.025)" },
-      { offset: 0.83, transform: "translateY(0) scale(1.03,.96)" },
-      { transform: "none" },
-    ], 1390);
-    after(() => setPose("lion", "jump"), 510);
-    after(() => setPose("lion", "wave"), 1100);
-    after(() => setPose("lion", "idle"), 1900);
-    animate(el.piou.current, [{ opacity: 0.55, transform: "translate(-22px,9px)" }, { opacity: 1, transform: "translateY(-20px)" }, { transform: "none" }], 1200);
+    const runAlifou = (replay = false) => {
+      if (performance.now() < busy.current) return;
+      const isNight = rootRef.current?.dataset.theme === "nuit";
+      const short = window.innerWidth < 620;
+      const travel = replay ? (short ? 78 : 150) : short ? 128 : 269;
+      const runMs = replay ? 970 : 1390;
+      busy.current = performance.now() + runMs + 850;
+      setPose("lion", "run");
+      const frames = [{ offset: 0, transform: `translateX(${-travel}px) scale(.93)`, opacity: 0 }];
+      for (let i = 1; i <= 8; i++) {
+        const left = -travel * (1 - i / 9);
+        const lift = i % 2 ? -6 : short ? -2 : 1;
+        frames.push({ offset: i / 11, transform: `translate(${left}px,${lift}px) ${i % 2 ? "scale(1.015,1.015)" : "scale(1.026,.978)"}`, opacity: 1 });
+      }
+      frames.push({ offset: 0.86, transform: `translate(-8px,${isNight ? -21 : -30}px) scale(1.015)` }, { offset: 0.96, transform: "translate(0,0) scale(1.04,.95)" }, { offset: 1, transform: "none" });
+      const n = el.lion.current;
+      if (n?.animate) { const an = n.animate(frames, { duration: runMs, easing: "linear" }); anims.add(an); an.onfinish = an.oncancel = () => anims.delete(an); }
+      after(() => setPose("lion", "jump"), Math.round(runMs * 0.72));
+      after(() => setPose("lion", "wave"), runMs - 30);
+      after(() => setPose("lion", "idle"), runMs + 730);
+    };
+    const flyPiou = () => {
+      const p = el.piou.current;
+      const heroEl = rootRef.current?.querySelector(".hero");
+      if (!p || !p.animate || !heroEl || document.hidden) return;
+      const hero = heroEl.getBoundingClientRect();
+      const bird = p.getBoundingClientRect();
+      const from = Math.round(hero.right - bird.left + 12);
+      const to = Math.round(hero.left - bird.right - 12);
+      const x = (t) => Math.round(from + (to - from) * t);
+      const height = window.innerWidth < 620 ? 15 : 31;
+      const duration = rootRef.current?.dataset.theme === "nuit" ? 4100 : 3550;
+      setPose("piou", "happy");
+      const pts = [
+        { offset: 0, transform: `translate(${x(0)}px,5px) rotate(-5deg)` },
+        { offset: 0.24, transform: `translate(${x(0.24)}px,${-height}px) rotate(-8deg)` },
+        { offset: 0.52, transform: `translate(${x(0.52)}px,-3px) rotate(3deg)` },
+        { offset: 0.74, transform: `translate(${x(0.74)}px,${-height * 0.7}px) rotate(-4deg)` },
+        { offset: 1, transform: `translate(${x(1)}px,2px) rotate(-2deg)` },
+      ];
+      const an = p.animate(pts, { duration, easing: "linear" });
+      anims.add(an);
+      an.oncancel = () => anims.delete(an);
+      an.onfinish = () => { anims.delete(an); setPose("piou", "idle"); animate(p, [{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], 340); };
+    };
+    runAlifou();
+    after(flyPiou, 560);
     after(() => {
       setPose("doudou", "jump");
       animate(el.doudou.current, [{ transform: "translateY(0)" }, { transform: "translateY(-18px)" }, { transform: "none" }], 650);
@@ -118,8 +156,10 @@ export default function HomeNew({ go, openParent }) {
     }, 710);
     repeat(() => blink("lion"), 5550, 3300);
     repeat(() => blink("minou"), 6750, 2170);
-    repeat(() => { setPose("piou", "idle"); after(() => setPose("piou", "happy"), 610); }, 8800, 4200);
+    repeat(flyPiou, 14300, 10600);
+    repeat(() => runAlifou(true), 22000, 18500);
     repeat(() => { setPose("doudou", "jump"); after(() => setPose("doudou", "idle"), 470); }, 8700, 5900);
+    replayRef.current = () => runAlifou(true);
     const vis = () => { if (document.hidden) { timers.forEach(clearTimeout); timers.clear(); } };
     document.addEventListener("visibilitychange", vis);
     return () => {
@@ -142,11 +182,7 @@ export default function HomeNew({ go, openParent }) {
   const tapLion = () => {
     setLive("Salam, Alifou !");
     playSound({ text: "السَّلَامُ عَلَيْكُم" });
-    if (!motionOn || performance.now() < busy.current) return;
-    busy.current = performance.now() + 1060;
-    setPose("lion", "wave");
-    el.lion.current?.animate?.([{ transform: "none" }, { transform: "translateY(-21px) rotate(4deg)" }, { transform: "none" }], { duration: 570, easing: "cubic-bezier(.27,.65,.36,1)" });
-    setTimeout(() => setPose("lion", "idle"), 1030);
+    if (motionOn) replayRef.current?.();
   };
 
   const many = profiles.list.length > 1;
@@ -160,9 +196,9 @@ export default function HomeNew({ go, openParent }) {
   };
 
   return (
-    <div className="hn" data-theme={night ? "nuit" : "jour"} data-motion={motionOn ? "on" : "off"} style={{ height: "100%", overflowY: "auto" }}>
+    <div ref={rootRef} className="hn" data-theme={night ? "nuit" : "jour"} data-motion={motionOn ? "on" : "off"} style={{ height: "100%", overflowY: "auto" }}>
       <section className="hero" aria-label="Bienvenue dans Petit Nour">
-        <img className="scene" src={night ? "home/nuit.svg" : "home/garden.svg"} alt="" />
+        <img className="scene" src={night ? (portrait ? "home/nuit-mobile.svg" : "home/nuit.svg") : "home/garden.svg"} alt="" />
         <div className="ambience" aria-hidden="true">
           <svg className="fx-cloud fx-day" viewBox="0 0 96 41"><path d="M1 27c0-11 13-16 25-14C28 4 40 0 49 1c15 1 19 9 23 14 12-1 22 4 23 12 1 9-11 13-23 13H25C10 40 1 36 1 27Z" fill="currentColor" /></svg>
           <svg className="fx-cloud fx-day b" viewBox="0 0 96 41"><path d="M1 27c0-11 13-16 25-14C28 4 40 0 49 1c15 1 19 9 23 14 12-1 22 4 23 12 1 9-11 13-23 13H25C10 40 1 36 1 27Z" fill="currentColor" /></svg>
@@ -171,6 +207,8 @@ export default function HomeNew({ go, openParent }) {
           ))}
           <i className="fx-night fx-lamp" />
           <i className="fx-night fx-lamp b" />
+          <i className="fx-night fx-meteor a" />
+          <i className="fx-night fx-meteor b" />
         </div>
 
         <div className="top wrap">

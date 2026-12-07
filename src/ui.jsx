@@ -1,3 +1,4 @@
+import "./rubrique.css";
 import React from "react";
 import { stopSound } from "./sound.js";
 import Icon, { WithStars } from "./Icons.jsx";
@@ -108,37 +109,63 @@ export function Ring({ value, size = 40, color = "#fff", track = "#ffffff55", ch
 }
 
 // Page avec grand bandeau coloré : bouton retour, titre, petit badge à droite.
-export function Page({ title, color, ink = "#fff", onBack, right, children, bg = "#FFF6E3", scroll = true }) {
-  return (
-    <div className="flex flex-col h-full" style={{ background: bg }}>
-      <div
-        className="relative flex items-center gap-3 px-4 pb-5 shrink-0 overflow-hidden"
-        style={{
-          background: `linear-gradient(180deg, ${shade(color, 0.14)} 0%, ${color} 70%)`,
-          borderRadius: "0 0 40px 40px",
-          paddingTop: "max(14px, env(safe-area-inset-top))",
-          boxShadow: `0 7px 0 ${shade(color, -0.3)}, 0 14px 20px ${shade(color, -0.5)}33`,
-        }}
-      >
-        {/* motif de petits ronds, très léger */}
-        <span
-          aria-hidden
-          className="absolute inset-0 pointer-events-none"
-          style={{ backgroundImage: "radial-gradient(circle at 20% 30%, #ffffff22 0 22px, transparent 23px), radial-gradient(circle at 88% 70%, #ffffff1c 0 34px, transparent 35px), radial-gradient(circle at 62% 12%, #ffffff18 0 14px, transparent 15px)" }}
-        />
-        <BackButton onClick={onBack} />
+const ACCENT_OF = { "Les lettres": "lettres", "Les petits moments": "moments", "Les petits mots": "moments", "Les sourates": "sourates", "Les jeux": "jeux", "Les histoires": "histoires", "Mes autocollants": "autocollants" };
+const nightMode = () => {
+  try {
+    return localStorage.getItem("petit-nour-accueil-jour-nuit") === "nuit";
+  } catch {
+    return false;
+  }
+};
+
+// Gabarit commun des rubriques (kit Dot) : même retour 48 px, même titre, mêmes marges, accent par rubrique.
+// Les histoires du soir (bg fourni) gardent leur propre habillage.
+export function Page({ title, color, ink = "#fff", onBack, right, children, bg, scroll = true }) {
+  if (bg) {
+    return (
+      <div className="flex flex-col h-full" style={{ background: bg }}>
         <div
-          className={`relative flex-1 text-center font-bold leading-tight ${title.length > 14 ? "text-xl" : "text-2xl"}`}
-          style={{ color: ink, textShadow: ink === "#fff" ? "0 2px 0 #00000026" : "none" }}
+          className="relative flex items-center gap-3 px-4 pb-5 shrink-0 overflow-hidden"
+          style={{
+            background: `linear-gradient(180deg, ${shade(color, 0.14)} 0%, ${color} 70%)`,
+            borderRadius: "0 0 40px 40px",
+            paddingTop: "max(14px, env(safe-area-inset-top))",
+            boxShadow: `0 7px 0 ${shade(color, -0.3)}, 0 14px 20px ${shade(color, -0.5)}33`,
+          }}
         >
-          {title}
+          <BackButton onClick={onBack} />
+          <div className={`relative flex-1 text-center font-bold leading-tight ${title.length > 14 ? "text-xl" : "text-2xl"}`} style={{ color: ink, textShadow: ink === "#fff" ? "0 2px 0 #00000026" : "none" }}>
+            {title}
+          </div>
+          <div className="relative shrink-0 flex justify-end" style={{ minWidth: 60 }}>{right}</div>
         </div>
-        <div className="relative shrink-0 flex justify-end" style={{ minWidth: 60 }}>
-          {right}
-        </div>
+        <div className={`flex-1 min-h-0 p-4 ${scroll ? "overflow-y-auto" : "flex flex-col gap-4"}`}>{children}</div>
       </div>
-      <div className={`flex-1 min-h-0 p-4 ${scroll ? "overflow-y-auto" : "flex flex-col gap-4"}`}>{children}</div>
-    </div>
+    );
+  }
+  return (
+    <section className="pn-rubrique" data-theme={nightMode() ? "nuit" : "jour"} data-accent={ACCENT_OF[title] || "lettres"}>
+      <header className="pn-rubrique__bar">
+        <button
+          className="pn-rubrique__back"
+          type="button"
+          aria-label="Retour"
+          onClick={() => {
+            stopSound();
+            onBack();
+          }}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m14 5-7 7 7 7M7 12h12" />
+          </svg>
+        </button>
+        <div className="pn-rubrique__heading">
+          <h1>{title}</h1>
+        </div>
+        {right ? <div className="pn-rubrique__side">{right}</div> : null}
+      </header>
+      <div className={`pn-rubrique__body ${scroll ? "" : "pn-noscroll"}`}>{children}</div>
+    </section>
   );
 }
 

@@ -1,0 +1,38 @@
+.pn-rubrique{
+  --pn-surface:#fffdf6;--pn-card:#fff;--pn-text:#18372d;--pn-muted:#4a665a;--pn-border:#e1e9e2;
+  --pn-accent:#a85046;--pn-accent-bg:#ffebe5;
+  color:var(--pn-text);background:var(--pn-surface);height:100%;min-height:0;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+}
+.pn-rubrique[data-accent="moments"]{--pn-accent:#225f52;--pn-accent-bg:#e2f5ee}
+.pn-rubrique[data-accent="sourates"]{--pn-accent:#654799;--pn-accent-bg:#f0e9fb}
+.pn-rubrique[data-accent="jeux"]{--pn-accent:#235b91;--pn-accent-bg:#e3effd}
+.pn-rubrique[data-accent="histoires"]{--pn-accent:#494d91;--pn-accent-bg:#eaeafa}
+.pn-rubrique[data-accent="autocollants"]{--pn-accent:#7c521a;--pn-accent-bg:#fff0c7}
+.pn-rubrique[data-theme="nuit"]{
+  --pn-surface:#202d44;--pn-card:#293951;--pn-text:#fff1cf;--pn-muted:#e4dbcb;--pn-border:#54647d;
+  --pn-accent:#ffe0a2;--pn-accent-bg:#34475f;
+}
+.pn-rubrique__bar{
+  display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));
+  background:var(--pn-card);border-bottom:1px solid var(--pn-border);
+}
+.pn-rubrique__back{
+  width:48px;height:48px;border:0;border-radius:14px;cursor:pointer;background:var(--pn-accent-bg);
+  color:var(--pn-accent);display:grid;place-items:center;
+}
+.pn-rubrique__back svg{width:26px;height:26px}
+.pn-rubrique__back:focus-visible{outline:3px solid var(--pn-accent);outline-offset:3px}
+.pn-rubrique__heading{min-width:0}
+.pn-rubrique__heading h1{margin:0;color:var(--pn-text);font-size:clamp(1.19rem,4.6vw,1.8rem);line-height:1.13}
+.pn-rubrique__heading p{margin:4px 0 0;color:var(--pn-muted);font-size:.875rem}
+.pn-rubrique__body{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(12px,3vw,26px)}
+.pn-rubrique__footer{padding:10px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--pn-card);border-top:1px solid var(--pn-border)}
+/* Raccord Petit Nour : le corps garde sa surface claire la nuit (les contenus existants ont leurs propres couleurs). */
+.pn-rubrique__body{background:#fff6e3;color:#3b2a1a;-webkit-overflow-scrolling:touch}
+.pn-rubrique__body.pn-noscroll{overflow:hidden;display:flex;flex-direction:column;gap:16px}
+.pn-rubrique__heading h1{font-weight:800}
+.pn-rubrique__side{display:flex;justify-content:flex-end}
+.pn-rubrique__bar{position:relative;z-index:2}
+.pn-rubrique__side>span{background:var(--pn-accent-bg)!important;color:var(--pn-accent)!important;box-shadow:none!important;border:1px solid var(--pn-border)}
