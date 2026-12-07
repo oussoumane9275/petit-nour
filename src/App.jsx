@@ -394,7 +394,7 @@ function Celebration({ sticker, onClose }) {
 
 function Rest({ openParent }) {
   return (
-    <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-5 p-8 text-center" style={{ background: NIGHT.bg, color: NIGHT.text }}>
+    <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-5 p-8 text-center" style={{ background: "#1a1e45", color: "#fffaec" }}>
       <Art name="moon" size={170} />
       <div className="text-3xl font-black">C'est l'heure de se reposer</div>
       <div className="text-lg font-bold opacity-80">À demain, inch'Allah !</div>

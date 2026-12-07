@@ -232,10 +232,7 @@ export default function Parent({ onClose, usage, addTime, locked }) {
       </div>
 
       <div className="flex flex-col gap-4 overflow-y-auto pb-8">
-        <Card title="Mode d'emploi pas à pas">
-          <Guide />
-        </Card>
-
+        <div className="font-black text-lg pt-2" style={{ color: "#252d4d" }}>Mon enfant</div>
         <Card title="Les enfants">
           {profiles.list.map((c) => (
             <div key={c.id} className="rounded-2xl p-3 flex flex-col gap-2" style={{ background: c.id === pid ? "#EEF9F2" : "#FFF7E6" }}>
@@ -286,34 +283,6 @@ export default function Parent({ onClose, usage, addTime, locked }) {
           </button>
         </Card>
 
-        <VoiceCard />
-
-        <Card title="À faire ensemble (fiches parent)">
-          <Fiches />
-        </Card>
-
-        <Card title="Défi du jour (Alifou)">
-          <div className="text-sm font-bold" style={{ color: "#3b2a1a" }}>
-            Aujourd'hui : {challengeOfDay()}
-          </div>
-          {s.alifou.challenge === today() ? (
-            <div className="font-black" style={{ color: "#1E9C87" }}>
-              ✅ Validé, 2 étoiles offertes
-            </div>
-          ) : (
-            <button
-              onClick={() => update((p) => ({ ...p, bonus: p.bonus + 2, alifou: { ...p.alifou, challenge: today() } }))}
-              className="pop rounded-full px-4 py-3 font-black self-start"
-              style={{ background: "#FFF0C2", color: "#8F6600" }}
-            >
-              Mon enfant l'a fait ✅
-            </button>
-          )}
-          <div className="text-sm font-bold" style={{ color: "#8a7a5c" }}>
-            Série d'Alifou : {s.alifou.streak + (s.alifou.done.length >= 3 ? 1 : 0)} jour(s) de suite (3 habitudes sur 4 minimum).
-          </div>
-        </Card>
-
         <Card title="Temps de jeu par jour">
           <div className="flex flex-wrap gap-2">
             {LIMITS.map((l) => (
@@ -355,6 +324,40 @@ export default function Parent({ onClose, usage, addTime, locked }) {
           </div>
         </Card>
 
+        <Card title="Défi du jour (Alifou)">
+          <div className="text-sm font-bold" style={{ color: "#3b2a1a" }}>
+            Aujourd'hui : {challengeOfDay()}
+          </div>
+          {s.alifou.challenge === today() ? (
+            <div className="font-black" style={{ color: "#1E9C87" }}>
+              ✅ Validé, 2 étoiles offertes
+            </div>
+          ) : (
+            <button
+              onClick={() => update((p) => ({ ...p, bonus: p.bonus + 2, alifou: { ...p.alifou, challenge: today() } }))}
+              className="pop rounded-full px-4 py-3 font-black self-start"
+              style={{ background: "#FFF0C2", color: "#8F6600" }}
+            >
+              Mon enfant l'a fait ✅
+            </button>
+          )}
+          <div className="text-sm font-bold" style={{ color: "#8a7a5c" }}>
+            Série d'Alifou : {s.alifou.streak + (s.alifou.done.length >= 3 ? 1 : 0)} jour(s) de suite (3 habitudes sur 4 minimum).
+          </div>
+        </Card>
+
+        <div className="font-black text-lg pt-2" style={{ color: "#252d4d" }}>À faire ensemble</div>
+        <Card title="Mode d'emploi pas à pas">
+          <Guide />
+        </Card>
+
+        <VoiceCard />
+
+        <Card title="À faire ensemble (fiches parent)">
+          <Fiches />
+        </Card>
+
+        <div className="font-black text-lg pt-2" style={{ color: "#252d4d" }}>Réglages</div>
         <Card title="Sons d'effets">
           <button
             onClick={() => {
@@ -401,6 +404,7 @@ export default function Parent({ onClose, usage, addTime, locked }) {
             </button>
           )}
         </Card>
+
       </div>
     </Screen>
   );

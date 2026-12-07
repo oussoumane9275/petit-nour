@@ -57,7 +57,7 @@ function RoundButton({ onClick, label, children, size = 64, btn = NIGHT.btn }) {
   );
 }
 
-function Listen({ src, id, btn }) {
+function Listen({ src, id, btn, onAvailable }) {
   const [url, setUrl] = useState(null);
   const [playing, setPlaying] = useState(false);
   const audio = useRef(null);
@@ -83,7 +83,11 @@ function Listen({ src, id, btn }) {
     };
   }, [src, id]);
 
-  if (!url) return <div style={{ width: 64 }} />;
+  useEffect(() => {
+    onAvailable?.(!!url);
+  }, [url]);
+
+  if (!url) return null;
 
   const toggle = () => {
     if (!audio.current) {
@@ -99,9 +103,10 @@ function Listen({ src, id, btn }) {
   };
 
   return (
-    <RoundButton onClick={toggle} label={playing ? "Pause" : "Écouter l'histoire"} btn={btn}>
-      {playing ? "⏸️" : "🔊"}
-    </RoundButton>
+    <Btn pill size={68} color={btn} ink="#5A3A00" onClick={toggle} label={playing ? "Pause" : "Écouter l'histoire"}>
+      <Icon name={playing ? "pause" : "sound"} size={30} width={3.4} />
+      <span className="text-xl font-bold">{playing ? "Pause" : "Écouter"}</span>
+    </Btn>
   );
 }
 
@@ -111,6 +116,8 @@ function Reader({ story, onClose, theme }) {
   const p = story.pages[page];
   const wordsOnPage = p.lines.join(" ").split(" ").filter(Boolean).length;
   const { award } = useStore();
+  const [showText, setShowText] = useState(true);
+  const onAvailable = (ok) => setShowText(!ok);
   useEffect(() => {
     if (page === last) award("stories", story.id);
   }, [page]);
@@ -146,7 +153,7 @@ function Reader({ story, onClose, theme }) {
             />
           ))}
         </div>
-        <Listen src={`audio/histoires/${story.id}.mp3`} id={story.id} btn={theme.btn} />
+        <span style={{ width: 64 }} />
       </div>
 
       <div key={`${story.id}-${page}`} className="bounce-in relative flex-1 flex flex-col items-center text-center overflow-y-auto"><div className="m-auto flex flex-col items-center gap-5 py-2">
@@ -156,6 +163,9 @@ function Reader({ story, onClose, theme }) {
             <Art name={p.art} emoji={p.emoji} pose={p.pose} size={wordsOnPage > 55 ? 130 : 200} />
           </div>
         </div>
+        <Listen src={`audio/histoires/${story.id}.mp3`} id={story.id} btn={theme.btn} onAvailable={onAvailable} />
+        <details open={showText} onToggle={(e) => setShowText(e.currentTarget.open)} className="w-full">
+          <summary className="cursor-pointer font-bold py-2" style={{ minHeight: 48, color: theme.accent, listStyle: "revert" }}>Lire avec un adulte</summary>
         <div className="flex flex-col gap-3 px-1" style={{ fontSize: wordsOnPage > 80 ? 19 : wordsOnPage > 55 ? 21 : 24, lineHeight: 1.4, fontWeight: 600, textWrap: "pretty" }}>
           {p.lines.map((line, i) => (
             <p key={i} style={{ margin: 0 }}>
@@ -163,6 +173,7 @@ function Reader({ story, onClose, theme }) {
             </p>
           ))}
         </div>
+        </details>
         {page === last && (
           <div className="rounded-2xl px-4 py-3 text-base font-bold" style={{ background: theme.soft }}>
             🌟 {story.retient}
