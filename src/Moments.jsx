@@ -5,10 +5,13 @@ import Art from "./Art.jsx";
 import LionSprite from "./LionSprite.jsx";
 import { Gate } from "./Parent.jsx";
 import { playSound, stopSound } from "./sound.js";
+import { getVoice } from "./voices.js";
 import { sfx } from "./sfx.js";
 
 // Trois routines du quotidien : écouter, répéter, puis le faire pour de vrai, hors de l'écran.
 // Les références sont à lire par le parent (bouton « Parent ») : une explication pour l'enfant n'est pas une traduction littérale.
+export const momentVoiceId = (m, i) => `moment-${m.id}-${i}`;
+
 export const MOMENTS = [
   {
     id: "table",
@@ -79,7 +82,14 @@ export const MOMENTS = [
 function StepView({ moment, step, index, total, onNext, onClose }) {
   const [phase, setPhase] = useState(0); // 0 écouter, 1 répéter, 2 le faire pour de vrai
   const c = moment.color;
-  const listen = () => playSound({ text: step.say });
+  const listen = async () => {
+    stopSound();
+    const v = await getVoice(`moment-${moment.id}-${index}`).catch(() => null);
+    if (v && v.blob) {
+      const a = new Audio(URL.createObjectURL(v.blob));
+      a.play().catch(() => playSound({ text: step.say }));
+    } else playSound({ text: step.say });
+  };
   const advance = () => {
     stopSound();
     if (phase < 2) setPhase(phase + 1);

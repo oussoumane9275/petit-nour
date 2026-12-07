@@ -12,6 +12,7 @@ import Art from "./Art.jsx";
 import { BackButton, Screen, shuffle } from "./ui.jsx";
 import Fiches from "./Fiches.jsx";
 import Guide from "./Guide.jsx";
+import { MOMENTS, momentVoiceId } from "./Moments.jsx";
 import { sfxEnabled, setSfxEnabled } from "./sfx.js";
 
 const LIMITS = [0, 10, 15, 20, 30, 45, 60];
@@ -92,6 +93,7 @@ function VoiceCard() {
   const items = [
     ...STORIES.map((s) => ({ ...s, group: "Histoires du soir" })),
     ...THEMES.flatMap((t) => t.items.map((s) => ({ ...s, group: t.title }))),
+    ...MOMENTS.flatMap((mo) => mo.steps.map((st, i) => ({ id: momentVoiceId(mo, i), title: "Petit moment : " + mo.title + (mo.steps.length > 1 ? " " + (i + 1) : ""), group: "Les petits moments (dis la formule en arabe)" }))),
   ];
   const [have, setHave] = useState([]);
   const [rec, setRec] = useState(null); // { id, ctl, t }

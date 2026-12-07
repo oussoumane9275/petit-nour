@@ -5,7 +5,20 @@ import { sfx } from "./sfx.js";
 
 // Animation de lancement (~4,5 s) : Alifou arrive en courant, le titre apparaît lettre par lettre,
 // puis Piou, Minou et Doudou surgissent. On peut la passer d'un toucher.
+// Vidéo d'intro (public/intro.mp4). Si elle ne se lit pas, on retombe sur l'animation dessinée ci-dessous.
 export default function Splash({ onDone }) {
+  const [video, setVideo] = useState(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  if (video) {
+    return (
+      <button onClick={onDone} aria-label="Passer l'animation" className="absolute inset-0 z-50 overflow-hidden" style={{ background: "#9ED9F5" }}>
+        <video src="intro.mp4" autoPlay muted playsInline preload="auto" onEnded={onDone} onError={() => setVideo(false)} className="w-full h-full" style={{ objectFit: "cover" }} />
+      </button>
+    );
+  }
+  return <DrawnSplash onDone={onDone} />;
+}
+
+function DrawnSplash({ onDone }) {
   const [phase, setPhase] = useState(0); // 0 course, 1 saut + titre, 2 amis, 3 sortie
   useEffect(() => {
     const ts = [setTimeout(() => setPhase(1), 1300), setTimeout(() => { setPhase(2); sfx.star?.(); }, 2500), setTimeout(() => setPhase(3), 4300), setTimeout(onDone, 4800)];

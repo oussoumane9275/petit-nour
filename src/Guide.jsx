@@ -14,6 +14,7 @@ const SECTIONS = [
       "Quand tu as fini, touche le carré rouge. L'histoire passe en « Voix enregistrée ».",
       "Pour vérifier : touche ▶ pour te réécouter. Pour recommencer : touche le micro (la nouvelle voix remplace l'ancienne). Pour effacer : touche la poubelle.",
       "Ensuite, l'enfant ouvre l'histoire dans « Les histoires » et touche le bouton haut-parleur : il entend ta voix.",
+      "Tu peux aussi enregistrer ta voix pour chaque petit moment (à table, au coucher, en sortant) : dis la formule en arabe, lentement. C'est mieux que la voix de synthèse du téléphone, qui prononce parfois mal l'arabe.",
     ],
     tips: [
       "Choisis un endroit calme et tiens le téléphone à environ 20 cm de la bouche.",
