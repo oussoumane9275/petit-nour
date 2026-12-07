@@ -9,6 +9,7 @@ import Trace from "./Trace.jsx";
 import Alifou from "./Alifou.jsx";
 import Moments from "./Moments.jsx";
 import Splash from "./Splash.jsx";
+import HomeNew from "./HomeNew.jsx";
 import LionSprite from "./LionSprite.jsx";
 import Rewards from "./Rewards.jsx";
 import Parent, { Gate } from "./Parent.jsx";
@@ -458,7 +459,7 @@ function Shell() {
   return (
     <div className="relative h-full w-full mx-auto overflow-hidden" style={{ maxWidth: 560 }}>
       <div key={screen} className="screen-in h-full w-full">
-      {screen === "home" && <Home go={setScreen} openParent={openParent} />}
+      {screen === "home" && <HomeNew go={setScreen} openParent={openParent} />}
       {screen === "alphabet" && <Alphabet goHome={goHome} />}
       {screen === "invocations" && <Invocations goHome={goHome} />}
       {screen === "moments" && <Moments goHome={goHome} go={setScreen} />}
