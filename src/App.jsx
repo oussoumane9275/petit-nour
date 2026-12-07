@@ -8,6 +8,7 @@ import Themes from "./Themes.jsx";
 import Trace from "./Trace.jsx";
 import Alifou from "./Alifou.jsx";
 import Moments from "./Moments.jsx";
+import Splash from "./Splash.jsx";
 import LionSprite from "./LionSprite.jsx";
 import Rewards from "./Rewards.jsx";
 import Parent, { Gate } from "./Parent.jsx";
@@ -494,6 +495,7 @@ function Inner() {
 }
 
 export default function App() {
+  const [splash, setSplash] = useState(!window.__petitNourSplash);
   const [profiles, setProfiles] = useState(loadProfiles);
   const [pid, setPid] = useState(() => (profiles.list.length === 1 ? profiles.list[0].id : null));
 
@@ -508,11 +510,13 @@ export default function App() {
   const current = profiles.list.find((p) => p.id === pid) || profiles.list[0];
   const value = { profiles, setProfiles: persist, pid, current, choose };
 
+  const endSplash = () => { window.__petitNourSplash = true; setSplash(false); };
   if (pid === null) {
     return (
       <ProfilesCtx.Provider value={value}>
-        <div className="h-full w-full mx-auto overflow-hidden" style={{ maxWidth: 560 }}>
+        <div className="relative h-full w-full mx-auto overflow-hidden" style={{ maxWidth: 560 }}>
           <Picker />
+          {splash && <Splash onDone={endSplash} />}
         </div>
       </ProfilesCtx.Provider>
     );
@@ -520,7 +524,10 @@ export default function App() {
   setActiveProfile(pid);
   return (
     <ProfilesCtx.Provider value={value}>
-      <Inner key={pid} />
+      <div className="relative h-full w-full mx-auto" style={{ maxWidth: 560 }}>
+        <Inner key={pid} />
+        {splash && <Splash onDone={endSplash} />}
+      </div>
     </ProfilesCtx.Provider>
   );
 }

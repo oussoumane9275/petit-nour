@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { LETTERS, PALETTE } from "./data.js";
+import { LETTERS, PALETTE, INVOCATIONS } from "./data.js";
 import { playSound, sayFr, stopSound } from "./sound.js";
 import { sfx } from "./sfx.js";
 import { BackButton, Page, Screen, Tile, shuffle } from "./ui.jsx";
@@ -83,6 +83,165 @@ const GAMES = [
     },
   },
 ];
+
+const COLORS = [
+  { fr: "rouge", hex: "#E5393B" },
+  { fr: "bleu", hex: "#2F7BE0" },
+  { fr: "jaune", hex: "#FFC93C" },
+  { fr: "vert", hex: "#3DBE6B" },
+  { fr: "orange", hex: "#FF8A2B" },
+  { fr: "violet", hex: "#8D6BEF" },
+  { fr: "rose", hex: "#FF7FB0" },
+];
+const SIMPLE_ART = ["lion", "cat", "bird", "bear", "apple", "ball", "elephant", "banana", "panda", "star", "flower", "car"];
+const soundPrompt = (c) => <span style={{ color: c }}><Icon name="sound" size={92} width={2.6} /></span>;
+const artOption = (name, key, correct, size = 84) => ({ key, correct, node: <Art name={name} size={size} still /> });
+
+GAMES.push(
+  {
+    id: "animal",
+    title: "Où est… ?",
+    art: "cat",
+    make() {
+      const pool = LETTERS.filter((l) => l.art && l.fr);
+      const t = pick(pool);
+      const others = shuffle(pool.filter((l) => l.art !== t.art)).slice(0, 2);
+      return {
+        hint: "Touche le dessin : " + t.fr,
+        prompt: soundPrompt("#27B89C"),
+        say: { text: "" },
+        options: shuffle([t, ...others]).map((l) => artOption(l.art, l.id, l.id === t.id)),
+      };
+    },
+  },
+  {
+    id: "pareil",
+    title: "Le même dessin",
+    art: "panda",
+    make() {
+      const [a, b, c] = shuffle(SIMPLE_ART);
+      return {
+        hint: "Trouve le même dessin",
+        prompt: <Art name={a} size={150} still />,
+        say: { text: "" },
+        options: shuffle([a, b, c]).map((n) => artOption(n, n, n === a)),
+      };
+    },
+  },
+  {
+    id: "intrus",
+    title: "Le différent",
+    art: "elephant",
+    make() {
+      const [a, b] = shuffle(SIMPLE_ART);
+      return {
+        hint: "Trouve celui qui est différent",
+        prompt: soundPrompt("#8D6BEF"),
+        say: { text: "" },
+        options: shuffle([
+          artOption(a, "x1", false),
+          artOption(a, "x2", false),
+          artOption(b, "x3", true),
+        ]),
+      };
+    },
+  },
+  {
+    id: "lettre-pareille",
+    title: "La même lettre",
+    art: "boy-reading",
+    make() {
+      const t = pick(LETTERS);
+      return {
+        hint: "Trouve la même lettre",
+        prompt: <Glyph ch={t.letter} size={130} color="#2F7BE0" />,
+        say: { audio: `audio/lettres/${t.id}.mp3`, text: t.name },
+        options: letterOptions(t, LETTERS),
+      };
+    },
+  },
+  {
+    id: "petits-mots",
+    title: "Quand on le dit ?",
+    art: "heart",
+    make() {
+      const pool = INVOCATIONS.filter((i) => i.art);
+      const t = pick(pool);
+      const others = shuffle(pool.filter((i) => i.id !== t.id)).slice(0, 2);
+      return {
+        hint: "Écoute et trouve le bon dessin",
+        prompt: soundPrompt("#16806E"),
+        say: { audio: t.audio, text: t.say },
+        options: shuffle([t, ...others]).map((i) => artOption(i.art, i.id, i.id === t.id)),
+      };
+    },
+  },
+  {
+    id: "plus-de",
+    title: "Combien ? (plus grand)",
+    art: "banana",
+    make() {
+      const n = 4 + Math.floor(Math.random() * 6);
+      const art = pick(COUNT_ART);
+      const nums = shuffle([n, ...shuffle([4, 5, 6, 7, 8, 9].filter((x) => x !== n)).slice(0, 2)]);
+      return {
+        hint: "Combien y en a-t-il ?",
+        prompt: (
+          <div className="flex flex-wrap justify-center gap-1" style={{ maxWidth: 300 }}>
+            {Array.from({ length: n }, (_, i) => (
+              <Art key={i} name={art} size={64} still />
+            ))}
+          </div>
+        ),
+        say: { text: "" },
+        options: nums.map((x, i) => ({
+          key: x,
+          correct: x === n,
+          node: (
+            <span className="font-black" style={{ fontSize: 76, lineHeight: 1, color: PALETTE[i % PALETTE.length].fg }}>
+              {x}
+            </span>
+          ),
+        })),
+      };
+    },
+  },
+  {
+    id: "couleurs",
+    title: "Les couleurs",
+    art: "flower",
+    make() {
+      const [t, ...others] = shuffle(COLORS);
+      return {
+        hint: "Touche le " + t.fr,
+        prompt: soundPrompt(t.hex),
+        say: { text: "" },
+        options: shuffle([t, ...others.slice(0, 2)]).map((c) => ({
+          key: c.fr,
+          correct: c.fr === t.fr,
+          node: <span className="rounded-full" style={{ width: 84, height: 84, background: c.hex, boxShadow: "inset 0 -6px 0 #0002, 0 3px 0 #0001" }} />,
+        })),
+      };
+    },
+  },
+  {
+    id: "grand-petit",
+    title: "Le plus grand",
+    art: "bear",
+    make() {
+      const name = pick(SIMPLE_ART);
+      const big = Math.random() < 0.5;
+      const sizes = shuffle([46, 68, 92]);
+      const target = big ? 92 : 46;
+      return {
+        hint: big ? "Touche le plus grand" : "Touche le plus petit",
+        prompt: soundPrompt("#FF7A5C"),
+        say: { text: "" },
+        options: sizes.map((z) => artOption(name, "s" + z, z === target, z)),
+      };
+    },
+  },
+);
 
 function Done({ onAgain, onExit, text }) {
   return (

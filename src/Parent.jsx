@@ -11,6 +11,7 @@ import Icon from "./Icons.jsx";
 import Art from "./Art.jsx";
 import { BackButton, Screen, shuffle } from "./ui.jsx";
 import Fiches from "./Fiches.jsx";
+import Guide from "./Guide.jsx";
 import { sfxEnabled, setSfxEnabled } from "./sfx.js";
 
 const LIMITS = [0, 10, 15, 20, 30, 45, 60];
@@ -229,6 +230,10 @@ export default function Parent({ onClose, usage, addTime, locked }) {
       </div>
 
       <div className="flex flex-col gap-4 overflow-y-auto pb-8">
+        <Card title="Mode d'emploi pas à pas">
+          <Guide />
+        </Card>
+
         <Card title="Les enfants">
           {profiles.list.map((c) => (
             <div key={c.id} className="rounded-2xl p-3 flex flex-col gap-2" style={{ background: c.id === pid ? "#EEF9F2" : "#FFF7E6" }}>
