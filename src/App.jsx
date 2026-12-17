@@ -9,7 +9,7 @@ import Trace from "./Trace.jsx";
 import Alifou from "./Alifou.jsx";
 import Moments from "./Moments.jsx";
 import Splash from "./Splash.jsx";
-import HomeNew from "./HomeNew.jsx";
+import HomeNew from "./HomeV2.jsx";
 import LionSprite from "./LionSprite.jsx";
 import Rewards from "./Rewards.jsx";
 import Parent, { Gate } from "./Parent.jsx";

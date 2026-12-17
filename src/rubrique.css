@@ -57,3 +57,7 @@
 .pn-hero__copy h1.long{font-size:clamp(1.3rem,5.4vw,2.2rem)}
 .pn-hero__copy p{margin:6px 0 0;font-size:clamp(.8rem,3vw,1.02rem);font-weight:770;line-height:1.22}
 .pn-rubrique__body.pn-noscroll .pn-hero{display:none}
+
+/* V2 : le décor du jardin (enfants et amis de dos) remplace l'ancien petit théâtre */
+.pn-hero__img{display:block;width:100%;height:clamp(96px,22vw,170px);object-fit:cover;object-position:center 66%;border-radius:22px 22px 0 0}
+.pn-rubrique[data-theme="nuit"] .pn-hero__img{object-position:center 44%}

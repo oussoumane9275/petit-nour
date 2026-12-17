@@ -1,5 +1,5 @@
 import "./rubrique.css";
-import Scene, { WORLDS } from "./Scene.jsx";
+import { WORLDS } from "./Scene.jsx";
 import React from "react";
 import { stopSound } from "./sound.js";
 import Icon, { WithStars } from "./Icons.jsx";
@@ -182,7 +182,7 @@ export function Page({ title, color, ink = "#fff", onBack, right, children, bg, 
       </header>
       <div className={`pn-rubrique__body ${scroll ? "" : "pn-noscroll"}`}>
         <div className="pn-hero pn-hero3d">
-          <Scene world={world} />
+          <img className="pn-hero__img" src={night ? "home/jardin-nuit.webp" : "home/jardin-jour.webp"} alt="" />
           <div className="pn-hero__copy">
             <h1 className={title.length > 14 ? "long" : ""}>{title}</h1>
             <p>{WORLDS[world].copy}</p>

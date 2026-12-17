@@ -1,6 +1,6 @@
 // Petit Nour : mode hors ligne. Pages : réseau d'abord (toujours la dernière version), le reste : cache d'abord.
 // Les fichiers audio passent directement par le réseau (Safari les demande par morceaux).
-const CACHE = "petit-nour-v1";
+const CACHE = "petit-nour-v2";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {

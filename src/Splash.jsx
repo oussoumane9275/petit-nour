@@ -1,65 +1,27 @@
 import React, { useEffect, useState } from "react";
-import Sprite from "./Sprite.jsx";
-import { Sky } from "./ui.jsx";
-import { sfx } from "./sfx.js";
 
-// Animation de lancement (~4,5 s) : Alifou arrive en courant, le titre apparaît lettre par lettre,
-// puis Piou, Minou et Doudou surgissent. On peut la passer d'un toucher.
-// Vidéo d'intro (public/intro.mp4). Si elle ne se lit pas, on retombe sur l'animation dessinée ci-dessous.
+// Écran de lancement : logo et icône 3D des trois enfants de dos sur le croissant (~2 s).
+// On peut le passer d'un toucher. Aucun personnage avec visage, aucune vidéo.
 export default function Splash({ onDone }) {
-  const [video, setVideo] = useState(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  if (video) {
-    return (
-      <button onClick={onDone} aria-label="Passer l'animation" className="absolute inset-0 z-50 overflow-hidden" style={{ background: "#9ED9F5" }}>
-        <video src="intro.mp4" autoPlay muted playsInline preload="auto" onEnded={onDone} onError={() => setVideo(false)} className="w-full h-full" style={{ objectFit: "cover" }} />
-      </button>
-    );
-  }
-  return <DrawnSplash onDone={onDone} />;
-}
-
-function DrawnSplash({ onDone }) {
-  const [phase, setPhase] = useState(0); // 0 course, 1 saut + titre, 2 amis, 3 sortie
+  const [out, setOut] = useState(false);
+  const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
-    const ts = [setTimeout(() => setPhase(1), 1300), setTimeout(() => { setPhase(2); sfx.star?.(); }, 2500), setTimeout(() => setPhase(3), 4300), setTimeout(onDone, 4800)];
+    const ts = [setTimeout(() => setOut(true), reduced ? 900 : 1900), setTimeout(onDone, reduced ? 1100 : 2400)];
     return () => ts.forEach(clearTimeout);
   }, []);
-  const title = "Petit Nour".split("");
   return (
     <button
-      onClick={() => { setPhase(3); setTimeout(onDone, 300); }}
-      aria-label="Passer l'animation"
-      className="splash absolute inset-0 z-50 overflow-hidden text-center"
-      style={{ background: "linear-gradient(#6FCBF5 0px, #BDEBFF 250px, #6DBE6B 250px)", animation: phase === 3 ? "splashOut .5s ease forwards" : "none" }}
+      onClick={() => {
+        setOut(true);
+        setTimeout(onDone, 250);
+      }}
+      aria-label="Passer l'écran de lancement"
+      className="absolute inset-0 z-50 overflow-hidden flex flex-col items-center justify-center gap-6"
+      style={{ background: "#000467", opacity: out ? 0 : 1, transition: "opacity .45s ease" }}
     >
-      <Sky height={300} />
-      <div className="absolute inset-x-0 flex justify-center gap-0.5 px-3" style={{ top: "12%" }} aria-hidden>
-        {title.map((ch, i) => (
-          <span key={i} className="font-bold" style={{ fontSize: 58, lineHeight: 1, color: ["#FF7A5C", "#FFB82E", "#3D9BFF", "#8D6BEF", "#27B89C"][i % 5], textShadow: "0 4px 0 #0003", minWidth: ch === " " ? 18 : undefined, opacity: 0, animation: phase >= 1 ? `letterPop .55s ${i * 0.07}s cubic-bezier(.3,1.4,.5,1) forwards` : "none" }}>
-            {ch === " " ? "\u00A0" : ch}
-          </span>
-        ))}
-      </div>
-      <div className="absolute inset-x-0 text-lg font-bold" style={{ top: "26%", color: "#fff", textShadow: "0 2px 0 #0003", opacity: 0, animation: phase >= 2 ? "fadeUp .6s ease forwards" : "none" }} aria-hidden>
-        Apprends en t'amusant avec Alifou
-      </div>
-
-      {/* amis qui surgissent */}
-      <div className="absolute flex justify-between px-2" style={{ left: 0, right: 0, bottom: "8%", pointerEvents: "none" }} aria-hidden>
-        {[["piou", "happy"], ["minou", "idle"], ["doudou", "jump"]].map(([who, pose], i) => (
-          <div key={who} style={{ width: 96, transform: "translateY(120%)", animation: phase >= 2 ? `peekUp .5s ${i * 0.18}s cubic-bezier(.3,1.4,.5,1) forwards` : "none" }}>
-            <Sprite who={who} pose={pose} size={96} />
-          </div>
-        ))}
-      </div>
-
-      {/* Alifou */}
-      <div className="absolute inset-x-0 flex justify-center" style={{ bottom: "20%", pointerEvents: "none" }} aria-hidden>
-        <div style={{ animation: "splashRun 1.2s cubic-bezier(.2,.8,.3,1) both" }}>
-          <div style={{ animation: phase >= 1 ? "splashHop .7s ease 2" : "none" }}>
-            <Sprite who="lion" pose={phase === 0 ? "run" : phase === 1 ? "jump" : "wave"} size={230} />
-          </div>
-        </div>
+      <img src="brand/icone.webp" alt="" style={{ width: "min(46vw,230px)", borderRadius: "22%", boxShadow: "0 12px 40px #0008", animation: reduced ? "none" : "fadeUp .8s ease both" }} />
+      <div className="text-5xl font-bold" style={{ color: "#fff2cf", letterSpacing: "-1px", animation: reduced ? "none" : "fadeUp .8s .25s ease both" }}>
+        <span style={{ color: "#ffcb83" }}>Petit</span> Nour
       </div>
     </button>
   );
