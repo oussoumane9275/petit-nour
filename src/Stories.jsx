@@ -57,35 +57,71 @@ function RoundButton({ onClick, label, children, size = 64, btn = NIGHT.btn }) {
   );
 }
 
-function Listen({ src, id, btn, onAvailable }) {
-  const [url, setUrl] = useState(null);
+const VOICE_KEY = "petitnour-voix";
+const VOICE_LABEL = { parent: "Ma voix", femme: "Voix femme", papa: "Voix papa" };
+
+// Écoute : la voix enregistrée par le parent d'abord, puis la voix femme ou papa du pack audio. Le choix est mémorisé.
+function Listen({ id, btn, onAvailable }) {
+  const [opts, setOpts] = useState([]); // [{k, url}]
+  const [pick, setPick] = useState(null);
   const [playing, setPlaying] = useState(false);
   const audio = useRef(null);
 
   useEffect(() => {
     let alive = true;
     let obj = null;
-    setUrl(null);
-    getVoice(id).then(async (v) => {
-      if (!alive) return;
+    setOpts([]);
+    setPick(null);
+    (async () => {
+      const list = [];
+      const v = await getVoice(id).catch(() => null);
       if (v && v.blob) {
         obj = URL.createObjectURL(v.blob);
-        setUrl(obj);
-      } else if (await audioAvailable(src)) {
-        alive && setUrl(src);
+        list.push({ k: "parent", url: obj });
       }
-    });
+      for (const k of ["femme", "papa"]) {
+        const url = `audio/histoires/${id}-${k}.mp3`;
+        if (await audioAvailable(url)) list.push({ k, url });
+      }
+      if (!list.length) {
+        const old = `audio/histoires/${id}.mp3`;
+        if (await audioAvailable(old)) list.push({ k: "femme", url: old });
+      }
+      if (!alive) return;
+      let saved = null;
+      try {
+        saved = localStorage.getItem(VOICE_KEY);
+      } catch {}
+      const first = list.find((o) => o.k === "parent") || list.find((o) => o.k === saved) || list[0];
+      setOpts(list);
+      setPick(first ? first.k : null);
+    })();
     return () => {
       alive = false;
       audio.current?.pause();
       audio.current = null;
       if (obj) URL.revokeObjectURL(obj);
     };
-  }, [src, id]);
+  }, [id]);
+
+  const cur = opts.find((o) => o.k === pick);
+  const url = cur ? cur.url : null;
 
   useEffect(() => {
     onAvailable?.(!!url);
   }, [url]);
+
+  const choose = (k) => {
+    audio.current?.pause();
+    audio.current = null;
+    setPlaying(false);
+    setPick(k);
+    if (k !== "parent") {
+      try {
+        localStorage.setItem(VOICE_KEY, k);
+      } catch {}
+    }
+  };
 
   if (!url) return null;
 
@@ -103,10 +139,21 @@ function Listen({ src, id, btn, onAvailable }) {
   };
 
   return (
-    <Btn pill size={68} color={btn} ink="#5A3A00" onClick={toggle} label={playing ? "Pause" : "Écouter l'histoire"}>
-      <Icon name={playing ? "pause" : "sound"} size={30} width={3.4} />
-      <span className="text-xl font-bold">{playing ? "Pause" : "Écouter"}</span>
-    </Btn>
+    <div className="flex flex-col items-center gap-2">
+      <Btn pill size={68} color={btn} ink="#5A3A00" onClick={toggle} label={playing ? "Pause" : "Écouter l'histoire"}>
+        <Icon name={playing ? "pause" : "sound"} size={30} width={3.4} />
+        <span className="text-xl font-bold">{playing ? "Pause" : "Écouter"}</span>
+      </Btn>
+      {opts.length > 1 && (
+        <div className="flex gap-2" role="group" aria-label="Choisir la voix">
+          {opts.map((o) => (
+            <button key={o.k} onClick={() => choose(o.k)} aria-pressed={o.k === pick} className="rounded-full px-3 text-sm font-bold" style={{ minHeight: 44, background: o.k === pick ? btn : "#ffffff22", color: o.k === pick ? "#5A3A00" : "inherit", border: "2px solid " + btn }}>
+              {VOICE_LABEL[o.k]}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -163,7 +210,7 @@ function Reader({ story, onClose, theme }) {
             <Art name={p.art} emoji={p.emoji} pose={p.pose} size={wordsOnPage > 55 ? 130 : 200} />
           </div>
         </div>
-        <Listen src={`audio/histoires/${story.id}.mp3`} id={story.id} btn={theme.btn} onAvailable={onAvailable} />
+        <Listen id={story.id} btn={theme.btn} onAvailable={onAvailable} />
         <details open={showText} onToggle={(e) => setShowText(e.currentTarget.open)} className="w-full">
           <summary className="cursor-pointer font-bold py-2" style={{ minHeight: 48, color: theme.accent, listStyle: "revert" }}>Lire avec un adulte</summary>
         <div className="flex flex-col gap-3 px-1" style={{ fontSize: wordsOnPage > 80 ? 19 : wordsOnPage > 55 ? 21 : 24, lineHeight: 1.4, fontWeight: 600, textWrap: "pretty" }}>
