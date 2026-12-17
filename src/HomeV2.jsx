@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./homev2.css";
 import { LETTERS } from "./data.js";
 import { STORIES } from "./stories.js";
@@ -58,6 +58,50 @@ export default function HomeV2({ go, openParent }) {
     return () => m.removeEventListener?.("change", f);
   }, []);
   const motionOn = !quiet && !reduced;
+  // Petits passages : un seul personnage à la fois (Alifou court, Doudou saute, Minou trotte) -> jamais de chevauchement.
+  const actors = { alifou: useRef(null), doudou: useRef(null), minou: useRef(null) };
+  useEffect(() => {
+    if (!motionOn) return;
+    const anims = new Set();
+    const timers = new Set();
+    const play = (name) => {
+      const n = actors[name].current;
+      if (!n || !n.animate || document.hidden) return 0;
+      const frames = {
+        alifou: (() => {
+          const f = [{ offset: 0, transform: "translate(-34cqw,0) rotate(0deg)", opacity: 0 }];
+          for (let i = 1; i <= 12; i++) f.push({ offset: i / 13, transform: `translate(${-34 + (i / 13) * 150}cqw,${i % 2 ? "-9%" : "0"}) rotate(${i % 2 ? -3 : 2}deg)`, opacity: 1 });
+          f.push({ offset: 1, transform: "translate(116cqw,0) rotate(0deg)", opacity: 1 });
+          return f;
+        })(),
+        doudou: [0, 0.16, 0.3, 0.46, 0.62, 0.78, 1].map((o, i) => ({ offset: o, transform: `translate(60cqw,${[0, -22, 0, -22, 0, -12, 0][i]}%)`, opacity: o === 0 || o === 1 ? 0.01 : 1 })),
+        minou: [0, 0.2, 0.4, 0.6, 0.8, 1].map((o, i) => ({ offset: o, transform: `translate(${112 - o * 95}cqw,${i % 2 ? "-5%" : "0"}) rotate(${i % 2 ? -3 : 3}deg)`, opacity: o === 1 ? 0 : 1 })),
+      }[name];
+      const ms = { alifou: 3600, doudou: 2200, minou: 4600 }[name];
+      const a = n.animate(frames, { duration: ms, easing: "linear", fill: "none" });
+      anims.add(a);
+      a.onfinish = a.oncancel = () => anims.delete(a);
+      return ms;
+    };
+    const order = ["alifou", "doudou", "minou"];
+    let i = 0;
+    const next = () => {
+      const ms = play(order[i % order.length]);
+      i++;
+      const id = setTimeout(() => {
+        timers.delete(id);
+        next();
+      }, (ms || 1500) + 4200);
+      timers.add(id);
+    };
+    const first = setTimeout(next, 1400);
+    timers.add(first);
+    return () => {
+      timers.forEach(clearTimeout);
+      anims.forEach((a) => a.cancel());
+    };
+  }, [motionOn]);
+
   const toggleNight = () => {
     const n = !night;
     setNight(n);
@@ -108,8 +152,11 @@ export default function HomeV2({ go, openParent }) {
       </header>
 
       <section className="hv-hero" aria-label="Bienvenue dans Petit Nour">
-        <img src={night ? "home/jardin-nuit.webp" : "home/jardin-jour.webp"} alt="Les enfants et les mascottes de Petit Nour, vus de dos, regardent le jardin" />
+        <img className="hv-bg" src={night ? "home/jardin-nuit.webp" : "home/jardin-jour.webp"} alt="Les enfants et les mascottes de Petit Nour, vus de dos, regardent le jardin" />
         <span className="hv-hello">Bienvenue dans Petit Nour</span>
+        {["minou", "doudou", "alifou"].map((k) => (
+          <img key={k} ref={actors[k]} className={`hv-actor ${k}`} src={`home/acteurs/${k}.webp`} alt="" aria-hidden="true" draggable="false" />
+        ))}
         <svg className="hv-bird" aria-hidden="true" viewBox="0 0 42 29">
           <g stroke="none">
             <path fill="#40a2d8" d="M25 14c6-1 12-4 14-7-1 6-4 11-11 13l-6-2z" />
@@ -123,15 +170,19 @@ export default function HomeV2({ go, openParent }) {
         {["a", "b", "c", "d"].map((k) => (
           <i key={k} className={`hv-spark ${k}`} aria-hidden="true" />
         ))}
-        <button className="hv-alifou" type="button" onClick={() => go("alifou")}>
-          <span>Jouer avec Alifou</span>
-          {left > 0 && <b aria-label={`${left} habitudes à faire`}>{left}</b>}
-        </button>
       </section>
 
       <section className="hv-menu">
-        <div className="hv-eyebrow">Jouer · Écouter · Apprendre</div>
-        <h1>Que veux-tu faire ?</h1>
+        <div>
+          <div className="hv-eyebrow">Jouer · Écouter · Apprendre</div>
+          <h1>Que veux-tu faire ?</h1>
+        </div>
+        <button className="hv-alifou" type="button" onClick={() => go("alifou")} aria-label="Jouer avec Alifou">
+          <span>Alifou</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="m7 4 13 8-13 8z" /></svg>
+          {left > 0 && <b aria-label={`${left} habitudes à faire`}>{left}</b>}
+        </button>
+
       </section>
 
       <nav className="hv-tiles" aria-label="Rubriques">

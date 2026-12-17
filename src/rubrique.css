@@ -61,3 +61,7 @@
 /* V2 : le décor du jardin (enfants et amis de dos) remplace l'ancien petit théâtre */
 .pn-hero__img{display:block;width:100%;height:clamp(96px,22vw,170px);object-fit:cover;object-position:center 66%;border-radius:22px 22px 0 0}
 .pn-rubrique[data-theme="nuit"] .pn-hero__img{object-position:center 44%}
+
+/* Mode soir : le corps des rubriques devient sombre comme l'accueil du soir */
+.pn-rubrique[data-theme="nuit"] .pn-rubrique__body{background:#151d42;color:#fff2cf}
+.pn-rubrique[data-theme="nuit"]{background:#151d42}
