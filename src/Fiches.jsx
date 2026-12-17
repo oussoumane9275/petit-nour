@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { STORIES } from "./stories.js";
+import { THEMES } from "./themes.js";
+import { FICHES_THEMES } from "./fiches-themes.js";
 
 // Fiches « À faire ensemble » (espace parent) : la source, l'explication pour l'enfant, puis une activité à faire hors écran.
 // La source est séparée de ce que propose Petit Nour. À faire relire par un imam ou un enseignant avant diffusion.
@@ -43,8 +45,9 @@ const FICHES = {
 
 export default function Fiches() {
   const [id, setId] = useState(null);
-  const items = STORIES.filter((s) => FICHES[s.id]);
-  const f = id && FICHES[id];
+  const all = { ...FICHES, ...FICHES_THEMES };
+  const items = [...STORIES, ...THEMES.flatMap((t) => t.items)].filter((s) => all[s.id]);
+  const f = id && all[id];
   const block = (label, text, color) => (
     <div className="rounded-2xl p-3" style={{ background: color + "1f" }}>
       <div className="text-xs font-black uppercase tracking-wide" style={{ color }}>{label}</div>
